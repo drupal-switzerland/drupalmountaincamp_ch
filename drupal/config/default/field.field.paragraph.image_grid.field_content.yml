@@ -1,0 +1,27 @@
+uuid: 8dc2c5f3-0d66-4938-836b-45a887411fac
+langcode: de
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_content
+    - paragraphs.paragraphs_type.image_grid
+    - paragraphs.paragraphs_type.image_grid_item
+  module:
+    - entity_reference_revisions
+id: paragraph.image_grid.field_content
+field_name: field_content
+entity_type: paragraph
+bundle: image_grid
+label: Content
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      image_grid_item: image_grid_item
+    negate: 0
+field_type: entity_reference_revisions
