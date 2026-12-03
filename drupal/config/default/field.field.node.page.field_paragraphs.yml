@@ -13,6 +13,7 @@ dependencies:
     - paragraphs.paragraphs_type.icon_text_list
     - paragraphs.paragraphs_type.iframe
     - paragraphs.paragraphs_type.image
+    - paragraphs.paragraphs_type.image_grid
     - paragraphs.paragraphs_type.quote
     - paragraphs.paragraphs_type.speaker_list
     - paragraphs.paragraphs_type.sponsor_list
@@ -51,6 +52,7 @@ settings:
       sponsor_list: sponsor_list
       text_image: text_image
       speaker_list: speaker_list
+      image_grid: image_grid
     negate: 0
     target_bundles_drag_drop:
       accordeon:

@@ -303,6 +303,10 @@ schema_configuration:
           enabled: true
         video:
           enabled: true
+        image_grid:
+          enabled: true
+        image_grid_item:
+          enabled: true
       paragraphs_blokkli_edit_state:
         paragraphs_blokkli_edit_state:
           enabled: true
