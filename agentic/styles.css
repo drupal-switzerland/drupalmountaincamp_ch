@@ -475,19 +475,6 @@ svg {
   background: var(--tint);
 }
 
-.section-theme {
-  background: linear-gradient(110deg, var(--ice), var(--lilac));
-}
-
-.section-theme .eyebrow {
-  color: var(--navy);
-}
-
-/* Link blue is about 3:1 on the lilac end of the gradient. */
-.section-theme > .container > .stack > p > a {
-  color: var(--navy);
-}
-
 .section-navy {
   background: var(--navy);
   color: var(--white);
@@ -595,8 +582,92 @@ svg {
   font-weight: 700;
 }
 
-/* Hack steps */
-.steps {
+/* Hack: the steps rise like a path and end at the awards. The section stays
+   white, because the Hack Apertus logo is made for light backgrounds. */
+.hack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 4.5rem);
+}
+
+.hack-head {
+  align-items: start;
+}
+
+.hack-intro,
+.hack-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hack-intro {
+  gap: 1.25rem;
+}
+
+.hack-lockup {
+  gap: 0.75rem;
+}
+
+.hack-lockup img {
+  inline-size: 24rem;
+  block-size: auto;
+}
+
+.hack-facts,
+.hack-lead {
+  font-size: 1.25rem;
+}
+
+.hack-facts {
+  font-weight: 700;
+}
+
+.hack-stairs {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hack-stairs > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.hack-stairs strong {
+  font-size: 1.1875rem;
+}
+
+.hack-num,
+.hack-figure {
+  font-family: var(--heading);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.hack-num {
+  color: var(--blue);
+}
+
+.hack-note,
+.hack-foot {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.hack-stairs > .hack-summit {
+  gap: 1rem;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.hack-summit ul {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -605,64 +676,47 @@ svg {
   list-style: none;
 }
 
-.steps li {
+.hack-summit li {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
   align-items: baseline;
-  padding: 1.125rem 1.5rem;
-  border-radius: 0.75rem;
-  background: var(--white);
+  gap: 0.25rem 0.75rem;
 }
 
-.steps strong {
-  display: block;
-  font-size: 1.125rem;
+.hack-summit .hack-note {
+  margin-block-start: auto;
+  color: var(--ice);
 }
 
-.step-n {
-  font-family: var(--heading);
-  font-size: 1.5rem;
-  color: var(--blue);
-}
+/* Each step is one rise taller than the one before. The nginx CSP allows no
+   inline styles, so the rise is set by position. */
+@media (width >= 64rem) {
+  .hack-stairs {
+    --rise: 2.75rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: end;
+  }
 
-/* Hack partner: the logo sits on a white tile, as its media kit asks for a
-   light background. */
-.partner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
+  .hack-stairs > li {
+    min-block-size: 11rem;
+  }
 
-.partner-label {
-  font-family: var(--heading);
-  font-size: 1.5rem;
-  line-height: 1.25;
-}
+  .hack-stairs > li:nth-child(2) {
+    min-block-size: calc(11rem + var(--rise));
+  }
 
-.partner-logo {
-  display: inline-flex;
-  max-inline-size: 100%;
-  padding: 1.25rem 1.75rem;
-  border-radius: var(--radius);
-  background: var(--white);
-}
+  .hack-stairs > li:nth-child(3) {
+    min-block-size: calc(11rem + 2 * var(--rise));
+  }
 
-.partner-logo img {
-  inline-size: 22rem;
-  block-size: auto;
-}
+  .hack-stairs > li:nth-child(4) {
+    min-block-size: calc(11rem + 3 * var(--rise));
+  }
 
-/* The sky ring is below 3:1 on the section gradient. */
-.partner-logo:focus-visible {
-  outline-color: var(--navy);
-}
-
-.card p.prize {
-  color: var(--navy);
-  font-family: var(--heading);
-  font-size: 2rem;
-  line-height: 1.1;
+  .hack-stairs > .hack-summit {
+    grid-column: span 2;
+    min-block-size: calc(11rem + 4 * var(--rise));
+  }
 }
 
 /* Ticket */
