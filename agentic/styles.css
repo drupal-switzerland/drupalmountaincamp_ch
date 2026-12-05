@@ -612,7 +612,8 @@ svg {
   color: var(--white);
 }
 
-.card-navy ul {
+.card-navy ul,
+.program-lead ul {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -623,6 +624,35 @@ svg {
 .day {
   font-weight: 700;
   color: var(--ice);
+}
+
+/* Program: the main stage day is the large white card between the other two. */
+.program-days {
+  grid-template-columns: 1fr;
+  @media (width >= 64rem) {
+    grid-template-columns: 1fr 1.35fr 1fr;
+    align-items: center;
+  }
+}
+
+.program-lead {
+  color: var(--navy);
+  @media (width >= 64rem) {
+    padding-block: 3rem;
+  }
+}
+
+.program-lead h3 {
+  font-size: 2.25rem;
+}
+
+.section-navy .program-lead li {
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+
+.section-navy .program-lead .day {
+  color: var(--blue);
 }
 
 .section-navy .intro p {
