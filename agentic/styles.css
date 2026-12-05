@@ -655,15 +655,12 @@ svg {
 }
 
 .avatar {
-  display: grid;
-  place-items: center;
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
+  inline-size: clamp(4.5rem, 12vw, 6.5rem);
+  block-size: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--navy);
-  color: var(--white);
-  font-family: var(--heading);
-  font-size: 1.5rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--ice);
 }
 
 .talk {
@@ -1003,6 +1000,50 @@ svg {
 .site-footer {
   background: var(--navy);
   color: var(--ice);
+}
+
+.footer-partners {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block-start: 3rem;
+}
+
+.footer-partners h2 {
+  font-family: var(--body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-partners ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-partners li {
+  flex: 1 1 6rem;
+  max-inline-size: 11rem;
+}
+
+.footer-partners a {
+  display: grid;
+  place-items: center;
+  block-size: clamp(4rem, 14vw, 5.5rem);
+  padding: clamp(0.75rem, 3vw, 1.25rem) clamp(0.75rem, 3.5vw, 1.5rem);
+  border-radius: 0.75rem;
+  background: var(--white);
+}
+
+.footer-partners img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
 }
 
 .footer-row {
