@@ -540,8 +540,57 @@ svg {
   font-size: 1.0625rem;
 }
 
-.card-icon {
-  margin-bottom: 0.5rem;
+/* Three ways: a small scene leads each card. */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ways li {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.ways svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  background: linear-gradient(180deg, var(--navy), #0b5a9a 70%, var(--sky));
+}
+
+.ways div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.ways h3 {
+  font-size: 2rem;
+}
+
+.ways-what {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.ways-text {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.ways-link {
+  color: var(--blue);
+  font-weight: 700;
 }
 
 .card-outline {
