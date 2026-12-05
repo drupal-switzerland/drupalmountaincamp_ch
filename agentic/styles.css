@@ -483,6 +483,11 @@ svg {
   color: var(--navy);
 }
 
+/* Link blue is about 3:1 on the lilac end of the gradient. */
+.section-theme > .container > .stack > p > a {
+  color: var(--navy);
+}
+
 .section-navy {
   background: var(--navy);
   color: var(--white);
@@ -618,6 +623,46 @@ svg {
   font-family: var(--heading);
   font-size: 1.5rem;
   color: var(--blue);
+}
+
+/* Hack partner: the logo sits on a white tile, as its media kit asks for a
+   light background. */
+.partner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.partner-label {
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.partner-logo {
+  display: inline-flex;
+  max-inline-size: 100%;
+  padding: 1.25rem 1.75rem;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.partner-logo img {
+  inline-size: 22rem;
+  block-size: auto;
+}
+
+/* The sky ring is below 3:1 on the section gradient. */
+.partner-logo:focus-visible {
+  outline-color: var(--navy);
+}
+
+.card p.prize {
+  color: var(--navy);
+  font-family: var(--heading);
+  font-size: 2rem;
+  line-height: 1.1;
 }
 
 /* Ticket */
