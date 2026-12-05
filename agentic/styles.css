@@ -294,29 +294,41 @@ svg {
   text-decoration: underline;
 }
 
-/* Hero: navy into blue, like the main site. The gradient sits behind the
-   artwork only, so text stays on navy at any zoom (white on sky is ~3:1). */
+/* Hero: the name leads, then one row of tagline, facts and actions, then the
+   scene. The gradient sits behind the scene only, so text stays on navy at
+   any zoom (white on sky is ~3:1). */
 .hero {
   background: var(--navy);
   color: var(--white);
 }
 
-.hero-text {
+.hero-wrap {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  padding-block: clamp(3rem, 8vw, 6rem) 0;
-  text-align: center;
+  gap: 2rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem) 0;
 }
 
 .hero h1 {
-  font-size: clamp(2.75rem, 1.5rem + 5.5vw, 6rem);
-  line-height: 1;
+  font-size: clamp(2.75rem, 1rem + 6vw, 6rem);
+  line-height: 0.95;
 }
 
 .hero .accent {
   color: var(--sky);
+}
+
+.hero-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: 2rem 3rem;
+}
+
+.hero-say {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .hero-sub {
@@ -327,14 +339,32 @@ svg {
   color: var(--ice);
 }
 
-.lead {
-  max-width: 40rem;
-  font-size: 1.25rem;
+.hero-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
 }
 
-.hero .actions {
-  justify-content: center;
-  padding-top: 0.5rem;
+.hero-facts dt {
+  color: var(--ice);
+  font-size: 1rem;
+}
+
+.hero-facts dd {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.hero-facts a {
+  color: var(--white);
+}
+
+.hero-row .actions {
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-stage {
@@ -342,14 +372,28 @@ svg {
   margin-top: 1.5rem;
 }
 
-/* The art keeps the viewBox's 18:5 shape, so wide screens never crop the
-   top (where the third agent stands). Narrow screens crop the left side. */
-.hero-art {
+.scene {
   display: block;
   inline-size: 100%;
-  /* 100vw * 5 / 18. aspect-ratio with a min height widens the box instead. */
-  block-size: max(12rem, 27.78vw);
-  background: linear-gradient(180deg, var(--navy), #0b5a9a 55%, var(--sky));
+  /* The viewBox is 3440 wide, so a band of 100vw * 460 / 3440 or taller
+     never crops the summit. Narrow screens show the middle. */
+  block-size: max(clamp(11rem, 24vw, 19rem), 13.4vw);
+  background: linear-gradient(180deg, var(--navy), #0b5a9a 60%, var(--sky));
+}
+
+/* A travelling agent keeps its transform attribute where offset-path is not
+   supported, and then stays beside its own person. */
+@supports (offset-path: path('M0 0')) {
+  .hop {
+    transform: none;
+    offset-rotate: 0deg;
+  }
+  .hop-1 {
+    offset-path: path('M406,252 Q480,132 554,202');
+  }
+  .hop-2 {
+    offset-path: path('M886,152 Q980,4 1074,42');
+  }
 }
 
 .motion-toggle {
@@ -377,93 +421,66 @@ svg {
   .motion-toggle {
     display: inline-flex;
   }
-  .hero-art .signal {
-    animation:
-      signal 2.4s ease-out 0.4s both,
-      flow 1.4s linear 2.8s infinite;
+  @supports (offset-path: path('M0 0')) {
+    .hop {
+      animation: hop 18s ease-in-out infinite;
+    }
+    .hop-2 {
+      animation-delay: -9s;
+      animation-duration: 24s;
+    }
   }
-  .hero-art use {
-    animation:
-      rise 0.8s ease-out both,
-      bob 3s ease-in-out 0.8s infinite alternate;
+  .agent {
+    animation: hover 3.2s ease-in-out infinite alternate;
   }
-  .hero-art use:nth-of-type(2) {
-    animation-delay: 0.15s, 1.8s;
+  .scene-cloud {
+    animation: drift 26s ease-in-out infinite alternate;
   }
-  .hero-art use:nth-of-type(3) {
-    animation-delay: 0.3s, 1.3s;
+  .scene-glow {
+    animation: breathe 5s ease-in-out infinite alternate;
   }
-  .hero-stage:has(#pause-motion:checked) .hero-art * {
+  .hero-stage:has(#pause-motion:checked) .scene * {
     animation-play-state: paused;
   }
 }
 
-/* One dash period (2 + 12), so the loop has no jump. */
-@keyframes flow {
-  from {
-    stroke-dashoffset: 0;
+/* An agent waits at each person before it travels on. */
+@keyframes hop {
+  0%,
+  20% {
+    offset-distance: 0%;
   }
+  45%,
+  62% {
+    offset-distance: 100%;
+  }
+  87%,
+  100% {
+    offset-distance: 0%;
+  }
+}
+
+@keyframes hover {
   to {
-    stroke-dashoffset: -14;
+    translate: 0 -5px;
   }
 }
 
-@keyframes bob {
+@keyframes drift {
   to {
-    translate: 0 -6px;
+    translate: 48px 0;
   }
 }
 
-@keyframes signal {
-  from {
-    opacity: 0;
-    stroke-dashoffset: 280;
-  }
+@keyframes breathe {
   to {
-    opacity: 1;
-    stroke-dashoffset: 0;
+    opacity: 0.5;
   }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 12px;
-  }
-}
-
-.facts {
-  background: var(--ice);
-  color: var(--navy);
-}
-
-.facts-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  padding-block: 1.5rem;
-}
-
-.facts-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 3rem;
-  margin: 0;
-}
-
-.facts-list dt {
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--blue);
-}
-
-.facts-list dd {
-  margin: 0;
-  font-weight: 600;
+.lead {
+  max-width: 40rem;
+  font-size: 1.25rem;
 }
 
 /* Sections */

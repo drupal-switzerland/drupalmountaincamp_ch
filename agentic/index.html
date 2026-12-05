@@ -85,70 +85,116 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero-text">
-      <p class="eyebrow eyebrow-on-dark">Mountain Camp 2027, Davos, March 2-4</p>
+    <div class="container hero-wrap">
       <h1 id="hero-title">Agentic <span class="accent">Mountain Camp</span></h1>
-      <p class="hero-sub">Humans with AI in the Loop</p>
-      <p class="lead">Experience and shape what agentic AI can build for the open web, on open source and open models you control.</p>
-      <div class="actions">
-        <a class="button button-light" href="https://pretix.eu/mountain-camp/2027/">Get your ticket</a>
-        <a class="button button-outline-light" href="#hack">Join Hack Apertus</a>
-      </div>
-    </div>
-
-    <!-- Agents perched on the ridge, passing signals between peaks. -->
-    <div class="hero-stage">
-    <label class="motion-toggle"><input type="checkbox" id="pause-motion"> Pause animation</label>
-    <svg class="hero-art" viewBox="0 0 1440 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-      <defs>
-        <symbol id="bot" viewBox="0 0 48 48">
-          <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="24" y1="5" x2="24" y2="12"/>
-            <circle cx="24" cy="4" r="2.5"/>
-            <rect x="7" y="12" width="34" height="25" rx="8"/>
-            <line x1="3" y1="22" x2="3" y2="28"/>
-            <line x1="45" y1="22" x2="45" y2="28"/>
-            <line x1="19" y1="31" x2="29" y2="31"/>
-            <line x1="17" y1="37" x2="17" y2="44"/>
-            <line x1="31" y1="37" x2="31" y2="44"/>
-          </g>
-          <circle cx="18" cy="23" r="2.75" fill="currentColor"/>
-          <circle cx="30" cy="23" r="2.75" fill="currentColor"/>
-        </symbol>
-      </defs>
-
-      <g class="net" fill="none" stroke="#CCEDF9" stroke-width="1.5" opacity=".35">
-        <polyline points="60,120 210,70 330,140 520,60 700,110 860,40 1010,100 1180,30 1380,90"/>
-        <polyline points="210,70 260,180 520,60"/>
-        <polyline points="860,40 900,170 1010,100"/>
-        <polyline points="1180,30 1260,140"/>
-      </g>
-      <g fill="#CCEDF9" opacity=".6">
-        <circle cx="60" cy="120" r="4"/><circle cx="210" cy="70" r="5"/><circle cx="330" cy="140" r="4"/>
-        <circle cx="520" cy="60" r="5"/><circle cx="700" cy="110" r="4"/><circle cx="860" cy="40" r="5"/>
-        <circle cx="1010" cy="100" r="4"/><circle cx="1180" cy="30" r="5"/><circle cx="1380" cy="90" r="4"/>
-      </g>
-
-      <polygon points="0,400 0,310 140,270 260,295 400,230 520,280 640,250 760,295 900,200 1020,270 1140,230 1260,140 1340,200 1440,180 1440,400" fill="#9FD9F2" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
-      <polygon points="0,400 0,350 180,320 320,342 480,305 620,338 780,312 940,342 1100,310 1240,332 1440,316 1440,400" fill="#F0F8FF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
-
-      <path class="signal" d="M400,168 Q650,60 900,138 Q1080,30 1260,66" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
-
-      <use href="#bot" x="372" y="174" width="56" height="56" color="#FFFFFF"/>
-      <use href="#bot" x="866" y="140" width="68" height="68" color="#FFFFFF"/>
-      <use href="#bot" x="1218" y="58" width="84" height="84" color="#FFFFFF"/>
-    </svg>
-    </div>
-
-    <div class="facts">
-      <div class="container facts-row">
-        <dl class="facts-list">
+      <div class="hero-row">
+        <div class="hero-say">
+          <p class="hero-sub">Humans with AI in the Loop</p>
+          <p>Experience and shape what agentic AI can build for the open web, on open source and open models you control.</p>
+        </div>
+        <dl class="hero-facts">
           <div><dt>When</dt><dd>March 2-4, 2027</dd></div>
           <div><dt>Where</dt><dd>Davos Congress Centre</dd></div>
           <div><dt>Part of</dt><dd><a href="https://drupalmountaincamp.ch/">Mountain Camp 2027</a></dd></div>
         </dl>
-        <a class="button button-dark" href="https://pretix.eu/mountain-camp/2027/">Get tickets</a>
+        <div class="actions">
+          <a class="button button-light" href="https://pretix.eu/mountain-camp/2027/">Get your ticket</a>
+          <a class="button button-outline-light" href="#hack">Join Hack Apertus</a>
+        </div>
       </div>
+    </div>
+
+    <!-- People on the peaks, each with an agent. Two agents visit the next person. -->
+    <div class="hero-stage">
+    <label class="motion-toggle"><input type="checkbox" id="pause-motion"> Pause animation</label>
+    <svg class="scene" viewBox="-960 0 3440 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="human" viewBox="0 0 48 48">
+          <g fill="#12285F" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="20" y1="33" x2="20" y2="44"/>
+            <line x1="28" y1="33" x2="28" y2="44"/>
+            <line x1="31" y1="22" x2="39" y2="27"/>
+            <rect x="16" y="17" width="16" height="18" rx="6"/>
+            <circle cx="24" cy="8.5" r="5.5"/>
+          </g>
+        </symbol>
+        <symbol id="agent" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="23" fill="#CCBAF4" opacity=".16"/>
+          <ellipse cx="24" cy="40" rx="6.5" ry="2.2" fill="#CCBAF4" opacity=".8"/>
+          <ellipse cx="24" cy="44.5" rx="3.2" ry="1.3" fill="#CCBAF4" opacity=".45"/>
+          <line x1="24" y1="12" x2="24" y2="6.5" stroke="#CCBAF4" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="24" cy="5.5" r="2.8" fill="#FFFFFF"/>
+          <rect x="4.5" y="19" width="4" height="9" rx="2" fill="#CCBAF4"/>
+          <rect x="39.5" y="19" width="4" height="9" rx="2" fill="#CCBAF4"/>
+          <rect x="9" y="12" width="30" height="23" rx="10" fill="#12285F" stroke="#CCBAF4" stroke-width="2.5"/>
+          <circle cx="18.5" cy="23" r="3.2" fill="#FFFFFF"/>
+          <circle cx="29.5" cy="23" r="3.2" fill="#FFFFFF"/>
+        </symbol>
+      </defs>
+
+      <g fill="#CCEDF9">
+        <circle cx="-700" cy="70" r="2" opacity=".6"/><circle cx="-420" cy="120" r="1.5" opacity=".5"/>
+        <circle cx="-160" cy="50" r="2" opacity=".6"/><circle cx="90" cy="60" r="2" opacity=".7"/>
+        <circle cx="250" cy="130" r="1.5" opacity=".5"/><circle cx="410" cy="50" r="2.5" opacity=".7"/>
+        <circle cx="560" cy="120" r="1.5" opacity=".5"/><circle cx="720" cy="40" r="2" opacity=".6"/>
+        <circle cx="930" cy="90" r="1.5" opacity=".5"/><circle cx="1340" cy="50" r="2" opacity=".6"/>
+        <circle cx="1620" cy="110" r="1.5" opacity=".5"/><circle cx="1900" cy="60" r="2" opacity=".6"/>
+        <circle cx="2200" cy="120" r="2" opacity=".5"/>
+      </g>
+
+      <circle cx="1130" cy="128" r="118" fill="#CCBAF4" opacity=".18"/>
+      <circle class="scene-glow" cx="1130" cy="128" r="74" fill="#CCBAF4" opacity=".3"/>
+
+      <g class="scene-cloud" fill="#FFFFFF" opacity=".14">
+        <rect x="120" y="150" width="210" height="28" rx="14"/>
+        <rect x="180" y="128" width="110" height="28" rx="14"/>
+      </g>
+      <g class="scene-cloud" fill="#FFFFFF" opacity=".12">
+        <rect x="700" y="60" width="170" height="24" rx="12"/>
+        <rect x="740" y="42" width="90" height="24" rx="12"/>
+      </g>
+      <g class="scene-cloud" fill="#FFFFFF" opacity=".12">
+        <rect x="1700" y="110" width="200" height="26" rx="13"/>
+        <rect x="1750" y="90" width="100" height="26" rx="13"/>
+      </g>
+      <g class="scene-cloud" fill="#FFFFFF" opacity=".12">
+        <rect x="-560" y="100" width="190" height="26" rx="13"/>
+        <rect x="-510" y="80" width="100" height="26" rx="13"/>
+      </g>
+
+      <polygon points="-960,460 -960,360 -820,290 -640,340 -460,270 -260,330 -120,280 0,320 160,250 300,300 470,200 620,280 780,190 930,270 1040,230 1200,300 1330,240 1440,280 1600,220 1780,290 1960,230 2160,300 2480,260 2480,460" fill="#0D4788"/>
+      <polygon points="-960,460 -960,420 -860,380 -740,405 -600,350 -480,390 -340,340 -200,385 -90,370 0,400 120,360 220,385 360,300 460,345 600,250 700,300 840,200 940,250 1120,90 1220,170 1320,150 1560,270 1680,230 1820,300 1960,260 2100,330 2260,300 2480,360 2480,460" fill="#CCEDF9"/>
+      <g fill="#9FD9F2">
+        <polygon points="-860,380 -740,405 -740,460 -820,460"/>
+        <polygon points="-600,350 -480,390 -480,460 -550,460"/>
+        <polygon points="-340,340 -200,385 -200,460 -280,460"/>
+        <polygon points="120,360 220,385 220,460 150,460"/>
+        <polygon points="360,300 460,345 460,460 400,460"/>
+        <polygon points="600,250 700,300 700,460 650,460"/>
+        <polygon points="840,200 940,250 940,460 900,460"/>
+        <polygon points="1120,90 1220,170 1220,460 1170,460"/>
+        <polygon points="1320,150 1560,270 1560,460 1400,460"/>
+        <polygon points="1680,230 1820,300 1820,460 1740,460"/>
+        <polygon points="1960,260 2100,330 2100,460 2020,460"/>
+        <polygon points="2260,300 2480,360 2480,460 2350,460"/>
+      </g>
+
+      <use href="#human" x="-370" y="285" width="60" height="60"/>
+      <use href="#human" x="330" y="245" width="60" height="60"/>
+      <use href="#human" x="570" y="195" width="60" height="60"/>
+      <use href="#human" x="810" y="145" width="60" height="60"/>
+      <use href="#human" x="1090" y="35" width="60" height="60"/>
+      <use href="#human" x="1650" y="175" width="60" height="60"/>
+
+      <g transform="translate(-294 292)"><use class="agent" href="#agent" x="-26" y="-26" width="52" height="52"/></g>
+      <g class="hop hop-1" transform="translate(406 252)"><use class="agent" href="#agent" x="-26" y="-26" width="52" height="52"/></g>
+      <g transform="translate(646 202)"><use class="agent" href="#agent" x="-26" y="-26" width="52" height="52"/></g>
+      <g class="hop hop-2" transform="translate(886 152)"><use class="agent" href="#agent" x="-26" y="-26" width="52" height="52"/></g>
+      <g transform="translate(1166 42)"><use class="agent" href="#agent" x="-26" y="-26" width="52" height="52"/></g>
+      <g transform="translate(1726 182)"><use class="agent" href="#agent" x="-26" y="-26" width="52" height="52"/></g>
+
+      <polygon points="-960,460 -960,425 -760,410 -520,432 -260,408 0,432 200,412 420,434 640,408 860,432 1080,404 1300,428 1440,412 1700,430 1960,406 2200,428 2480,410 2480,460" fill="#F0F8FF"/>
+    </svg>
     </div>
   </section>
 
