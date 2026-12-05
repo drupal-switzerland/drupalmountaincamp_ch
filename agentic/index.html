@@ -163,20 +163,6 @@
           <circle cx="17.5" cy="24" r="3.4" fill="#FFFFFF"/><circle cx="30.5" cy="24" r="3.4" fill="#FFFFFF"/><circle cx="16.6" cy="24.3" r="1.5" fill="#12285F"/><circle cx="29.6" cy="24.3" r="1.5" fill="#12285F"/>
           <path d="M20,30.5 Q24,33.5 28,30.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
         </symbol>
-        <symbol id="bot" viewBox="0 0 48 48">
-          <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="24" y1="5" x2="24" y2="12"/>
-            <circle cx="24" cy="4" r="2.5"/>
-            <rect x="7" y="12" width="34" height="25" rx="8"/>
-            <line x1="3" y1="22" x2="3" y2="28"/>
-            <line x1="45" y1="22" x2="45" y2="28"/>
-            <line x1="19" y1="31" x2="29" y2="31"/>
-            <line x1="17" y1="37" x2="17" y2="44"/>
-            <line x1="31" y1="37" x2="31" y2="44"/>
-          </g>
-          <circle cx="18" cy="23" r="2.75" fill="currentColor"/>
-          <circle cx="30" cy="23" r="2.75" fill="currentColor"/>
-        </symbol>
       </defs>
 
       <g fill="#CCEDF9">
@@ -248,34 +234,61 @@
   <section class="section section-tint" aria-labelledby="ways-title">
     <div class="container stack">
       <h2 id="ways-title">Three ways to be part of it</h2>
-      <ul class="cards cards-3" role="list">
-        <li class="card">
-          <svg class="card-icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" focusable="false">
-            <use href="#bot" x="0" y="0" width="48" height="48" color="#12285F"/>
-            <path d="M44 6h16v12h-8l-4 4v-4h-4z" fill="none" stroke="#006AA9" stroke-width="2.5" stroke-linejoin="round"/>
+      <ul class="ways" role="list">
+        <li>
+          <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+            <g fill="#CCEDF9"><circle cx="30" cy="24" r="1.5" opacity=".6"/><circle cx="110" cy="40" r="1.5" opacity=".5"/><circle cx="250" cy="20" r="2" opacity=".6"/><circle cx="290" cy="58" r="1.5" opacity=".5"/></g>
+            <polygon points="0,150 0,128 80,118 160,128 240,116 320,126 320,150" fill="#CCEDF9"/>
+            <rect x="112" y="102" width="96" height="16" rx="4" fill="#F0F8FF"/>
+            <use href="#human" x="126" y="46" width="60" height="60"/>
+            <use href="#bot-hat" x="182" y="24" width="54" height="54"/>
+            <use href="#human" x="22" y="82" width="42" height="42"/>
+            <use href="#human" x="62" y="88" width="42" height="42"/>
+            <use href="#human" x="222" y="88" width="42" height="42"/>
+            <use href="#human" x="262" y="82" width="42" height="42"/>
           </svg>
-          <p class="eyebrow">Experience</p>
-          <h3>Agents at work</h3>
-          <p>Keynotes, talks and live demos from people who run agents today, on open models and infrastructure they control.</p>
+          <div>
+            <h3>Experience</h3>
+            <p class="ways-what">Agents at work</p>
+            <p class="ways-text">Keynotes, talks and live demos from people who run agents today, on open models and infrastructure they control.</p>
+            <p><a class="ways-link" href="#program">See the program</a></p>
+          </div>
         </li>
-        <li class="card">
-          <svg class="card-icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" focusable="false">
-            <use href="#bot" x="0" y="0" width="48" height="48" color="#12285F"/>
-            <path d="M50 8l-4 6 4 6M58 8l4 6-4 6" fill="none" stroke="#006AA9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <li>
+          <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+            <g fill="#CCEDF9"><circle cx="40" cy="30" r="1.5" opacity=".6"/><circle cx="150" cy="18" r="2" opacity=".6"/><circle cx="270" cy="34" r="1.5" opacity=".5"/></g>
+            <polygon points="0,150 0,124 90,130 180,120 260,130 320,122 320,150" fill="#CCEDF9"/>
+            <use href="#human" x="72" y="62" width="64" height="64"/>
+            <use href="#human" x="184" y="62" width="64" height="64"/>
+            <rect x="60" y="110" width="200" height="9" rx="4.5" fill="#12285F"/>
+            <rect x="74" y="118" width="6" height="16" fill="#12285F"/>
+            <rect x="240" y="118" width="6" height="16" fill="#12285F"/>
+            <rect x="145" y="92" width="30" height="19" rx="3" fill="#12285F"/>
+            <circle cx="160" cy="101" r="3" fill="#CCBAF4"/>
+            <use href="#bot-goggles" x="133" y="30" width="54" height="54"/>
           </svg>
-          <p class="eyebrow">Shape</p>
-          <h3>Hack Apertus</h3>
-          <p>Build agentic solutions for the web on open source and open models, in a hackathon with coaches at every table.</p>
+          <div>
+            <h3>Shape</h3>
+            <p class="ways-what">Hack Apertus</p>
+            <p class="ways-text">Build agentic solutions for the web on open source and open models, in a hackathon with coaches at every table.</p>
+            <p><a class="ways-link" href="#hack">About the hack</a></p>
+          </div>
         </li>
-        <li class="card">
-          <svg class="card-icon" viewBox="0 0 96 48" width="96" height="48" aria-hidden="true" focusable="false">
-            <use href="#bot" x="0" y="8" width="40" height="40" color="#12285F"/>
-            <use href="#bot" x="56" y="8" width="40" height="40" color="#12285F"/>
-            <path d="M40 24 Q48 12 56 24" fill="none" stroke="#006AA9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 5"/>
+        <li>
+          <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+            <g fill="#CCEDF9"><circle cx="24" cy="40" r="1.5" opacity=".5"/><circle cx="160" cy="22" r="2" opacity=".6"/><circle cx="296" cy="30" r="1.5" opacity=".6"/></g>
+            <polygon points="0,150 0,126 100,120 200,130 320,122 320,150" fill="#CCEDF9"/>
+            <use href="#human" x="52" y="62" width="64" height="64"/>
+            <g transform="translate(268 0) scale(-1 1)"><use href="#human" x="0" y="62" width="64" height="64"/></g>
+            <use href="#bot-scarf" x="106" y="36" width="52" height="52"/>
+            <use href="#bot-flag" x="162" y="36" width="52" height="52"/>
           </svg>
-          <p class="eyebrow">Exchange</p>
-          <h3>Summits</h3>
-          <p>Half-day summits for education and finance: small rooms where practitioners compare what works and what holds them back.</p>
+          <div>
+            <h3>Exchange</h3>
+            <p class="ways-what">Summits</p>
+            <p class="ways-text">Half-day summits for education and finance: small rooms where practitioners compare what works and what holds them back.</p>
+            <p><a class="ways-link" href="#summits-title">About the summits</a></p>
+          </div>
         </li>
       </ul>
     </div>
