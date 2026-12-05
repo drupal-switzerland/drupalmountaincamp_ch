@@ -431,6 +431,8 @@ svg {
     }
   }
   .agent {
+    transform-box: fill-box;
+    transform-origin: center;
     animation: hover 3.2s ease-in-out infinite alternate;
   }
   .scene-cloud {
@@ -461,8 +463,12 @@ svg {
 }
 
 @keyframes hover {
+  from {
+    rotate: -5deg;
+  }
   to {
-    translate: 0 -5px;
+    translate: 0 -6px;
+    rotate: 5deg;
   }
 }
 
