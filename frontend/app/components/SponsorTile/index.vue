@@ -10,14 +10,14 @@
   >
     <template v-if="image || icon">
       <!-- The logo is decorative; the sponsor name below names the tile. -->
-      <span class="block max-w-full" :style="logoStyle" aria-hidden="true">
+      <span class="block" :style="logoStyle" aria-hidden="true">
         <img
           v-if="image"
           :src="toDrupalFilePath(image.urlPath)"
           :srcset="srcset || undefined"
-          :sizes="srcset ? logoStyle.width : undefined"
-          :width="renderedSize?.width"
-          :height="renderedSize?.height"
+          :sizes="srcset ? maxLogoWidth : undefined"
+          :width="intrinsicSize?.width"
+          :height="intrinsicSize?.height"
           alt=""
           class="size-full object-contain"
           loading="lazy"
@@ -38,7 +38,7 @@
 
 <script lang="ts" setup>
 import type { NodeSponsorFragment } from '#graphql-operations'
-import { type LogoBox, logoSize, logoSrcset } from '~/helpers/sponsors'
+import { type LogoBox, logoSrcset } from '~/helpers/sponsors'
 import { toDrupalFilePath } from '~/helpers/drupalFiles'
 
 const props = defineProps<{
@@ -50,21 +50,32 @@ const props = defineProps<{
 }>()
 
 const href = computed(() => props.sponsor.link?.uri?.path)
-const isDark = computed(() => props.sponsor.logoBackground === 'dark')
+// Side padding of a padded tile (px-4 on each side), added back to the logo
+// width when a navy tile drops its padding.
+const TILE_SIDE_PADDING = 32
+const background = computed(() => props.sponsor.logoBackground)
+const isDark = computed(() => ['dark', 'navy'].includes(background.value ?? ''))
+// A navy logo box blends into a tile of the same colour, so the logo runs to
+// the tile's edge: its own navy margin is the padding.
+const fillsTile = computed(() => background.value === 'navy')
 const shapeClass = computed(() => {
   if (props.pill) {
     return [
-      'gradient-border rounded-full px-8 py-4',
-      isDark.value
-        ? '[--gradient-fill:linear-gradient(theme(colors.gray.900),theme(colors.gray.900))]'
-        : '',
+      'gradient-border rounded-full',
+      fillsTile.value ? 'overflow-hidden px-4 py-1' : 'px-8 py-4',
+      {
+        dark: '[--gradient-fill:linear-gradient(theme(colors.gray.900),theme(colors.gray.900))]',
+        navy: '[--gradient-fill:linear-gradient(#03163d,#03163d)]',
+      }[background.value ?? ''] ?? '',
     ]
   }
   return [
-    'rounded-xl border px-4 py-3 shadow-[0_2px_6px_rgba(18,40,95,0.12)]',
-    isDark.value
-      ? 'border-gray-900 bg-gray-900'
-      : 'border-primary-500/25 bg-white',
+    'rounded-xl border shadow-[0_2px_6px_rgba(18,40,95,0.12)]',
+    fillsTile.value ? 'overflow-hidden p-0' : 'px-4 py-3',
+    {
+      dark: 'border-gray-900 bg-gray-900',
+      navy: 'border-[#03163d] bg-[#03163d]',
+    }[background.value ?? ''] ?? 'border-primary-500/25 bg-white',
   ]
 })
 const media = computed(() => props.sponsor.logo?.first?.entity)
@@ -88,6 +99,8 @@ const icon = computed(() => {
   return entity && 'svg' in entity ? entity : null
 })
 
+// Also the <img>'s width and height, so the browser knows its ratio before
+// the file loads.
 const intrinsicSize = computed(() => {
   const source = image.value ?? icon.value?.svg?.first
   return source?.width && source.height
@@ -95,27 +108,27 @@ const intrinsicSize = computed(() => {
     : null
 })
 
-// The size the logo is laid out at; also the <img>'s width and height, so the
-// browser knows its ratio before the file loads.
-const renderedSize = computed(() => {
-  const size = intrinsicSize.value
-  return size ? logoSize(size.width, size.height, props.box) : null
-})
+const maxLogoWidth = computed(
+  () => `${props.box.maxWidth + (fillsTile.value ? TILE_SIDE_PADDING : 0)}px`,
+)
 
-// Width plus aspect ratio (not a fixed height) so a logo can shrink with
-// max-width on narrow screens without distorting.
+// Every logo takes the tile's full width; its height follows its shape, so
+// the tile grows to fit it. The cap keeps a logo small in a tile that
+// stretches with its column.
 const logoStyle = computed(() => {
   const size = intrinsicSize.value
   // Drupal stores no dimensions for SVG uploads; the SVG then scales to fit
   // the box and keeps its own aspect ratio.
   if (!size) {
     return {
-      width: `${props.box.maxWidth}px`,
+      width: '100%',
+      maxWidth: maxLogoWidth.value,
       height: `${props.box.maxHeight}px`,
     }
   }
   return {
-    width: `${renderedSize.value?.width}px`,
+    width: '100%',
+    maxWidth: maxLogoWidth.value,
     aspectRatio: `${size.width} / ${size.height}`,
   }
 })
