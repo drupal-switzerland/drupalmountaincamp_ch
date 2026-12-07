@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import SponsorTile from '../components/SponsorTile/index.vue'
-import { LOGO_BOXES, logoSize } from '../helpers/sponsors'
+import { LOGO_BOXES } from '../helpers/sponsors'
 
 function sponsor(width: number, height: number) {
   return {
@@ -19,26 +19,26 @@ function sponsor(width: number, height: number) {
 }
 
 describe('SponsorTile logo', () => {
-  it('carries the width and height it is laid out at', async () => {
+  it('carries its own width and height, so the ratio is known before load', async () => {
     const wrapper = await mountSuspended(SponsorTile, {
       props: { sponsor: sponsor(400, 173), box: LOGO_BOXES.standard },
     })
-    const expected = logoSize(400, 173, LOGO_BOXES.standard)
     const img = wrapper.get('img')
 
-    expect(img.attributes('width')).toBe(String(expected.width))
-    expect(img.attributes('height')).toBe(String(expected.height))
+    expect(img.attributes('width')).toBe('400')
+    expect(img.attributes('height')).toBe('173')
   })
 
-  it('keeps the box that sizes the logo, so nothing moves', async () => {
+  it('takes the full width of the tile, with the height from its shape', async () => {
     const wrapper = await mountSuspended(SponsorTile, {
       props: { sponsor: sponsor(400, 173), box: LOGO_BOXES.standard },
     })
-    const expected = logoSize(400, 173, LOGO_BOXES.standard)
-    const box = wrapper.get('span[aria-hidden="true"]')
+    const style = wrapper.get('span[aria-hidden="true"]').attributes('style')
 
-    expect(box.attributes('style')).toContain(`width: ${expected.width}px`)
-    expect(box.attributes('style')).toContain('aspect-ratio: 400 / 173')
+    expect(style).toContain('width: 100%')
+    expect(style).toContain('aspect-ratio: 400 / 173')
+    expect(style).toContain('max-width: 168px')
+    expect(style).not.toContain('height')
     expect(wrapper.get('img').classes()).toContain('size-full')
   })
 })

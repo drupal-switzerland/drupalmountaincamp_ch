@@ -51,7 +51,7 @@
             class="flex flex-col gap-2"
           >
             <h3 class="label text-primary-500">{{ tier.label }}</h3>
-            <ul class="flex flex-wrap gap-4">
+            <ul class="flex flex-wrap items-center gap-4">
               <li v-for="sponsor in tier.sponsors" :key="sponsor.uuid">
                 <SponsorTile
                   :sponsor
@@ -77,7 +77,7 @@
             class="flex flex-col gap-3"
           >
             <h3 class="label">{{ group.label }}</h3>
-            <ul class="flex flex-wrap gap-4">
+            <ul class="flex flex-wrap items-center gap-4">
               <li v-for="sponsor in group.sponsors" :key="sponsor.uuid">
                 <SponsorTile
                   :sponsor
@@ -148,7 +148,7 @@ const sponsorsTitleId = useId()
 const ctaTitleId = useId()
 const { currentByTier } = await useCurrentSponsors()
 
-const STANDARD_TILE = 'h-[72px] w-[200px]'
+const STANDARD_TILE = 'w-[200px]'
 
 // The paid tiers as one panel, each a size smaller; Silver tiles match the partner tiles.
 const sponsorTiers = computed(() =>
@@ -157,13 +157,13 @@ const sponsorTiers = computed(() =>
       key: 'platinum',
       label: $texts('sponsors.platinum', 'Platinum'),
       box: LOGO_BOXES.large,
-      tileClass: 'h-[100px] w-[280px]',
+      tileClass: 'w-[280px]',
     },
     {
       key: 'gold',
       label: $texts('sponsors.gold', 'Gold'),
       box: LOGO_BOXES.medium,
-      tileClass: 'h-[88px] w-[240px]',
+      tileClass: 'w-[240px]',
     },
     {
       key: 'silver',
@@ -175,7 +175,7 @@ const sponsorTiers = computed(() =>
       key: 'bronze',
       label: $texts('sponsors.bronze', 'Bronze'),
       box: LOGO_BOXES.small,
-      tileClass: 'h-[60px] w-[160px]',
+      tileClass: 'w-[160px]',
     },
   ]
     .map((tier) => ({ ...tier, sponsors: currentByTier.value[tier.key] ?? [] }))

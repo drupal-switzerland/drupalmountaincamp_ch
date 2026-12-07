@@ -17,6 +17,9 @@ settings:
     -
       value: dark
       label: Dark
+    -
+      value: navy
+      label: Navy
   allowed_values_function: ''
 module: options
 locked: false

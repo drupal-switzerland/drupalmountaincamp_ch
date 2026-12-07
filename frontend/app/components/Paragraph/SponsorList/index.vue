@@ -157,12 +157,12 @@ const TOP_TIERS = new Set(['diamond', 'platinum'])
 const TOP_TILE = {
   box: LOGO_BOXES.pillPlatinum,
   tileClass:
-    'h-[150px] w-[320px] max-w-full shadow-[0_18px_36px_-18px_rgba(18,40,95,0.6)]',
+    'w-[320px] max-w-full shadow-[0_18px_36px_-18px_rgba(18,40,95,0.6)]',
   openClass: 'h-[96px] w-[220px]',
 }
 const LARGE_TILE = {
   box: LOGO_BOXES.pillLarge,
-  tileClass: 'h-[116px] w-[250px] max-w-full',
+  tileClass: 'w-[250px] max-w-full',
   openClass: 'h-[76px] w-[180px]',
 }
 type Tile = { box: LogoBox; tileClass: string; openClass: string }
@@ -174,7 +174,7 @@ const TILE_BY_TIER: Record<string, Tile> = {
 }
 const DEFAULT_TILE = {
   box: LOGO_BOXES.pillSmall,
-  tileClass: 'h-[88px] w-[190px] max-w-full',
+  tileClass: 'w-[190px] max-w-full',
   openClass: 'h-[60px] w-[150px]',
 }
 

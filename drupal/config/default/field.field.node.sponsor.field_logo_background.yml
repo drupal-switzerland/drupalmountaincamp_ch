@@ -12,7 +12,7 @@ field_name: field_logo_background
 entity_type: node
 bundle: sponsor
 label: 'Logo background'
-description: 'White for almost every logo. Dark only when the sponsor has no version of the logo that works on white.'
+description: 'White for almost every logo. Dark only when the sponsor has no version of the logo that works on white. Navy when the logo is a navy box (#03163D): the tile takes that colour and the logo fills it.'
 required: true
 translatable: false
 default_value:
