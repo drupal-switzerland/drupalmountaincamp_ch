@@ -54,7 +54,9 @@ const href = computed(() => props.sponsor.link?.uri?.path)
 // width when a navy tile drops its padding.
 const TILE_SIDE_PADDING = 32
 const background = computed(() => props.sponsor.logoBackground)
-const isDark = computed(() => ['dark', 'navy'].includes(background.value ?? ''))
+const isDark = computed(() =>
+  ['dark', 'navy', 'midnight'].includes(background.value ?? ''),
+)
 // A navy logo box blends into a tile of the same colour, so the logo runs to
 // the tile's edge: its own navy margin is the padding.
 const fillsTile = computed(() => background.value === 'navy')
@@ -66,6 +68,7 @@ const shapeClass = computed(() => {
       {
         dark: '[--gradient-fill:linear-gradient(theme(colors.gray.900),theme(colors.gray.900))]',
         navy: '[--gradient-fill:linear-gradient(#03163d,#03163d)]',
+        midnight: '[--gradient-fill:linear-gradient(#09132e,#09132e)]',
       }[background.value ?? ''] ?? '',
     ]
   }
@@ -75,6 +78,7 @@ const shapeClass = computed(() => {
     {
       dark: 'border-gray-900 bg-gray-900',
       navy: 'border-[#03163d] bg-[#03163d]',
+      midnight: 'border-[#09132e] bg-[#09132e]',
     }[background.value ?? ''] ?? 'border-primary-500/25 bg-white',
   ]
 })

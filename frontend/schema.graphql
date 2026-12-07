@@ -3421,12 +3421,12 @@ type NodeSponsor implements Entity & EntityLinkable & EntityRevisionable & Node 
   fieldLinkRawField: FieldItemListLink
 
   """
-  {value} {field: field_logo_background} White for almost every logo. Dark only when the sponsor has no version of the logo that works on white. Navy when the logo is a navy box (#03163D): the tile takes that colour and the logo fills it.
+  {value} {field: field_logo_background} White for almost every logo. Dark only when the sponsor has no version of the logo that works on white. Navy when the logo is a navy box (#03163D): the tile takes that colour and the logo fills it. Midnight navy (#09132E) for a transparent logo in soft colours that needs a darker tile than Dark.
   """
   fieldLogoBackground: String
 
   """
-  {field: field_logo_background} White for almost every logo. Dark only when the sponsor has no version of the logo that works on white. Navy when the logo is a navy box (#03163D): the tile takes that colour and the logo fills it.
+  {field: field_logo_background} White for almost every logo. Dark only when the sponsor has no version of the logo that works on white. Navy when the logo is a navy box (#03163D): the tile takes that colour and the logo fills it. Midnight navy (#09132E) for a transparent logo in soft colours that needs a darker tile than Dark.
   """
   fieldLogoBackgroundRawField: FieldItemListListString
 

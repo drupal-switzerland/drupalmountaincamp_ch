@@ -68,4 +68,11 @@ describe('SponsorTile background', () => {
     const wrapper = await mountWith('dark')
     expect(wrapper.get('.sr-only').text()).toBe('The DropTimes')
   })
+
+  it('is midnight navy with the usual padding for midnight', async () => {
+    const tile = (await mountWith('midnight')).get('a')
+    expect(tile.classes()).toContain('bg-[#09132e]')
+    expect(tile.classes()).toContain('px-4')
+    expect(tile.classes()).not.toContain('bg-white')
+  })
 })
