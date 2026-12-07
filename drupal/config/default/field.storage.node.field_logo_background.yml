@@ -20,6 +20,9 @@ settings:
     -
       value: navy
       label: Navy
+    -
+      value: midnight
+      label: 'Midnight navy'
   allowed_values_function: ''
 module: options
 locked: false
