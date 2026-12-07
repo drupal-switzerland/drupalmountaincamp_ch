@@ -32,15 +32,19 @@
 :root {
   color-scheme: light;
   --navy: #12285f;
-  --blue: #006aa9;
-  --sky: #009cde;
-  --ice: #ccedf9;
+  --violet: #4a1fa8;
+  --orchid: #a98bff;
+  --cyan: #33d6ff;
+  --mist: #e5dcff;
   --lilac: #ccbaf4;
-  --tint: #f0f8ff;
+  --tint: #f6f2ff;
   --white: #fff;
   --text: #12285f;
   --muted: #353f57;
   --line: #c8d3e6;
+  /* Every point of the gradient is at least 7:1 on navy. */
+  --glow: linear-gradient(90deg, #c6b2ff, #8fc4ff, var(--cyan));
+  --dusk: linear-gradient(180deg, var(--navy), #3d2c9f 60%, #c04fd6);
   --heading: 'ZT Gatha', 'ZT Gatha Fallback', system-ui, sans-serif;
   --body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --radius: 1rem;
@@ -95,17 +99,19 @@ p {
 }
 
 a {
-  color: var(--blue);
+  color: var(--navy);
   text-underline-offset: 0.15em;
 }
 
 a:hover {
-  color: var(--navy);
+  color: var(--violet);
 }
 
 :where(a, summary, input):focus-visible {
-  outline: 3px solid var(--sky);
+  /* The white ring inside the outline keeps it visible on the dark sections. */
+  outline: 3px solid var(--violet);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--white);
   border-radius: 4px;
 }
 
@@ -174,11 +180,11 @@ svg {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--violet);
 }
 
 .eyebrow-on-dark {
-  color: var(--ice);
+  color: var(--mist);
 }
 
 /* Buttons: pills, as on drupalmountaincamp.ch */
@@ -203,7 +209,7 @@ svg {
 }
 
 .button-light:hover {
-  background: var(--ice);
+  background: var(--mist);
   color: var(--navy);
 }
 
@@ -213,7 +219,7 @@ svg {
 }
 
 .button-dark:hover {
-  background: var(--blue);
+  background: var(--violet);
   color: var(--white);
 }
 
@@ -290,13 +296,13 @@ svg {
 }
 
 .nav-list a:not(.button):hover {
-  color: var(--ice);
+  color: var(--mist);
   text-decoration: underline;
 }
 
 /* Hero: the name leads, then one row of tagline, facts and actions, then the
    scene. The gradient sits behind the scene only, so text stays on navy at
-   any zoom (white on sky is ~3:1). */
+   any zoom (white on the horizon colour is under 4:1). */
 .hero {
   background: var(--navy);
   color: var(--white);
@@ -315,7 +321,12 @@ svg {
 }
 
 .hero .accent {
-  color: var(--sky);
+  background: var(--glow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
 }
 
 .hero-row {
@@ -336,7 +347,7 @@ svg {
   font-weight: 700;
   font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
   line-height: 1.1;
-  color: var(--ice);
+  color: var(--mist);
 }
 
 .hero-facts {
@@ -347,7 +358,7 @@ svg {
 }
 
 .hero-facts dt {
-  color: var(--ice);
+  color: var(--mist);
   font-size: 1rem;
 }
 
@@ -378,7 +389,7 @@ svg {
   /* The viewBox is 3440 wide, so a band of 100vw * 460 / 3440 or taller
      never crops the summit. Narrow screens show the middle. */
   block-size: max(clamp(11rem, 24vw, 19rem), 13.4vw);
-  background: linear-gradient(180deg, var(--navy), #0b5a9a 60%, var(--sky));
+  background: var(--dusk);
 }
 
 /* A travelling agent keeps its transform attribute where offset-path is not
@@ -412,7 +423,7 @@ svg {
 }
 
 .motion-toggle input {
-  accent-color: var(--sky);
+  accent-color: var(--orchid);
 }
 
 /* Continuous motion, only for users who allow it. It runs longer than five
@@ -558,7 +569,7 @@ svg {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  background: linear-gradient(180deg, var(--navy), #0b5a9a 70%, var(--sky));
+  background: var(--dusk);
 }
 
 .ways div {
@@ -585,12 +596,11 @@ svg {
 }
 
 .ways-link {
-  color: var(--blue);
   font-weight: 700;
 }
 
 .card-navy {
-  background: #1d3a7a;
+  background: #26307f;
 }
 
 .section-navy .card p,
@@ -609,7 +619,7 @@ svg {
 
 .day {
   font-weight: 700;
-  color: var(--ice);
+  color: var(--mist);
 }
 
 /* Program: the main stage day is the large white card between the other two. */
@@ -638,11 +648,11 @@ svg {
 }
 
 .section-navy .program-lead .day {
-  color: var(--blue);
+  color: var(--violet);
 }
 
 .section-navy .intro p {
-  color: var(--ice);
+  color: var(--mist);
 }
 
 .link-on-dark {
@@ -651,7 +661,7 @@ svg {
 }
 
 .link-on-dark:hover {
-  color: var(--ice);
+  color: var(--mist);
 }
 
 .avatar {
@@ -660,7 +670,7 @@ svg {
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 3px var(--ice);
+  box-shadow: 0 0 0 3px var(--mist);
 }
 
 .talk {
@@ -737,7 +747,7 @@ svg {
 }
 
 .hack-num {
-  color: var(--blue);
+  color: var(--violet);
 }
 
 .hack-note,
@@ -770,7 +780,7 @@ svg {
 
 .hack-summit .hack-note {
   margin-block-start: auto;
-  color: var(--ice);
+  color: var(--mist);
 }
 
 /* Each step is one rise taller than the one before. The nginx CSP allows no
@@ -860,12 +870,12 @@ svg {
 
 .ticket-main p:not(.eyebrow) {
   max-width: 34rem;
-  color: var(--ice);
+  color: var(--mist);
 }
 
 .ticket-stub {
   position: relative;
-  background: #1d3a7a;
+  background: #26307f;
 }
 
 .ticket-stub::before,
@@ -944,7 +954,7 @@ svg {
 .partners {
   padding: clamp(1.75rem, 4vw, 3rem);
   border-radius: var(--radius);
-  background: var(--ice);
+  background: var(--mist);
 }
 
 /* FAQ: native details as white rows, marker drawn before the label */
@@ -999,7 +1009,7 @@ svg {
 /* Footer */
 .site-footer {
   background: var(--navy);
-  color: var(--ice);
+  color: var(--mist);
 }
 
 .footer-partners {
@@ -1069,11 +1079,16 @@ svg {
 }
 
 .footer-links a:hover {
-  color: var(--ice);
+  color: var(--mist);
 }
 
 @media (forced-colors: active) {
   .button {
     border-color: ButtonText;
+  }
+
+  .hero .accent {
+    background: none;
+    color: CanvasText;
   }
 }
