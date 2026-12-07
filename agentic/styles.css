@@ -44,7 +44,7 @@
   --line: #c8d3e6;
   /* Every point of the gradient is at least 7:1 on navy. */
   --glow: linear-gradient(90deg, #c6b2ff, #8fc4ff, var(--cyan));
-  --dusk: linear-gradient(180deg, var(--navy), #3d2c9f 60%, #c04fd6);
+  --dusk: linear-gradient(180deg, var(--navy), #3d2c9f 55%, #2f6fd0);
   --heading: 'ZT Gatha', 'ZT Gatha Fallback', system-ui, sans-serif;
   --body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --radius: 1rem;
@@ -386,9 +386,9 @@ svg {
 .scene {
   display: block;
   inline-size: 100%;
-  /* The viewBox is 3440 wide, so a band of 100vw * 460 / 3440 or taller
+  /* The viewBox is 3440 wide, so a band of 100vw * 510 / 3440 or taller
      never crops the summit. Narrow screens show the middle. */
-  block-size: max(clamp(11rem, 24vw, 19rem), 13.4vw);
+  block-size: max(clamp(12.2rem, 26.6vw, 21rem), 14.9vw);
   background: var(--dusk);
 }
 
@@ -399,11 +399,14 @@ svg {
     transform: none;
     offset-rotate: 0deg;
   }
-  .hop-1 {
-    offset-path: path('M406,252 Q480,132 554,202');
+  .fly-1 {
+    offset-path: path('M436,262 Q480,150 528,212');
   }
-  .hop-2 {
-    offset-path: path('M886,152 Q980,4 1074,42');
+  .fly-3 {
+    offset-path: path('M916,160 Q990,20 1046,46');
+  }
+  .fly-5 {
+    offset-path: path('M1200,70 Q1420,60 1604,190');
   }
 }
 
@@ -436,9 +439,17 @@ svg {
     .hop {
       animation: hop 18s ease-in-out infinite;
     }
-    .hop-2 {
+    .fly-1 {
+      animation-delay: -3s;
+      animation-duration: 18s;
+    }
+    .fly-3 {
       animation-delay: -9s;
-      animation-duration: 24s;
+      animation-duration: 22s;
+    }
+    .fly-5 {
+      animation-delay: -15s;
+      animation-duration: 26s;
     }
   }
   .agent {
@@ -1082,7 +1093,179 @@ svg {
   color: var(--mist);
 }
 
+.brand-link {
+  display: block;
+}
+
+.kit-top h1 {
+  font-size: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+}
+
+.kit-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-jump a {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.kit-jump a:hover {
+  color: var(--mist);
+}
+
+.kit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-tint {
+  background: var(--tint);
+}
+
+@media (min-width: 48rem) {
+  .kit-wide {
+    grid-column: span 2;
+  }
+}
+
+.kit-show {
+  display: grid;
+  place-items: center;
+  min-block-size: 11rem;
+  padding: 1.5rem;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.kit-show img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.kit-on-navy {
+  background: var(--navy);
+}
+
+.kit-on-white {
+  background: var(--white);
+}
+
+.section-tint .kit-on-white {
+  background: var(--tint);
+}
+
+.kit-flush {
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.kit-square {
+  inline-size: 8rem;
+  border-radius: 0.75rem;
+}
+
+.kit-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  margin-block-start: auto;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.kit-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-swatches .card {
+  gap: 0.25rem;
+  padding: 1.25rem;
+}
+
+.swatch {
+  display: block;
+  block-size: 5rem;
+  margin-block-end: 0.5rem;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.swatch-navy {
+  background: var(--navy);
+}
+
+.swatch-violet {
+  background: var(--violet);
+}
+
+.swatch-lilac {
+  background: #c6b2ff;
+}
+
+.swatch-cyan {
+  background: var(--cyan);
+}
+
+.swatch-mist {
+  background: var(--mist);
+}
+
+.swatch-glow {
+  background: var(--glow);
+}
+
+.card p.kit-type-heading,
+.card p.kit-type-text {
+  color: var(--navy);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.kit-type-heading {
+  font-family: var(--heading);
+  font-weight: 700;
+}
+
+.kit-texts {
+  align-items: start;
+}
+
+.kit-facts {
+  gap: 1rem;
+  margin: 0;
+}
+
+.kit-facts dt {
+  font-size: 1rem;
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.kit-facts dd {
+  margin: 0;
+}
+
 @media (forced-colors: active) {
+  .swatch {
+    forced-color-adjust: none;
+  }
+
   .button {
     border-color: ButtonText;
   }
