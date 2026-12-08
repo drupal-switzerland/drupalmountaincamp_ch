@@ -308,7 +308,7 @@ export type KitColour = {
   name: string
   hex: string
   use: string
-  /** Tailwind class of the swatch. */
+  /** Tailwind classes of the swatch and the text on it. */
   swatch: string
 }
 
@@ -317,37 +317,37 @@ export const COLOURS: KitColour[] = [
     name: 'Navy',
     hex: '#12285F',
     use: 'Text, and dark backgrounds.',
-    swatch: 'bg-brand-navy',
+    swatch: 'bg-brand-navy text-white',
   },
   {
     name: 'Blue',
     hex: '#006AA9',
     use: 'Links and small accents on white.',
-    swatch: 'bg-brand-blue',
+    swatch: 'bg-brand-blue text-white',
   },
   {
     name: 'Sky',
     hex: '#009CDE',
     use: 'Text on navy, large headings on white.',
-    swatch: 'bg-brand-sky',
+    swatch: 'bg-brand-sky text-brand-navy',
   },
   {
     name: 'Ice',
     hex: '#CCEDF9',
     use: 'Background with navy text.',
-    swatch: 'bg-brand-ice',
+    swatch: 'bg-brand-ice text-brand-navy',
   },
   {
     name: 'Lilac',
     hex: '#CCBAF4',
     use: 'Background with navy text.',
-    swatch: 'bg-brand-lilac',
+    swatch: 'bg-brand-lilac text-brand-navy',
   },
   {
     name: 'Tint',
     hex: '#F0F8FF',
     use: 'Page background with navy text.',
-    swatch: 'bg-brand-tint',
+    swatch: 'bg-brand-tint text-brand-navy',
   },
 ]
 
@@ -443,17 +443,48 @@ export const PAGE_LINKS: KitLink[] = [
   { text: 'Code of Conduct', href: '/code-conduct' },
 ]
 
-export const SECTIONS = [
-  { id: 'logos', title: 'Logos' },
-  { id: 'pictures', title: 'Pictures' },
-  { id: 'speakers', title: 'Speakers and sponsors' },
-  { id: 'backgrounds', title: 'Empty post backgrounds' },
-  { id: 'qr-codes', title: 'QR codes' },
-  { id: 'colours', title: 'Colours' },
-  { id: 'fonts', title: 'Fonts' },
-  { id: 'facts', title: 'Facts' },
-  { id: 'texts', title: 'Texts' },
-  { id: 'contact', title: 'Contact' },
-] as const
+type KitSection = { id: string; title: string }
+
+export const SECTION_GROUPS: {
+  id: string
+  title: string
+  sections: KitSection[]
+}[] = [
+  {
+    id: 'identity',
+    title: 'Identity',
+    sections: [
+      { id: 'logos', title: 'Logo' },
+      { id: 'colours', title: 'Colours' },
+      { id: 'fonts', title: 'Fonts' },
+    ],
+  },
+  {
+    id: 'words',
+    title: 'Words',
+    sections: [
+      { id: 'taglines', title: 'Taglines' },
+      { id: 'texts', title: 'Texts' },
+      { id: 'facts', title: 'Facts' },
+    ],
+  },
+  {
+    id: 'downloads',
+    title: 'Downloads',
+    sections: [
+      { id: 'pictures', title: 'Pictures' },
+      { id: 'speakers', title: 'Speakers and sponsors' },
+      { id: 'backgrounds', title: 'Empty post backgrounds' },
+      { id: 'qr-codes', title: 'QR codes' },
+    ],
+  },
+  {
+    id: 'more',
+    title: 'Contact and more',
+    sections: [],
+  },
+]
+
+export const SECTIONS = SECTION_GROUPS.flatMap((group) => group.sections)
 
 export const kitFileUrl = (file: string) => `${MEDIA_KIT_FILES_PATH}/${file}`

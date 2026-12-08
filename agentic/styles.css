@@ -1097,26 +1097,126 @@ svg {
   display: block;
 }
 
+.kit-top {
+  background: var(--mist);
+}
+
+.kit-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
 .kit-top h1 {
   font-size: clamp(2.75rem, 1.5rem + 5vw, 5rem);
 }
 
+.kit-band-logo {
+  inline-size: clamp(9rem, 20vw, 14rem);
+  block-size: auto;
+}
+
 .kit-jump {
+  padding-block: 1.5rem;
+  background: var(--white);
+}
+
+.kit-jump-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem 2rem;
+}
+
+.kit-jump-group {
+  margin: 0 0 0.25rem;
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.kit-jump ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 0.25rem 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .kit-jump a {
-  color: var(--white);
+  color: var(--navy);
   font-weight: 700;
 }
 
-.kit-jump a:hover {
-  color: var(--mist);
+.kit-sheet {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  padding-block: 1.5rem;
+}
+
+@media (min-width: 50rem) {
+  .kit-sheet {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+.kit-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kit-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+.kit-blocks li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: 10rem;
+  padding: 1rem;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.kit-blocks .kit-block-navy {
+  color: var(--white);
+  background: var(--navy);
+}
+
+.kit-blocks .kit-block-violet {
+  color: var(--white);
+  background: var(--violet);
+}
+
+.kit-blocks .kit-block-lilac {
+  background: #c6b2ff;
+}
+
+.kit-blocks .kit-block-cyan {
+  background: var(--cyan);
+}
+
+.kit-blocks .kit-block-mist {
+  background: var(--mist);
+}
+
+.kit-blocks .kit-block-glow {
+  background: var(--glow);
+}
+
+.kit-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .kit-grid {
@@ -1185,55 +1285,10 @@ svg {
   font-weight: 700;
 }
 
-.kit-swatches {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 1.5rem;
+.kit-specimen p {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.kit-swatches .card {
-  gap: 0.25rem;
-  padding: 1.25rem;
-}
-
-.swatch {
-  display: block;
-  block-size: 5rem;
-  margin-block-end: 0.5rem;
-  border-radius: calc(var(--radius) / 2);
-}
-
-.swatch-navy {
-  background: var(--navy);
-}
-
-.swatch-violet {
-  background: var(--violet);
-}
-
-.swatch-lilac {
-  background: #c6b2ff;
-}
-
-.swatch-cyan {
-  background: var(--cyan);
-}
-
-.swatch-mist {
-  background: var(--mist);
-}
-
-.swatch-glow {
-  background: var(--glow);
-}
-
-.card p.kit-type-heading,
-.card p.kit-type-text {
   color: var(--navy);
-  font-size: 2rem;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
   line-height: 1.1;
 }
 
@@ -1262,7 +1317,7 @@ svg {
 }
 
 @media (forced-colors: active) {
-  .swatch {
+  .kit-blocks li {
     forced-color-adjust: none;
   }
 

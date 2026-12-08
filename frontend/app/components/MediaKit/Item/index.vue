@@ -34,7 +34,7 @@
 <script lang="ts" setup>
 import { kitFileUrl, type KitItem, type KitPreview } from '~/helpers/mediaKit'
 
-withDefaults(defineProps<KitItem & { headingTag?: 'h3' | 'h4' }>(), {
+withDefaults(defineProps<KitItem & { headingTag?: 'h3' | 'h4' | 'h5' }>(), {
   headingTag: 'h3',
   wide: false,
   square: false,

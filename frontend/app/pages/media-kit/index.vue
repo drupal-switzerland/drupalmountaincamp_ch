@@ -9,164 +9,149 @@
     <div class="snow-blocks pb-16 text-primary-500 md:text-lg">
       <div class="container">
         <nav :aria-label="JUMP_LABEL">
-          <ul class="flex flex-wrap gap-x-6 gap-y-2 font-bold">
-            <li v-for="section in SECTIONS" :key="section.id">
-              <a :href="`#${section.id}`" class="link underline">
-                {{ section.title }}
+          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li v-for="group in SECTION_GROUPS" :key="group.id">
+              <a :href="`#${group.id}`" class="link font-bold text-brand-blue">
+                {{ group.title }}
               </a>
+              <ul
+                v-if="group.sections.length"
+                class="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-bold"
+              >
+                <li v-for="section in group.sections" :key="section.id">
+                  <a :href="`#${section.id}`" class="link underline">
+                    {{ section.title }}
+                  </a>
+                </li>
+              </ul>
             </li>
           </ul>
         </nav>
       </div>
 
-      <section id="logos" class="container" aria-labelledby="logos-title">
-        <h2 id="logos-title" :class="H2">Logos</h2>
-        <p :class="INTRO">
-          Use the logo as it is. Keep free space around it, at least the height
-          of one letter. Do not recolour, stretch or rotate it.
-        </p>
-        <ul :class="GRID">
-          <MediaKitItem v-for="item in LOGOS" :key="item.title" v-bind="item" />
-        </ul>
-      </section>
+      <section id="identity" class="container" aria-labelledby="identity-title">
+        <h2 id="identity-title" :class="H2">Identity</h2>
 
-      <section id="pictures" class="container" aria-labelledby="pictures-title">
-        <h2 id="pictures-title" :class="H2">Pictures for LinkedIn and posts</h2>
-        <p :class="INTRO">
-          Ready to upload. The LinkedIn sizes are twice what LinkedIn asks for,
-          so they stay sharp.
-        </p>
-        <ul :class="GRID">
-          <MediaKitItem
-            v-for="item in PICTURES"
-            :key="item.title"
-            v-bind="item"
-          />
-        </ul>
-      </section>
-
-      <section id="speakers" class="container" aria-labelledby="speakers-title">
-        <h2 id="speakers-title" :class="H2">Speakers and sponsors</h2>
-        <p :class="INTRO">
-          The pictures from our posts, to share or to reuse. All speakers and
-          sponsors are on the
-          <NuxtLink to="/speakers" class="link underline">speakers</NuxtLink>
-          and
-          <NuxtLink to="/sponsors" class="link underline">sponsors</NuxtLink>
-          pages.
-        </p>
-        <h3 :class="H3SECTION">Speakers</h3>
-        <ul :class="GRID">
-          <MediaKitItem
-            v-for="item in SPEAKERS"
-            :key="item.title"
-            v-bind="item"
-            heading-tag="h4"
-          />
-        </ul>
-        <h3 :class="H3SECTION">Sponsors</h3>
-        <ul :class="GRID">
-          <MediaKitItem
-            v-for="item in SPONSORS"
-            :key="item.title"
-            v-bind="item"
-            heading-tag="h4"
-          />
-        </ul>
-      </section>
-
-      <section
-        id="backgrounds"
-        class="container"
-        aria-labelledby="backgrounds-title"
-      >
-        <h2 id="backgrounds-title" :class="H2">Empty post backgrounds</h2>
-        <p :class="INTRO">
-          One for each kind of post, with the logo and no text. Add your own
-          text and pictures on top. Square, 2400 x 2400.
-        </p>
-        <ul :class="GRID">
-          <MediaKitItem
-            v-for="item in EMPTY_BACKGROUNDS"
-            :key="item.title"
-            v-bind="item"
-          />
-        </ul>
-      </section>
-
-      <section id="qr-codes" class="container" aria-labelledby="qr-title">
-        <h2 id="qr-title" :class="H2">QR codes</h2>
-        <p :class="INTRO">For slides, posters and flyers.</p>
-        <ul :class="GRID">
-          <MediaKitItem
-            v-for="item in QR_CODES"
-            :key="item.title"
-            v-bind="item"
-          />
-        </ul>
-      </section>
-
-      <section id="colours" class="container" aria-labelledby="colours-title">
-        <h2 id="colours-title" :class="H2">Colours</h2>
-        <p :class="INTRO">
-          Navy is the colour for text. Ice, lilac and tint are backgrounds with
-          navy text.
-        </p>
-        <ul class="grid gap-6 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-          <li
-            v-for="colour in COLOURS"
-            :key="colour.hex"
-            class="flex flex-col gap-1 rounded-[18px] border border-primary-100 bg-white p-5"
-          >
-            <span
-              class="mb-2 block h-20 rounded-xl border border-primary-500/20 forced-color-adjust-none"
-              :class="colour.swatch"
-              aria-hidden="true"
+        <section id="logos" :class="SHEET" aria-labelledby="logos-title">
+          <div>
+            <h3 id="logos-title" :class="H3SHEET">Logo</h3>
+            <p>
+              Use the logo as it is. Keep free space around it, at least the
+              height of one letter. Do not recolour, stretch or rotate it.
+            </p>
+          </div>
+          <ul :class="GRID_SHEET">
+            <MediaKitItem
+              v-for="item in LOGOS"
+              :key="item.title"
+              v-bind="item"
+              heading-tag="h4"
             />
-            <strong>{{ colour.name }}</strong>
-            <code>{{ colour.hex }}</code>
-            <span class="text-base">{{ colour.use }}</span>
-          </li>
-        </ul>
+          </ul>
+        </section>
+
+        <section id="colours" :class="SHEET" aria-labelledby="colours-title">
+          <div>
+            <h3 id="colours-title" :class="H3SHEET">Colours</h3>
+            <p>
+              Navy is the colour for text. Ice, lilac and tint are backgrounds
+              with navy text.
+            </p>
+          </div>
+          <ul
+            class="grid overflow-hidden rounded-[18px] border border-primary-100 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
+          >
+            <li
+              v-for="colour in COLOURS"
+              :key="colour.hex"
+              class="flex min-h-40 flex-col justify-end gap-1 p-4 text-base forced-color-adjust-none"
+              :class="colour.swatch"
+            >
+              <strong>{{ colour.name }}</strong>
+              <code>{{ colour.hex }}</code>
+              <span>{{ colour.use }}</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="fonts" :class="SHEET" aria-labelledby="fonts-title">
+          <div>
+            <h3 id="fonts-title" :class="H3SHEET">Fonts</h3>
+            <p>
+              ZT Gatha for headings and the name of the camp, in bold and
+              semibold. Source Sans 3 for all other text.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <p class="font-heading text-5xl font-bold lg:text-6xl">ZT Gatha</p>
+            <p class="text-2xl">Source Sans 3</p>
+          </div>
+        </section>
       </section>
 
-      <section id="fonts" class="container" aria-labelledby="fonts-title">
-        <h2 id="fonts-title" :class="H2">Fonts</h2>
-        <ul :class="GRID">
-          <li :class="CARD">
-            <p class="font-heading text-4xl font-bold">ZT Gatha</p>
-            <p>Headings and the name of the camp, in bold and semibold.</p>
-          </li>
-          <li :class="CARD">
-            <p class="text-4xl font-bold">Source Sans 3</p>
-            <p>All other text.</p>
-          </li>
-        </ul>
-      </section>
+      <section id="words" class="container" aria-labelledby="words-title">
+        <h2 id="words-title" :class="H2">Words</h2>
 
-      <section id="facts" class="container" aria-labelledby="facts-title">
-        <h2 id="facts-title" :class="H2">Facts</h2>
-        <div class="grid gap-6 lg:grid-cols-2">
-          <dl :class="CARD">
-            <div v-for="fact in FACTS" :key="fact.term">
-              <dt class="text-base font-bold text-primary-400">
-                {{ fact.term }}
-              </dt>
-              <dd>
-                {{ fact.text }}
-                <a
-                  v-if="fact.link"
-                  :href="fact.link.href"
-                  class="link underline"
-                >
-                  {{ fact.link.text }}
-                </a>
-              </dd>
+        <section id="taglines" :class="SHEET" aria-labelledby="taglines-title">
+          <h3 id="taglines-title" :class="H3SHEET">Taglines</h3>
+          <ul class="flex flex-col gap-2">
+            <li
+              v-for="tagline in TAGLINES"
+              :key="tagline"
+              class="font-heading text-2xl font-medium lg:text-3xl"
+            >
+              {{ tagline }}
+            </li>
+          </ul>
+        </section>
+
+        <section id="texts" :class="SHEET" aria-labelledby="texts-title">
+          <div>
+            <h3 id="texts-title" :class="H3SHEET">Texts</h3>
+            <p>Copy them as they are, or shorten them.</p>
+          </div>
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="flex flex-col gap-6">
+              <div :class="CARD">
+                <h4 :class="H4">One sentence</h4>
+                <p>{{ TEXT_ONE_LINE }}</p>
+              </div>
+              <div :class="CARD">
+                <h4 :class="H4">Short</h4>
+                <p>{{ TEXT_SHORT }}</p>
+              </div>
             </div>
-          </dl>
-          <div class="flex flex-col gap-6">
             <div :class="CARD">
-              <h3 :class="H3">Program at a glance</h3>
+              <h4 :class="H4">Longer</h4>
+              <p v-for="paragraph in TEXT_LONG" :key="paragraph">
+                {{ paragraph }}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="facts" :class="SHEET" aria-labelledby="facts-title">
+          <h3 id="facts-title" :class="H3SHEET">Facts</h3>
+          <div class="grid gap-6 lg:grid-cols-2">
+            <dl :class="CARD">
+              <div v-for="fact in FACTS" :key="fact.term">
+                <dt class="text-base font-bold text-primary-400">
+                  {{ fact.term }}
+                </dt>
+                <dd>
+                  {{ fact.text }}
+                  <a
+                    v-if="fact.link"
+                    :href="fact.link.href"
+                    class="link underline"
+                  >
+                    {{ fact.link.text }}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+            <div :class="CARD">
+              <h4 :class="H4">Program at a glance</h4>
               <dl class="flex flex-col gap-3">
                 <div v-for="day in PROGRAMME" :key="day.day">
                   <dt class="font-bold">{{ day.day }}</dt>
@@ -181,46 +166,100 @@
                 >.
               </p>
             </div>
-            <div :class="CARD">
-              <h3 :class="H3">Taglines</h3>
-              <ul class="list-disc pl-5">
-                <li v-for="tagline in TAGLINES" :key="tagline">
-                  {{ tagline }}
-                </li>
-              </ul>
-            </div>
           </div>
-        </div>
+        </section>
       </section>
 
-      <section id="texts" class="container" aria-labelledby="texts-title">
-        <h2 id="texts-title" :class="H2">Texts</h2>
-        <p :class="INTRO">Copy them as they are, or shorten them.</p>
-        <div class="grid gap-6 lg:grid-cols-2">
-          <div class="flex flex-col gap-6">
-            <div :class="CARD">
-              <h3 :class="H3">One sentence</h3>
-              <p>{{ TEXT_ONE_LINE }}</p>
-            </div>
-            <div :class="CARD">
-              <h3 :class="H3">Short</h3>
-              <p>{{ TEXT_SHORT }}</p>
-            </div>
-          </div>
-          <div :class="CARD">
-            <h3 :class="H3">Longer</h3>
-            <p v-for="paragraph in TEXT_LONG" :key="paragraph">
-              {{ paragraph }}
-            </p>
-          </div>
-        </div>
+      <section
+        id="downloads"
+        class="container"
+        aria-labelledby="downloads-title"
+      >
+        <h2 id="downloads-title" :class="H2">Downloads</h2>
+
+        <section id="pictures" aria-labelledby="pictures-title">
+          <h3 id="pictures-title" :class="H3">
+            Pictures for LinkedIn and posts
+          </h3>
+          <p :class="INTRO">
+            Ready to upload. The LinkedIn sizes are twice what LinkedIn asks
+            for, so they stay sharp.
+          </p>
+          <ul :class="GRID">
+            <MediaKitItem
+              v-for="item in PICTURES"
+              :key="item.title"
+              v-bind="item"
+              heading-tag="h4"
+            />
+          </ul>
+        </section>
+
+        <section id="speakers" aria-labelledby="speakers-title">
+          <h3 id="speakers-title" :class="H3">Speakers and sponsors</h3>
+          <p :class="INTRO">
+            The pictures from our posts, to share or to reuse. All speakers and
+            sponsors are on the
+            <NuxtLink to="/speakers" class="link underline">speakers</NuxtLink>
+            and
+            <NuxtLink to="/sponsors" class="link underline">sponsors</NuxtLink>
+            pages.
+          </p>
+          <h4 :class="H4GROUP">Speakers</h4>
+          <ul :class="GRID">
+            <MediaKitItem
+              v-for="item in SPEAKERS"
+              :key="item.title"
+              v-bind="item"
+              heading-tag="h5"
+            />
+          </ul>
+          <h4 :class="H4GROUP">Sponsors</h4>
+          <ul :class="GRID">
+            <MediaKitItem
+              v-for="item in SPONSORS"
+              :key="item.title"
+              v-bind="item"
+              heading-tag="h5"
+            />
+          </ul>
+        </section>
+
+        <section id="backgrounds" aria-labelledby="backgrounds-title">
+          <h3 id="backgrounds-title" :class="H3">Empty post backgrounds</h3>
+          <p :class="INTRO">
+            One for each kind of post, with the logo and no text. Add your own
+            text and pictures on top. Square, 2400 x 2400.
+          </p>
+          <ul :class="GRID">
+            <MediaKitItem
+              v-for="item in EMPTY_BACKGROUNDS"
+              :key="item.title"
+              v-bind="item"
+              heading-tag="h4"
+            />
+          </ul>
+        </section>
+
+        <section id="qr-codes" aria-labelledby="qr-title">
+          <h3 id="qr-title" :class="H3">QR codes</h3>
+          <p :class="INTRO">For slides, posters and flyers.</p>
+          <ul :class="GRID">
+            <MediaKitItem
+              v-for="item in QR_CODES"
+              :key="item.title"
+              v-bind="item"
+              heading-tag="h4"
+            />
+          </ul>
+        </section>
       </section>
 
-      <section id="contact" class="container" aria-labelledby="contact-title">
-        <h2 id="contact-title" :class="H2">Contact and more</h2>
+      <section id="more" class="container" aria-labelledby="more-title">
+        <h2 id="more-title" :class="H2">Contact and more</h2>
         <div class="grid gap-6 lg:grid-cols-3">
           <div :class="CARD">
-            <h3 :class="H3">Contact</h3>
+            <h3 :class="H4">Contact</h3>
             <p>
               Questions, interviews, or a picture in another size:
               <a :href="`mailto:${CONTACT_EMAIL}`" class="link underline">{{
@@ -229,7 +268,7 @@
             </p>
           </div>
           <div :class="CARD">
-            <h3 :class="H3">More on this site</h3>
+            <h3 :class="H4">More on this site</h3>
             <ul class="flex flex-col gap-1">
               <li v-for="link in PAGE_LINKS" :key="link.href">
                 <NuxtLink :to="link.href" class="link underline">
@@ -239,7 +278,7 @@
             </ul>
           </div>
           <div :class="CARD">
-            <h3 :class="H3">Agentic Mountain Camp</h3>
+            <h3 :class="H4">Agentic Mountain Camp</h3>
             <p>
               <a :href="AGENTIC_URL" class="link underline"
                 >Agentic Mountain Camp</a
@@ -275,7 +314,7 @@ import {
   PICTURES,
   PROGRAMME,
   QR_CODES,
-  SECTIONS,
+  SECTION_GROUPS,
   SPEAKERS,
   SPONSORS,
   TAGLINES,
@@ -287,11 +326,15 @@ import { canonicalPageUrl } from '~/helpers/pagination'
 import { SITE_NAME, shareMeta } from '~/helpers/site'
 
 const JUMP_LABEL = 'On this page'
-const H2 = 'mb-3 mt-12 scroll-mt-28 text-4xl lg:text-5xl'
-const H3 = 'text-2xl'
-const H3SECTION = 'mb-4 mt-8 text-3xl'
+const H2 = 'mb-2 mt-16 scroll-mt-28 text-4xl lg:text-5xl'
+const H3 = 'mb-3 mt-10 scroll-mt-28 text-3xl'
+const H3SHEET = 'mb-3 scroll-mt-28 text-3xl'
+const H4 = 'text-2xl'
+const H4GROUP = 'mb-4 mt-8 text-2xl'
 const INTRO = 'mb-6 max-w-2xl'
+const SHEET = 'mt-10 grid scroll-mt-28 gap-6 lg:grid-cols-[15rem_1fr] lg:gap-10'
 const GRID = 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
+const GRID_SHEET = 'grid gap-6 sm:grid-cols-2'
 const CARD =
   'flex flex-col gap-3 rounded-[18px] border border-primary-100 bg-white p-6'
 const FIRST_PAGE = 1
@@ -318,6 +361,7 @@ useHead({
   link: [{ rel: 'canonical', href: () => share.value.ogUrl }],
 })
 useSeoMeta({
+  robots: 'noindex, follow',
   description: () => share.value.ogDescription,
   ogSiteName: () => share.value.ogSiteName,
   ogType: () => share.value.ogType,
