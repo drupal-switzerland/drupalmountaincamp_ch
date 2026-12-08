@@ -7,7 +7,9 @@
     </PageHero>
 
     <div class="snow-blocks pb-16 text-primary-500 md:text-lg">
-      <div class="container grid gap-6 pt-8 lg:grid-cols-[13rem_1fr] lg:gap-12">
+      <div
+        class="container grid grid-cols-1 gap-6 pt-8 lg:grid-cols-[13rem_1fr] lg:gap-12"
+      >
         <nav
           :aria-label="JUMP_LABEL"
           class="sticky top-20 z-10 -mx-4 flex self-start overflow-x-auto bg-brand-ice px-4 py-2 lg:top-28 lg:mx-0 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:bg-transparent lg:px-0"
@@ -193,11 +195,7 @@
             </section>
           </section>
 
-          <section
-            id="downloads"
-            class="container"
-            aria-labelledby="downloads-title"
-          >
+          <section id="downloads" aria-labelledby="downloads-title">
             <h2 id="downloads-title" :class="H2">Downloads</h2>
 
             <section id="pictures" aria-labelledby="pictures-title">
