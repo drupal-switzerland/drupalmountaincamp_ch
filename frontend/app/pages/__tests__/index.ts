@@ -42,6 +42,12 @@ function functionIsCalledAtLeastOnce(
   return isCalled
 }
 
+// Pages whose content is in the code: Drupal has no route for them.
+const STATIC_PAGES = ['media-kit/index.vue']
+
+const isStaticPage = (filePath: string) =>
+  STATIC_PAGES.some((page) => filePath.endsWith(page))
+
 describe('The Nuxt page component', async () => {
   const pageComponentFiles = await glob(
     path.resolve(__dirname, './../**/*.vue'),
@@ -66,11 +72,14 @@ describe('The Nuxt page component', async () => {
   })
 
   pageComponentFiles.forEach(({ filePath, content }) => {
-    it(`"${filePath}" should call useDrupalRoute()`, () => {
-      expect(functionIsCalledAtLeastOnce(content, 'useDrupalRoute')).toEqual(
-        true,
-      )
-    })
+    it.skipIf(isStaticPage(filePath))(
+      `"${filePath}" should call useDrupalRoute()`,
+      () => {
+        expect(functionIsCalledAtLeastOnce(content, 'useDrupalRoute')).toEqual(
+          true,
+        )
+      },
+    )
     it(`"${filePath}" should call setBreadcrumbLinksFromRoute()`, () => {
       expect(
         functionIsCalledAtLeastOnce(content, 'setBreadcrumbLinksFromRoute') ||
