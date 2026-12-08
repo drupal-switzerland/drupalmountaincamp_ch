@@ -6,6 +6,7 @@ import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import MediaKitPage from '../pages/media-kit/index.vue'
 import {
   COLOURS,
+  EMPTY_BACKGROUNDS,
   LOGOS,
   MEDIA_KIT_FILES_PATH,
   PICTURES,
@@ -46,6 +47,7 @@ const ITEMS: KitItem[] = [
   ...PICTURES,
   ...SPEAKERS,
   ...SPONSORS,
+  ...EMPTY_BACKGROUNDS,
   ...QR_CODES,
 ]
 const FILES = ITEMS.flatMap((item) => item.files)

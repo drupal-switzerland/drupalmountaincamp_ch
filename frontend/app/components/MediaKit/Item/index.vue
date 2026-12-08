@@ -43,6 +43,6 @@ withDefaults(defineProps<KitItem & { headingTag?: 'h3' | 'h4' }>(), {
 const PREVIEW_CLASSES: Record<KitPreview, string> = {
   navy: 'min-h-44 bg-brand-navy p-6',
   light: 'min-h-44 bg-brand-tint p-6',
-  flush: '',
+  flush: 'border border-primary-100',
 }
 </script>
