@@ -47,7 +47,10 @@ export const LOGOS: KitItem[] = [
     width: 844,
     height: 281,
     background: 'navy',
-    files: [{ file: 'mountain-camp-logo-white.png', label: 'PNG, 844 x 281' }],
+    files: [
+      { file: 'mountain-camp-logo-white.svg', label: 'SVG' },
+      { file: 'mountain-camp-logo-white.png', label: 'PNG, 844 x 281' },
+    ],
   },
   {
     title: 'Logo for light backgrounds',
@@ -57,7 +60,10 @@ export const LOGOS: KitItem[] = [
     width: 844,
     height: 281,
     background: 'light',
-    files: [{ file: 'mountain-camp-logo-navy.png', label: 'PNG, 844 x 281' }],
+    files: [
+      { file: 'mountain-camp-logo-navy.svg', label: 'SVG' },
+      { file: 'mountain-camp-logo-navy.png', label: 'PNG, 844 x 281' },
+    ],
   },
   {
     title: 'Mountain mark',
@@ -67,7 +73,10 @@ export const LOGOS: KitItem[] = [
     width: 1587,
     height: 1019,
     background: 'light',
-    files: [{ file: 'mountain-camp-mark-navy.png', label: 'PNG, 1587 x 1019' }],
+    files: [
+      { file: 'mountain-camp-mark-navy.svg', label: 'SVG' },
+      { file: 'mountain-camp-mark-navy.png', label: 'PNG, 1587 x 1019' },
+    ],
   },
 ]
 
@@ -480,8 +489,8 @@ export const SECTION_GROUPS: {
   },
   {
     id: 'more',
-    title: 'Contact and more',
-    sections: [],
+    title: 'More',
+    sections: [{ id: 'contact', title: 'Contact' }],
   },
 ]
 

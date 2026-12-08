@@ -1118,35 +1118,112 @@ svg {
   block-size: auto;
 }
 
-.kit-jump {
-  padding-block: 1.5rem;
-  background: var(--white);
+/* Side menu: sticky beside the content on wide screens, a sideways row on phones.
+   The site allows no scripts, so it does not mark the current section. */
+.kit-layout {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  background: var(--tint);
+  box-shadow: 0 0 0 100vmax var(--tint);
+  clip-path: inset(0 -100vmax);
 }
 
-.kit-jump-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem 2rem;
+.kit-layout .section {
+  padding-block: 2.5rem;
+  background: none;
 }
 
-.kit-jump-group {
-  margin: 0 0 0.25rem;
-  color: var(--violet);
-  font-weight: 700;
+.kit-layout .container {
+  padding-inline: 0;
 }
 
-.kit-jump ul {
+.kit-side {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
   display: flex;
-  flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
-  margin: 0;
-  padding: 0;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0.75rem var(--gutter);
+  overflow-x: auto;
+  background: var(--tint);
+  white-space: nowrap;
+}
+
+.kit-side ul {
+  display: contents;
   list-style: none;
 }
 
-.kit-jump a {
-  color: var(--navy);
+.kit-side li {
+  flex: none;
+  list-style: none;
+}
+
+.kit-side-group {
+  display: none;
+  margin: 1.5rem 0 0.25rem;
+  font-family: var(--heading);
+  font-size: 1.6rem;
   font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.kit-side-group:first-child {
+  margin-block-start: 0;
+}
+
+.kit-side a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kit-side a:hover,
+.kit-side a:focus-visible {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.kit-content :target > h2,
+.kit-content :target > h3,
+.kit-content :target > .kit-rule h3 {
+  color: var(--violet);
+}
+
+@media (min-width: 54rem) {
+  .kit-layout {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .kit-side {
+    inset-block-start: 1rem;
+    align-self: start;
+    display: block;
+    max-block-size: calc(100vh - 2rem);
+    margin: 2.5rem 0;
+    padding: 0;
+    overflow: auto;
+    white-space: normal;
+  }
+
+  .kit-side ul {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-side-group {
+    display: block;
+  }
 }
 
 .kit-sheet {
@@ -1328,5 +1405,12 @@ svg {
   .hero .accent {
     background: none;
     color: CanvasText;
+  }
+}
+
+/* Jumps from the side menu land below the sticky row on phones. */
+@media (max-width: 53.99rem) {
+  html:has(.kit-side) {
+    scroll-padding-top: 4rem;
   }
 }

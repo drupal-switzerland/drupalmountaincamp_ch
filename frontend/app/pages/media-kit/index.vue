@@ -7,293 +7,327 @@
     </PageHero>
 
     <div class="snow-blocks pb-16 text-primary-500 md:text-lg">
-      <div class="container">
-        <nav :aria-label="JUMP_LABEL">
-          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <li v-for="group in SECTION_GROUPS" :key="group.id">
-              <a :href="`#${group.id}`" class="link font-bold text-brand-blue">
-                {{ group.title }}
-              </a>
-              <ul
-                v-if="group.sections.length"
-                class="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-bold"
-              >
-                <li v-for="section in group.sections" :key="section.id">
-                  <a :href="`#${section.id}`" class="link underline">
-                    {{ section.title }}
-                  </a>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </nav>
-      </div>
-
-      <section id="identity" class="container" aria-labelledby="identity-title">
-        <h2 id="identity-title" :class="H2">Identity</h2>
-
-        <section id="logos" :class="SHEET" aria-labelledby="logos-title">
-          <div>
-            <h3 id="logos-title" :class="H3SHEET">Logo</h3>
-            <p>
-              Use the logo as it is. Keep free space around it, at least the
-              height of one letter. Do not recolour, stretch or rotate it.
-            </p>
-          </div>
-          <ul :class="GRID_SHEET">
-            <MediaKitItem
-              v-for="item in LOGOS"
-              :key="item.title"
-              v-bind="item"
-              heading-tag="h4"
-            />
-          </ul>
-        </section>
-
-        <section id="colours" :class="SHEET" aria-labelledby="colours-title">
-          <div>
-            <h3 id="colours-title" :class="H3SHEET">Colours</h3>
-            <p>
-              Navy is the colour for text. Ice, lilac and tint are backgrounds
-              with navy text.
-            </p>
-          </div>
-          <ul
-            class="grid overflow-hidden rounded-[18px] border border-primary-100 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
+      <div class="container grid gap-6 pt-8 lg:grid-cols-[13rem_1fr] lg:gap-12">
+        <nav
+          :aria-label="JUMP_LABEL"
+          class="sticky top-20 z-10 -mx-4 flex self-start overflow-x-auto bg-brand-ice px-4 py-2 lg:top-28 lg:mx-0 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:bg-transparent lg:px-0"
+        >
+          <div
+            v-for="group in SECTION_GROUPS"
+            :key="group.id"
+            class="contents lg:mb-5 lg:block"
           >
-            <li
-              v-for="colour in COLOURS"
-              :key="colour.hex"
-              class="flex min-h-40 flex-col justify-end gap-1 p-4 text-base forced-color-adjust-none"
-              :class="colour.swatch"
-            >
-              <strong>{{ colour.name }}</strong>
-              <code>{{ colour.hex }}</code>
-              <span>{{ colour.use }}</span>
-            </li>
-          </ul>
-        </section>
-
-        <section id="fonts" :class="SHEET" aria-labelledby="fonts-title">
-          <div>
-            <h3 id="fonts-title" :class="H3SHEET">Fonts</h3>
-            <p>
-              ZT Gatha for headings and the name of the camp, in bold and
-              semibold. Source Sans 3 for all other text.
+            <p class="hidden font-heading text-2xl lg:block">
+              {{ group.title }}
             </p>
-          </div>
-          <div class="flex flex-col gap-3">
-            <p class="font-heading text-5xl font-bold lg:text-6xl">ZT Gatha</p>
-            <p class="text-2xl">Source Sans 3</p>
-          </div>
-        </section>
-      </section>
-
-      <section id="words" class="container" aria-labelledby="words-title">
-        <h2 id="words-title" :class="H2">Words</h2>
-
-        <section id="taglines" :class="SHEET" aria-labelledby="taglines-title">
-          <h3 id="taglines-title" :class="H3SHEET">Taglines</h3>
-          <ul class="flex flex-col gap-2">
-            <li
-              v-for="tagline in TAGLINES"
-              :key="tagline"
-              class="font-heading text-2xl font-medium lg:text-3xl"
-            >
-              {{ tagline }}
-            </li>
-          </ul>
-        </section>
-
-        <section id="texts" :class="SHEET" aria-labelledby="texts-title">
-          <div>
-            <h3 id="texts-title" :class="H3SHEET">Texts</h3>
-            <p>Copy them as they are, or shorten them.</p>
-          </div>
-          <div class="grid gap-6 lg:grid-cols-2">
-            <div class="flex flex-col gap-6">
-              <div :class="CARD">
-                <h4 :class="H4">One sentence</h4>
-                <p>{{ TEXT_ONE_LINE }}</p>
-              </div>
-              <div :class="CARD">
-                <h4 :class="H4">Short</h4>
-                <p>{{ TEXT_SHORT }}</p>
-              </div>
-            </div>
-            <div :class="CARD">
-              <h4 :class="H4">Longer</h4>
-              <p v-for="paragraph in TEXT_LONG" :key="paragraph">
-                {{ paragraph }}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="facts" :class="SHEET" aria-labelledby="facts-title">
-          <h3 id="facts-title" :class="H3SHEET">Facts</h3>
-          <div class="grid gap-6 lg:grid-cols-2">
-            <dl :class="CARD">
-              <div v-for="fact in FACTS" :key="fact.term">
-                <dt class="text-base font-bold text-primary-400">
-                  {{ fact.term }}
-                </dt>
-                <dd>
-                  {{ fact.text }}
-                  <a
-                    v-if="fact.link"
-                    :href="fact.link.href"
-                    class="link underline"
-                  >
-                    {{ fact.link.text }}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-            <div :class="CARD">
-              <h4 :class="H4">Program at a glance</h4>
-              <dl class="flex flex-col gap-3">
-                <div v-for="day in PROGRAMME" :key="day.day">
-                  <dt class="font-bold">{{ day.day }}</dt>
-                  <dd v-for="item in day.items" :key="item">{{ item }}</dd>
-                </div>
-              </dl>
-              <p class="text-base">
-                The schedule is a draft and can change. The current one is on
-                the
-                <NuxtLink to="/program" class="link underline"
-                  >program page</NuxtLink
-                >.
-              </p>
-            </div>
-          </div>
-        </section>
-      </section>
-
-      <section
-        id="downloads"
-        class="container"
-        aria-labelledby="downloads-title"
-      >
-        <h2 id="downloads-title" :class="H2">Downloads</h2>
-
-        <section id="pictures" aria-labelledby="pictures-title">
-          <h3 id="pictures-title" :class="H3">
-            Pictures for LinkedIn and posts
-          </h3>
-          <p :class="INTRO">
-            Ready to upload. The LinkedIn sizes are twice what LinkedIn asks
-            for, so they stay sharp.
-          </p>
-          <ul :class="GRID">
-            <MediaKitItem
-              v-for="item in PICTURES"
-              :key="item.title"
-              v-bind="item"
-              heading-tag="h4"
-            />
-          </ul>
-        </section>
-
-        <section id="speakers" aria-labelledby="speakers-title">
-          <h3 id="speakers-title" :class="H3">Speakers and sponsors</h3>
-          <p :class="INTRO">
-            The pictures from our posts, to share or to reuse. All speakers and
-            sponsors are on the
-            <NuxtLink to="/speakers" class="link underline">speakers</NuxtLink>
-            and
-            <NuxtLink to="/sponsors" class="link underline">sponsors</NuxtLink>
-            pages.
-          </p>
-          <h4 :class="H4GROUP">Speakers</h4>
-          <ul :class="GRID">
-            <MediaKitItem
-              v-for="item in SPEAKERS"
-              :key="item.title"
-              v-bind="item"
-              heading-tag="h5"
-            />
-          </ul>
-          <h4 :class="H4GROUP">Sponsors</h4>
-          <ul :class="GRID">
-            <MediaKitItem
-              v-for="item in SPONSORS"
-              :key="item.title"
-              v-bind="item"
-              heading-tag="h5"
-            />
-          </ul>
-        </section>
-
-        <section id="backgrounds" aria-labelledby="backgrounds-title">
-          <h3 id="backgrounds-title" :class="H3">Empty post backgrounds</h3>
-          <p :class="INTRO">
-            One for each kind of post, with the logo and no text. Add your own
-            text and pictures on top. Square, 2400 x 2400.
-          </p>
-          <ul :class="GRID">
-            <MediaKitItem
-              v-for="item in EMPTY_BACKGROUNDS"
-              :key="item.title"
-              v-bind="item"
-              heading-tag="h4"
-            />
-          </ul>
-        </section>
-
-        <section id="qr-codes" aria-labelledby="qr-title">
-          <h3 id="qr-title" :class="H3">QR codes</h3>
-          <p :class="INTRO">For slides, posters and flyers.</p>
-          <ul :class="GRID">
-            <MediaKitItem
-              v-for="item in QR_CODES"
-              :key="item.title"
-              v-bind="item"
-              heading-tag="h4"
-            />
-          </ul>
-        </section>
-      </section>
-
-      <section id="more" class="container" aria-labelledby="more-title">
-        <h2 id="more-title" :class="H2">Contact and more</h2>
-        <div class="grid gap-6 lg:grid-cols-3">
-          <div :class="CARD">
-            <h3 :class="H4">Contact</h3>
-            <p>
-              Questions, interviews, or a picture in another size:
-              <a :href="`mailto:${CONTACT_EMAIL}`" class="link underline">{{
-                CONTACT_EMAIL
-              }}</a>
-            </p>
-          </div>
-          <div :class="CARD">
-            <h3 :class="H4">More on this site</h3>
-            <ul class="flex flex-col gap-1">
-              <li v-for="link in PAGE_LINKS" :key="link.href">
-                <NuxtLink :to="link.href" class="link underline">
-                  {{ link.text }}
-                </NuxtLink>
+            <ul class="contents lg:mt-1 lg:flex lg:flex-col lg:gap-1">
+              <li
+                v-for="section in group.sections"
+                :key="section.id"
+                class="inline-block flex-none pr-4 lg:pr-0"
+              >
+                <a
+                  :href="`#${section.id}`"
+                  class="whitespace-nowrap text-base underline-offset-4 hover:underline"
+                  :class="{
+                    'font-bold text-brand-blue underline underline-offset-4':
+                      activeId === section.id,
+                  }"
+                  :aria-current="activeId === section.id ? 'true' : undefined"
+                >
+                  {{ section.title }}
+                </a>
               </li>
             </ul>
           </div>
-          <div :class="CARD">
-            <h3 :class="H4">Agentic Mountain Camp</h3>
-            <p>
-              <a :href="AGENTIC_URL" class="link underline"
-                >Agentic Mountain Camp</a
+        </nav>
+        <div class="min-w-0">
+          <section id="identity" aria-labelledby="identity-title">
+            <h2 id="identity-title" :class="H2">Identity</h2>
+
+            <section id="logos" :class="SHEET" aria-labelledby="logos-title">
+              <div>
+                <h3 id="logos-title" :class="H3SHEET">Logo</h3>
+                <p>
+                  Use the logo as it is. Keep free space around it, at least the
+                  height of one letter. Do not recolour, stretch or rotate it.
+                </p>
+              </div>
+              <ul :class="GRID_SHEET">
+                <MediaKitItem
+                  v-for="item in LOGOS"
+                  :key="item.title"
+                  v-bind="item"
+                  heading-tag="h4"
+                />
+              </ul>
+            </section>
+
+            <section
+              id="colours"
+              :class="SHEET"
+              aria-labelledby="colours-title"
+            >
+              <div>
+                <h3 id="colours-title" :class="H3SHEET">Colours</h3>
+                <p>
+                  Navy is the colour for text. Ice, lilac and tint are
+                  backgrounds with navy text.
+                </p>
+              </div>
+              <ul
+                class="grid overflow-hidden rounded-[18px] border border-primary-100 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
               >
-              is part of Mountain Camp 2027. It has its own logo, pictures and
-              texts.
-            </p>
-            <p>
-              <a :href="AGENTIC_MEDIA_KIT_URL" class="link underline"
-                >Agentic Mountain Camp media kit</a
-              >
-            </p>
-          </div>
+                <li
+                  v-for="colour in COLOURS"
+                  :key="colour.hex"
+                  class="flex min-h-40 flex-col justify-end gap-1 p-4 text-base forced-color-adjust-none"
+                  :class="colour.swatch"
+                >
+                  <strong>{{ colour.name }}</strong>
+                  <code>{{ colour.hex }}</code>
+                  <span>{{ colour.use }}</span>
+                </li>
+              </ul>
+            </section>
+
+            <section id="fonts" :class="SHEET" aria-labelledby="fonts-title">
+              <div>
+                <h3 id="fonts-title" :class="H3SHEET">Fonts</h3>
+                <p>
+                  ZT Gatha for headings and the name of the camp, in bold and
+                  semibold. Source Sans 3 for all other text.
+                </p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <p class="font-heading text-5xl font-bold lg:text-6xl">
+                  ZT Gatha
+                </p>
+                <p class="text-2xl">Source Sans 3</p>
+              </div>
+            </section>
+          </section>
+
+          <section id="words" aria-labelledby="words-title">
+            <h2 id="words-title" :class="H2">Words</h2>
+
+            <section
+              id="taglines"
+              :class="SHEET"
+              aria-labelledby="taglines-title"
+            >
+              <h3 id="taglines-title" :class="H3SHEET">Taglines</h3>
+              <ul class="flex flex-col gap-2">
+                <li
+                  v-for="tagline in TAGLINES"
+                  :key="tagline"
+                  class="font-heading text-2xl font-medium lg:text-3xl"
+                >
+                  {{ tagline }}
+                </li>
+              </ul>
+            </section>
+
+            <section id="texts" :class="SHEET" aria-labelledby="texts-title">
+              <div>
+                <h3 id="texts-title" :class="H3SHEET">Texts</h3>
+                <p>Copy them as they are, or shorten them.</p>
+              </div>
+              <div class="grid gap-6 lg:grid-cols-2">
+                <div class="flex flex-col gap-6">
+                  <div :class="CARD">
+                    <h4 :class="H4">One sentence</h4>
+                    <p>{{ TEXT_ONE_LINE }}</p>
+                  </div>
+                  <div :class="CARD">
+                    <h4 :class="H4">Short</h4>
+                    <p>{{ TEXT_SHORT }}</p>
+                  </div>
+                </div>
+                <div :class="CARD">
+                  <h4 :class="H4">Longer</h4>
+                  <p v-for="paragraph in TEXT_LONG" :key="paragraph">
+                    {{ paragraph }}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="facts" :class="SHEET" aria-labelledby="facts-title">
+              <h3 id="facts-title" :class="H3SHEET">Facts</h3>
+              <div class="grid gap-6 lg:grid-cols-2">
+                <dl :class="CARD">
+                  <div v-for="fact in FACTS" :key="fact.term">
+                    <dt class="text-base font-bold text-primary-400">
+                      {{ fact.term }}
+                    </dt>
+                    <dd>
+                      {{ fact.text }}
+                      <a
+                        v-if="fact.link"
+                        :href="fact.link.href"
+                        class="link underline"
+                      >
+                        {{ fact.link.text }}
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+                <div :class="CARD">
+                  <h4 :class="H4">Program at a glance</h4>
+                  <dl class="flex flex-col gap-3">
+                    <div v-for="day in PROGRAMME" :key="day.day">
+                      <dt class="font-bold">{{ day.day }}</dt>
+                      <dd v-for="item in day.items" :key="item">{{ item }}</dd>
+                    </div>
+                  </dl>
+                  <p class="text-base">
+                    The schedule is a draft and can change. The current one is
+                    on the
+                    <NuxtLink to="/program" class="link underline"
+                      >program page</NuxtLink
+                    >.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section
+            id="downloads"
+            class="container"
+            aria-labelledby="downloads-title"
+          >
+            <h2 id="downloads-title" :class="H2">Downloads</h2>
+
+            <section id="pictures" aria-labelledby="pictures-title">
+              <h3 id="pictures-title" :class="H3">
+                Pictures for LinkedIn and posts
+              </h3>
+              <p :class="INTRO">
+                Ready to upload. The LinkedIn sizes are twice what LinkedIn asks
+                for, so they stay sharp.
+              </p>
+              <ul :class="GRID">
+                <MediaKitItem
+                  v-for="item in PICTURES"
+                  :key="item.title"
+                  v-bind="item"
+                  heading-tag="h4"
+                />
+              </ul>
+            </section>
+
+            <section id="speakers" aria-labelledby="speakers-title">
+              <h3 id="speakers-title" :class="H3">Speakers and sponsors</h3>
+              <p :class="INTRO">
+                The pictures from our posts, to share or to reuse. All speakers
+                and sponsors are on the
+                <NuxtLink to="/speakers" class="link underline"
+                  >speakers</NuxtLink
+                >
+                and
+                <NuxtLink to="/sponsors" class="link underline"
+                  >sponsors</NuxtLink
+                >
+                pages.
+              </p>
+              <h4 :class="H4GROUP">Speakers</h4>
+              <ul :class="GRID">
+                <MediaKitItem
+                  v-for="item in SPEAKERS"
+                  :key="item.title"
+                  v-bind="item"
+                  heading-tag="h5"
+                />
+              </ul>
+              <h4 :class="H4GROUP">Sponsors</h4>
+              <ul :class="GRID">
+                <MediaKitItem
+                  v-for="item in SPONSORS"
+                  :key="item.title"
+                  v-bind="item"
+                  heading-tag="h5"
+                />
+              </ul>
+            </section>
+
+            <section id="backgrounds" aria-labelledby="backgrounds-title">
+              <h3 id="backgrounds-title" :class="H3">Empty post backgrounds</h3>
+              <p :class="INTRO">
+                One for each kind of post, with the logo and no text. Add your
+                own text and pictures on top. Square, 2400 x 2400.
+              </p>
+              <ul :class="GRID">
+                <MediaKitItem
+                  v-for="item in EMPTY_BACKGROUNDS"
+                  :key="item.title"
+                  v-bind="item"
+                  heading-tag="h4"
+                />
+              </ul>
+            </section>
+
+            <section id="qr-codes" aria-labelledby="qr-title">
+              <h3 id="qr-title" :class="H3">QR codes</h3>
+              <p :class="INTRO">For slides, posters and flyers.</p>
+              <ul :class="GRID">
+                <MediaKitItem
+                  v-for="item in QR_CODES"
+                  :key="item.title"
+                  v-bind="item"
+                  heading-tag="h4"
+                />
+              </ul>
+            </section>
+          </section>
+
+          <section id="more" aria-labelledby="more-title">
+            <h2 id="more-title" :class="H2">More</h2>
+            <section id="contact" aria-labelledby="contact-title">
+              <h3 id="contact-title" :class="H3">Contact and links</h3>
+              <div class="grid gap-6 lg:grid-cols-3">
+                <div :class="CARD">
+                  <h4 :class="H4">Contact</h4>
+                  <p>
+                    Questions, interviews, or a picture in another size:
+                    <a
+                      :href="`mailto:${CONTACT_EMAIL}`"
+                      class="link underline"
+                      >{{ CONTACT_EMAIL }}</a
+                    >
+                  </p>
+                </div>
+                <div :class="CARD">
+                  <h4 :class="H4">More on this site</h4>
+                  <ul class="flex flex-col gap-1">
+                    <li v-for="link in PAGE_LINKS" :key="link.href">
+                      <NuxtLink :to="link.href" class="link underline">
+                        {{ link.text }}
+                      </NuxtLink>
+                    </li>
+                  </ul>
+                </div>
+                <div :class="CARD">
+                  <h4 :class="H4">Agentic Mountain Camp</h4>
+                  <p>
+                    <a :href="AGENTIC_URL" class="link underline"
+                      >Agentic Mountain Camp</a
+                    >
+                    is part of Mountain Camp 2027. It has its own logo, pictures
+                    and texts.
+                  </p>
+                  <p>
+                    <a :href="AGENTIC_MEDIA_KIT_URL" class="link underline"
+                      >Agentic Mountain Camp media kit</a
+                    >
+                  </p>
+                </div>
+              </div>
+            </section>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   </div>
 </template>
@@ -315,6 +349,7 @@ import {
   PROGRAMME,
   QR_CODES,
   SECTION_GROUPS,
+  SECTIONS,
   SPEAKERS,
   SPONSORS,
   TAGLINES,
@@ -326,6 +361,25 @@ import { canonicalPageUrl } from '~/helpers/pagination'
 import { SITE_NAME, shareMeta } from '~/helpers/site'
 
 const JUMP_LABEL = 'On this page'
+// The heading counts as current while it is in the top fifth below the header.
+const ACTIVE_MARGIN = '-112px 0px -80% 0px'
+
+const activeId = ref('')
+let observer: IntersectionObserver | undefined
+onMounted(() => {
+  observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.find((entry) => entry.isIntersecting)
+      if (visible) activeId.value = visible.target.id
+    },
+    { rootMargin: ACTIVE_MARGIN },
+  )
+  for (const { id } of SECTIONS) {
+    const section = document.getElementById(id)
+    if (section) observer.observe(section)
+  }
+})
+onBeforeUnmount(() => observer?.disconnect())
 const H2 = 'mb-2 mt-16 scroll-mt-28 text-4xl lg:text-5xl'
 const H3 = 'mb-3 mt-10 scroll-mt-28 text-3xl'
 const H3SHEET = 'mb-3 scroll-mt-28 text-3xl'
