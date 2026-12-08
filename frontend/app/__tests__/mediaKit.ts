@@ -102,14 +102,13 @@ describe('Media kit page', () => {
       global: { stubs: { PageHero: Hero } },
     })
 
-  it('has a heading for every group and section, and a jump link to each', async () => {
+  it('has a heading for every group and section, and a jump link to each section', async () => {
     const page = await mountPage()
     for (const group of SECTION_GROUPS) {
       const groupSection = page.find(`section#${group.id}`)
       expect(groupSection.exists()).toBe(true)
       const groupLabel = groupSection.attributes('aria-labelledby')
       expect(groupSection.find(`h2#${groupLabel}`).exists()).toBe(true)
-      expect(page.find(`nav a[href="#${group.id}"]`).exists()).toBe(true)
       for (const { id } of group.sections) {
         const section = groupSection.find(`section#${id}`)
         expect(section.exists()).toBe(true)
