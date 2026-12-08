@@ -12,7 +12,7 @@
       >
         <nav
           :aria-label="JUMP_LABEL"
-          class="sticky top-20 z-10 -mx-4 flex self-start overflow-x-auto bg-brand-ice px-4 py-2 lg:top-28 lg:mx-0 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:bg-transparent lg:px-0"
+          class="sticky top-[var(--page-header-height)] z-10 -mx-4 flex self-start overflow-x-auto bg-brand-ice py-2 pl-4 pr-14 [mask-image:linear-gradient(to_left,transparent,#000_2.5rem)] [scrollbar-width:none] lg:top-28 lg:mx-0 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:bg-transparent lg:px-0 lg:[mask-image:none] lg:[scrollbar-width:auto] [&::-webkit-scrollbar]:hidden lg:[&::-webkit-scrollbar]:block"
         >
           <div
             v-for="group in SECTION_GROUPS"
