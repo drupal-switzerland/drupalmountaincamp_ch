@@ -93,8 +93,12 @@ h3 {
   font-size: 1.5rem;
 }
 
-p {
+p,
+h4 {
   margin: 0;
+}
+
+p {
   text-wrap: pretty;
 }
 
@@ -1146,9 +1150,17 @@ svg {
   gap: 0.25rem 1.25rem;
   margin-inline: calc(var(--gutter) * -1);
   padding: 0.75rem var(--gutter);
+  padding-inline-end: calc(var(--gutter) + 2.5rem);
   overflow-x: auto;
   background: var(--tint);
   white-space: nowrap;
+  scrollbar-width: none;
+  /* The fade at the right edge shows that the row scrolls sideways. */
+  mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+}
+
+.kit-side::-webkit-scrollbar {
+  display: none;
 }
 
 .kit-side ul {
@@ -1212,6 +1224,8 @@ svg {
     padding: 0;
     overflow: auto;
     white-space: normal;
+    scrollbar-width: auto;
+    mask-image: none;
   }
 
   .kit-side ul {
