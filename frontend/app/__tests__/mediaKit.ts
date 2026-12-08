@@ -11,7 +11,7 @@ import {
   MEDIA_KIT_FILES_PATH,
   PICTURES,
   QR_CODES,
-  SECTIONS,
+  SECTION_GROUPS,
   SPEAKERS,
   SPONSORS,
   type KitItem,
@@ -102,15 +102,33 @@ describe('Media kit page', () => {
       global: { stubs: { PageHero: Hero } },
     })
 
-  it('has one heading per section and a jump link to each', async () => {
+  it('has a heading for every group and section, and a jump link to each', async () => {
     const page = await mountPage()
-    for (const { id } of SECTIONS) {
-      const section = page.find(`section#${id}`)
-      expect(section.exists()).toBe(true)
-      const labelledBy = section.attributes('aria-labelledby')
-      expect(section.find(`h2#${labelledBy}`).exists()).toBe(true)
-      expect(page.find(`nav a[href="#${id}"]`).exists()).toBe(true)
+    for (const group of SECTION_GROUPS) {
+      const groupSection = page.find(`section#${group.id}`)
+      expect(groupSection.exists()).toBe(true)
+      const groupLabel = groupSection.attributes('aria-labelledby')
+      expect(groupSection.find(`h2#${groupLabel}`).exists()).toBe(true)
+      expect(page.find(`nav a[href="#${group.id}"]`).exists()).toBe(true)
+      for (const { id } of group.sections) {
+        const section = groupSection.find(`section#${id}`)
+        expect(section.exists()).toBe(true)
+        const label = section.attributes('aria-labelledby')
+        expect(section.find(`h3#${label}`).exists()).toBe(true)
+        expect(page.find(`nav a[href="#${id}"]`).exists()).toBe(true)
+      }
     }
+    page.unmount()
+  })
+
+  it('skips no heading level', async () => {
+    const page = await mountPage()
+    const levels = page
+      .findAll('h1, h2, h3, h4, h5, h6')
+      .map((heading) => Number(heading.element.tagName.slice(1)))
+    levels.forEach((level, index) => {
+      if (index > 0) expect(level).toBeLessThanOrEqual(levels[index - 1]! + 1)
+    })
     page.unmount()
   })
 
