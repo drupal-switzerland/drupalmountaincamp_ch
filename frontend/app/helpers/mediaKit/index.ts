@@ -232,6 +232,78 @@ export const SPONSORS: KitItem[] = [
   ),
 ]
 
+const BACKGROUNDS_SVG_LABEL = 'SVG'
+
+const emptyBackground = (
+  name: string,
+  title: string,
+  text: string,
+  alt: string,
+): KitItem => ({
+  title,
+  text,
+  preview: `previews/background-${name}.webp`,
+  alt,
+  width: POST_SIZE,
+  height: POST_SIZE,
+  background: 'flush',
+  files: [
+    { file: `background-${name}.svg`, label: BACKGROUNDS_SVG_LABEL },
+    { file: `background-${name}.png`, label: POST_LABEL },
+  ],
+})
+
+export const EMPTY_BACKGROUNDS: KitItem[] = [
+  emptyBackground(
+    'speaker',
+    'Speaker',
+    'The look of the speaker posts.',
+    'Blue sky above a white mountain ridge with a light blue edge, Mountain Camp logo at the bottom right',
+  ),
+  emptyBackground(
+    'sponsor-dark',
+    'Sponsor, dark',
+    'The look of the silver sponsor post.',
+    'Navy sky with five white crosses above a white mountain ridge, white Mountain Camp logo at the top',
+  ),
+  emptyBackground(
+    'sponsor-light',
+    'Sponsor, light',
+    'The look of the bronze sponsor post.',
+    'White sky with five navy crosses above a navy mountain ridge, navy Mountain Camp logo at the top',
+  ),
+  emptyBackground(
+    'call-ice',
+    'Call, ice blue',
+    'The look of the call for proposals posts.',
+    'Ice blue sky with five white crosses above a navy mountain ridge, navy Mountain Camp logo at the top right',
+  ),
+  emptyBackground(
+    'call-lilac',
+    'Call, lilac',
+    'The look of the deadline posts.',
+    'Pale lilac sky with five lilac crosses above a navy mountain ridge, navy Mountain Camp logo at the top right',
+  ),
+  emptyBackground(
+    'track-dark',
+    'Track, dark',
+    'The look of the dark track posts.',
+    'Navy background with a faint mountain ridge, white Mountain Camp logo at the top right',
+  ),
+  emptyBackground(
+    'track-light',
+    'Track, light',
+    'The look of the light track posts.',
+    'Blue sky above a white mountain ridge, white Mountain Camp logo at the top right',
+  ),
+  emptyBackground(
+    'announcement',
+    'Announcement',
+    'The look of the get involved and travel posts.',
+    'Navy and blue sky above a low white mountain ridge, white Mountain Camp logo at the top',
+  ),
+]
+
 export type KitColour = {
   name: string
   hex: string
@@ -375,6 +447,7 @@ export const SECTIONS = [
   { id: 'logos', title: 'Logos' },
   { id: 'pictures', title: 'Pictures' },
   { id: 'speakers', title: 'Speakers and sponsors' },
+  { id: 'backgrounds', title: 'Empty post backgrounds' },
   { id: 'qr-codes', title: 'QR codes' },
   { id: 'colours', title: 'Colours' },
   { id: 'fonts', title: 'Fonts' },

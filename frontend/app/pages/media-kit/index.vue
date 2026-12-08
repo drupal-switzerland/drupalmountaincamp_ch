@@ -75,6 +75,25 @@
         </ul>
       </section>
 
+      <section
+        id="backgrounds"
+        class="container"
+        aria-labelledby="backgrounds-title"
+      >
+        <h2 id="backgrounds-title" :class="H2">Empty post backgrounds</h2>
+        <p :class="INTRO">
+          One for each kind of post, with the logo and no text. Add your own
+          text and pictures on top. Square, 2400 x 2400.
+        </p>
+        <ul :class="GRID">
+          <MediaKitItem
+            v-for="item in EMPTY_BACKGROUNDS"
+            :key="item.title"
+            v-bind="item"
+          />
+        </ul>
+      </section>
+
       <section id="qr-codes" class="container" aria-labelledby="qr-title">
         <h2 id="qr-title" :class="H2">QR codes</h2>
         <p :class="INTRO">For slides, posters and flyers.</p>
@@ -246,6 +265,7 @@ import {
   AGENTIC_URL,
   COLOURS,
   CONTACT_EMAIL,
+  EMPTY_BACKGROUNDS,
   FACTS,
   LOGOS,
   MEDIA_KIT_DESCRIPTION,
