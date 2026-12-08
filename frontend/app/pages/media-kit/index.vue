@@ -45,6 +45,36 @@
         </ul>
       </section>
 
+      <section id="speakers" class="container" aria-labelledby="speakers-title">
+        <h2 id="speakers-title" :class="H2">Speakers and sponsors</h2>
+        <p :class="INTRO">
+          The pictures from our posts, to share or to reuse. All speakers and
+          sponsors are on the
+          <NuxtLink to="/speakers" class="link underline">speakers</NuxtLink>
+          and
+          <NuxtLink to="/sponsors" class="link underline">sponsors</NuxtLink>
+          pages.
+        </p>
+        <h3 :class="H3SECTION">Speakers</h3>
+        <ul :class="GRID">
+          <MediaKitItem
+            v-for="item in SPEAKERS"
+            :key="item.title"
+            v-bind="item"
+            heading-tag="h4"
+          />
+        </ul>
+        <h3 :class="H3SECTION">Sponsors</h3>
+        <ul :class="GRID">
+          <MediaKitItem
+            v-for="item in SPONSORS"
+            :key="item.title"
+            v-bind="item"
+            heading-tag="h4"
+          />
+        </ul>
+      </section>
+
       <section id="qr-codes" class="container" aria-labelledby="qr-title">
         <h2 id="qr-title" :class="H2">QR codes</h2>
         <p :class="INTRO">For slides, posters and flyers.</p>
@@ -226,6 +256,8 @@ import {
   PROGRAMME,
   QR_CODES,
   SECTIONS,
+  SPEAKERS,
+  SPONSORS,
   TAGLINES,
   TEXT_LONG,
   TEXT_ONE_LINE,
@@ -237,6 +269,7 @@ import { SITE_NAME, shareMeta } from '~/helpers/site'
 const JUMP_LABEL = 'On this page'
 const H2 = 'mb-3 mt-12 scroll-mt-28 text-4xl lg:text-5xl'
 const H3 = 'text-2xl'
+const H3SECTION = 'mb-4 mt-8 text-3xl'
 const INTRO = 'mb-6 max-w-2xl'
 const GRID = 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
 const CARD =

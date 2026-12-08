@@ -42,7 +42,7 @@ export const LOGOS: KitItem[] = [
   {
     title: 'Logo for dark backgrounds',
     text: 'White letters. Use it on navy, on blue or on a dark, calm photo.',
-    preview: 'mountain-camp-logo-white.png',
+    preview: 'previews/mountain-camp-logo-white.webp',
     alt: 'Mountain Camp logo in white, with the note 10 year edition',
     width: 844,
     height: 281,
@@ -52,7 +52,7 @@ export const LOGOS: KitItem[] = [
   {
     title: 'Logo for light backgrounds',
     text: 'Navy letters. Use it on white or on a light, calm background.',
-    preview: 'mountain-camp-logo-navy.png',
+    preview: 'previews/mountain-camp-logo-navy.webp',
     alt: 'Mountain Camp logo in navy, with the note 10 year edition',
     width: 844,
     height: 281,
@@ -62,7 +62,7 @@ export const LOGOS: KitItem[] = [
   {
     title: 'Mountain mark',
     text: 'The mountain alone, for small sizes where the name cannot be read.',
-    preview: 'mountain-camp-mark-navy.png',
+    preview: 'previews/mountain-camp-mark-navy.webp',
     alt: 'Navy mountain with a white Swiss cross',
     width: 1587,
     height: 1019,
@@ -75,7 +75,7 @@ export const PICTURES: KitItem[] = [
   {
     title: 'Page cover',
     text: 'For the top of a LinkedIn page. The text sits right of the middle, clear of the page logo on wide screens and on phones.',
-    preview: 'mountain-camp-linkedin-page-cover.png',
+    preview: 'previews/mountain-camp-linkedin-page-cover.webp',
     alt: 'Open Source on top of the world. Mountain Camp, March 2-4, 2027, Davos. A white mountain ridge under a blue sky.',
     width: 2256,
     height: 382,
@@ -91,7 +91,7 @@ export const PICTURES: KitItem[] = [
   {
     title: 'Event cover',
     text: 'For a LinkedIn event.',
-    preview: 'mountain-camp-linkedin-event-cover.png',
+    preview: 'previews/mountain-camp-linkedin-event-cover.webp',
     alt: 'Mountain Camp logo. Open Source on top of the world. March 2-4, 2027, Davos. A white mountain ridge under a blue sky.',
     width: 3552,
     height: 888,
@@ -107,7 +107,7 @@ export const PICTURES: KitItem[] = [
   {
     title: 'Profile logo',
     text: 'Square, for a page or group picture.',
-    preview: 'mountain-camp-linkedin-logo.png',
+    preview: 'previews/mountain-camp-linkedin-logo.webp',
     alt: 'Mountain Camp logo on a blue sky above a white mountain ridge',
     width: 800,
     height: 800,
@@ -120,7 +120,7 @@ export const PICTURES: KitItem[] = [
   {
     title: 'Background',
     text: 'The blue sky with the white ridge, for slides and for your own pictures.',
-    preview: 'mountain-camp-background-1920x1080.png',
+    preview: 'previews/mountain-camp-background-1920x1080.webp',
     alt: 'Blue sky above a white mountain ridge, with five small Swiss crosses over one peak',
     width: 1920,
     height: 1080,
@@ -163,6 +163,73 @@ export const QR_CODES: KitItem[] = [
       { file: 'qr-tickets.png', label: 'PNG, 900 x 900' },
     ],
   },
+]
+
+const POST_SIZE = 2400
+const POST_LABEL = `PNG, ${POST_SIZE} x ${POST_SIZE}`
+
+const post = (
+  name: string,
+  title: string,
+  text: string,
+  alt: string,
+): KitItem => ({
+  title,
+  text,
+  preview: `previews/${name}.webp`,
+  alt,
+  width: POST_SIZE,
+  height: POST_SIZE,
+  background: 'flush',
+  files: [{ file: `${name}.png`, label: POST_LABEL }],
+})
+
+export const SPEAKERS: KitItem[] = [
+  post(
+    'speaker-dries-buytaert',
+    'Dries Buytaert, fireside chat',
+    'Founder and project lead of Drupal',
+    "Dries Buytaert in glasses and a checked shirt, smiling over his shoulder from an armchair, on a navy background. Text reads: Guess Who's Coming to Mountain Camp? Dries Is. Founder of Drupal, Fireside Chat. 2 - 4 March 2027, Davos. Mountain Camp 10 years logo.",
+  ),
+  post(
+    'speaker-lena-fuhrimann',
+    'Lena Fuhrimann, keynote',
+    'A Practical Guide to Fast and Private LLMs',
+    'Lena Fuhrimann smiling against a blue sky above a white mountain ridge. Text reads: Keynote speaker. Lena Fuhrimann. A Practical Guide to Fast and Private LLMs. 2 to 4 March 2027, Davos. Mountain Camp 10 years logo.',
+  ),
+  post(
+    'speaker-alexander-varwijk',
+    'Alexander Varwijk',
+    'Mind the gap: done isn’t delivered',
+    'Alexander Varwijk in a grey sweater, smiling against a blue sky above a white mountain ridge. Text reads: Featured speaker. Alexander Varwijk. Mind the gap: done isn’t delivered. 2 to 4 March 2027, Davos. Mountain Camp 10 years logo.',
+  ),
+  post(
+    'speaker-pierre-dureau',
+    'Pierre Dureau',
+    'Design tokens, the new frontier of Drupal theming',
+    'Pierre Dureau in a cap and glasses, smiling against a blue sky above a white mountain ridge. Text reads: Featured speaker. Pierre Dureau. Design tokens, the new frontier of Drupal theming. 2 to 4 March 2027, Davos. Mountain Camp 10 years logo.',
+  ),
+  post(
+    'speaker-sascha-grossenbacher',
+    'Sascha Grossenbacher',
+    'In-depth observability of your Drupal websites using the Monitoring project, OpenTelemetry and more',
+    'Sascha Grossenbacher in a striped short-sleeved shirt, smiling against a blue sky above a white mountain ridge. Text reads: Featured speaker. Sascha Grossenbacher. In-depth observability of your Drupal websites using the Monitoring project, OpenTelemetry and more. 2 to 4 March 2027, Davos. Mountain Camp 10 years logo.',
+  ),
+  post(
+    'speaker-ulla-koho',
+    'Ulla Koho',
+    'AI Needed to Happen to Make Me Fall in Love with Drupal',
+    'Ulla Koho in a white striped sweater, glasses pushed up on her head, smiling against a blue sky above a white mountain ridge. Text reads: Featured speaker. Ulla Koho. AI Needed to Happen to Make Me Fall in Love with Drupal. 2 to 4 March 2027, Davos. Mountain Camp 10 years logo.',
+  ),
+]
+
+export const SPONSORS: KitItem[] = [
+  post(
+    'sponsor-soul-media',
+    'soul.media, silver sponsor',
+    'An agency for digital visions, from start-ups to established market leaders.',
+    'Mountain Camp graphic announcing soul.media as a silver sponsor of Mountain Camp 2027. Thank you, soul.media.',
+  ),
 ]
 
 export type KitColour = {
@@ -307,6 +374,7 @@ export const PAGE_LINKS: KitLink[] = [
 export const SECTIONS = [
   { id: 'logos', title: 'Logos' },
   { id: 'pictures', title: 'Pictures' },
+  { id: 'speakers', title: 'Speakers and sponsors' },
   { id: 'qr-codes', title: 'QR codes' },
   { id: 'colours', title: 'Colours' },
   { id: 'fonts', title: 'Fonts' },

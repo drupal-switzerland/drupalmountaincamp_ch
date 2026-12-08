@@ -11,6 +11,8 @@ import {
   PICTURES,
   QR_CODES,
   SECTIONS,
+  SPEAKERS,
+  SPONSORS,
   type KitItem,
 } from '../helpers/mediaKit'
 import { brand } from '../../tailwind.config'
@@ -39,7 +41,13 @@ const PNG_WIDTH_OFFSET = 16
 const PNG_HEIGHT_OFFSET = 20
 const LABEL_SIZE = /^PNG, (\d+) x (\d+)$/
 
-const ITEMS: KitItem[] = [...LOGOS, ...PICTURES, ...QR_CODES]
+const ITEMS: KitItem[] = [
+  ...LOGOS,
+  ...PICTURES,
+  ...SPEAKERS,
+  ...SPONSORS,
+  ...QR_CODES,
+]
 const FILES = ITEMS.flatMap((item) => item.files)
 
 const publicPath = (file: string) =>
