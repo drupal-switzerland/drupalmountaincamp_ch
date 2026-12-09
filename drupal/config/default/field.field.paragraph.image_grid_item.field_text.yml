@@ -1,0 +1,26 @@
+uuid: 94a5b834-7e6a-4c8f-a879-fd6be4838234
+langcode: de
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - filter.format.basic_html
+    - filter.format.plain_text
+    - paragraphs.paragraphs_type.image_grid_item
+  module:
+    - text
+id: paragraph.image_grid_item.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: image_grid_item
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - plain_text
+field_type: text_long

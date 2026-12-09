@@ -898,7 +898,7 @@ type FieldItemListLink implements FieldItemList {
   list: [FieldItemTypeLink]
 }
 
-"""Tier"""
+"""Logo background"""
 type FieldItemListListString implements FieldItemList {
   """The number of field items."""
   count: Int!
@@ -1073,9 +1073,7 @@ type FieldItemTypeAddress implements FieldItemType {
   """{field: country_code} The two-letter country code"""
   countryCode: String
 
-  """
-  {field: dependent_locality} The dependent locality (i.e. neighbourhood)
-  """
+  """{field: dependent_locality} The dependent locality (i.e. neighborhood)"""
   dependentLocality: String
 
   """{field: family_name} The family name"""
@@ -3422,6 +3420,16 @@ type NodeSponsor implements Entity & EntityLinkable & EntityRevisionable & Node 
   """{field: field_link} """
   fieldLinkRawField: FieldItemListLink
 
+  """
+  {value} {field: field_logo_background} White for almost every logo. Dark only when the sponsor has no version of the logo that works on white. Navy when the logo is a navy box (#03163D): the tile takes that colour and the logo fills it. Midnight navy (#09132E) for a transparent logo in soft colours that needs a darker tile than Dark.
+  """
+  fieldLogoBackground: String
+
+  """
+  {field: field_logo_background} White for almost every logo. Dark only when the sponsor has no version of the logo that works on white. Navy when the logo is a navy box (#03163D): the tile takes that colour and the logo fills it. Midnight navy (#09132E) for a transparent logo in soft colours that needs a darker tile than Dark.
+  """
+  fieldLogoBackgroundRawField: FieldItemListListString
+
   """{value} {field: field_sponsor_tier} """
   fieldSponsorTier: String
 
@@ -4915,6 +4923,304 @@ type ParagraphImage implements Entity & EntityRevisionable & Paragraph {
 
   """{field: status} """
   statusRawField: FieldItemListBoolean
+
+  """{value} {field: type} """
+  type: ParagraphsType
+
+  """{field: type} """
+  typeRawField: FieldItemListEntityReference
+
+  """The unique UUID."""
+  uuid: String!
+
+  """TRUE if the entity object was a revision, FALSE otherwise."""
+  wasDefaultRevision: Boolean
+}
+
+"""Bildraster {entity_type: paragraph, bundle: image_grid}"""
+type ParagraphImageGrid implements Entity & EntityRevisionable & EntityTranslatable & Paragraph {
+  """Check entity access for the given operation, defaults to view."""
+  accessCheck(operation: String): Boolean!
+
+  """{value} {field: behavior_settings} The behavior plugin settings"""
+  behaviorSettings: String
+
+  """{field: behavior_settings} The behavior plugin settings"""
+  behaviorSettingsRawField: FieldItemListStringLong
+
+  """{value} {field: created} The time that the Paragraph was created."""
+  created: String
+
+  """{field: created} The time that the Paragraph was created."""
+  createdRawField: FieldItemListCreated
+
+  """
+  {value} {field: default_langcode} A flag indicating whether this is the default translation.
+  """
+  defaultLangcode: Boolean
+
+  """
+  {field: default_langcode} A flag indicating whether this is the default translation.
+  """
+  defaultLangcodeRawField: FieldItemListBoolean
+
+  """The bundle ID of the entity."""
+  entityBundle: String!
+
+  """
+  The revision identifier of the entity, or NULL if the entity does not have a revision identifier.
+  """
+  entityRevisionId: String
+
+  """The entity type ID."""
+  entityTypeId: String!
+
+  """{value} {field: field_content} """
+  fieldContent: [ParagraphImageGridItem]
+
+  """{field: field_content} """
+  fieldContentRawField: FieldItemListEntityReferenceRevisions
+
+  """{value} {field: field_title} """
+  fieldTitle: String
+
+  """{field: field_title} """
+  fieldTitleRawField: FieldItemListString
+
+  """"""
+  id: String
+
+  """Checks if this entity is the latest revision."""
+  isLatestRevision: Boolean
+
+  """Determines whether the entity is new."""
+  isNew: Boolean!
+
+  """The status of the paragraph."""
+  isPublished: Boolean
+
+  """The label of this entity."""
+  label: String
+
+  """The langcode of this entity."""
+  langcode: String
+
+  """"""
+  paragraphsBlokkliEditContext: ParagraphsBlokkliParagraphEditContext
+
+  """Whether the paragraph should be rendered."""
+  paragraphsBlokkliIsVisible: Boolean!
+
+  """The untyped paragraph options."""
+  paragraphsBlokkliOptions: ParagraphsBlokkliOptions
+
+  """
+  {value} {field: parent_field_name} The entity parent field name to which this entity is referenced.
+  """
+  parentFieldName: String
+
+  """
+  {field: parent_field_name} The entity parent field name to which this entity is referenced.
+  """
+  parentFieldNameRawField: FieldItemListString
+
+  """
+  {value} {field: parent_id} The ID of the parent entity of which this entity is referenced.
+  """
+  parentId: String
+
+  """
+  {field: parent_id} The ID of the parent entity of which this entity is referenced.
+  """
+  parentIdRawField: FieldItemListString
+
+  """
+  {value} {field: parent_type} The entity parent type to which this entity is referenced.
+  """
+  parentType: String
+
+  """
+  {field: parent_type} The entity parent type to which this entity is referenced.
+  """
+  parentTypeRawField: FieldItemListString
+
+  """"""
+  props: Paragraph
+
+  """{value} {field: status} """
+  status: Boolean
+
+  """{field: status} """
+  statusRawField: FieldItemListBoolean
+
+  """Get a specific translation."""
+  translation(
+    """
+    Return entity in current language if translation language does not exist.
+    """
+    fallback: Boolean
+
+    """"""
+    langcode: Langcode!
+  ): ParagraphImageGrid
+
+  """Get all translations."""
+  translations: [ParagraphImageGrid]
+
+  """{value} {field: type} """
+  type: ParagraphsType
+
+  """{field: type} """
+  typeRawField: FieldItemListEntityReference
+
+  """The unique UUID."""
+  uuid: String!
+
+  """TRUE if the entity object was a revision, FALSE otherwise."""
+  wasDefaultRevision: Boolean
+}
+
+"""Bildraster Element {entity_type: paragraph, bundle: image_grid_item}"""
+type ParagraphImageGridItem implements Entity & EntityRevisionable & EntityTranslatable & Paragraph {
+  """Check entity access for the given operation, defaults to view."""
+  accessCheck(operation: String): Boolean!
+
+  """{value} {field: behavior_settings} The behavior plugin settings"""
+  behaviorSettings: String
+
+  """{field: behavior_settings} The behavior plugin settings"""
+  behaviorSettingsRawField: FieldItemListStringLong
+
+  """{value} {field: created} The time that the Paragraph was created."""
+  created: String
+
+  """{field: created} The time that the Paragraph was created."""
+  createdRawField: FieldItemListCreated
+
+  """
+  {value} {field: default_langcode} A flag indicating whether this is the default translation.
+  """
+  defaultLangcode: Boolean
+
+  """
+  {field: default_langcode} A flag indicating whether this is the default translation.
+  """
+  defaultLangcodeRawField: FieldItemListBoolean
+
+  """The bundle ID of the entity."""
+  entityBundle: String!
+
+  """
+  The revision identifier of the entity, or NULL if the entity does not have a revision identifier.
+  """
+  entityRevisionId: String
+
+  """The entity type ID."""
+  entityTypeId: String!
+
+  """{value} {field: field_image} """
+  fieldImage: MediaImage
+
+  """{field: field_image} """
+  fieldImageRawField: FieldItemListEntityReference
+
+  """{value} {field: field_link} """
+  fieldLink: FieldItemTypeLink
+
+  """{field: field_link} """
+  fieldLinkRawField: FieldItemListLink
+
+  """{value} {field: field_text} """
+  fieldText: String
+
+  """{field: field_text} """
+  fieldTextRawField: FieldItemListTextLong
+
+  """{value} {field: field_title} """
+  fieldTitle: String
+
+  """{field: field_title} """
+  fieldTitleRawField: FieldItemListString
+
+  """"""
+  id: String
+
+  """Checks if this entity is the latest revision."""
+  isLatestRevision: Boolean
+
+  """Determines whether the entity is new."""
+  isNew: Boolean!
+
+  """The status of the paragraph."""
+  isPublished: Boolean
+
+  """The label of this entity."""
+  label: String
+
+  """The langcode of this entity."""
+  langcode: String
+
+  """"""
+  paragraphsBlokkliEditContext: ParagraphsBlokkliParagraphEditContext
+
+  """Whether the paragraph should be rendered."""
+  paragraphsBlokkliIsVisible: Boolean!
+
+  """The untyped paragraph options."""
+  paragraphsBlokkliOptions: ParagraphsBlokkliOptions
+
+  """
+  {value} {field: parent_field_name} The entity parent field name to which this entity is referenced.
+  """
+  parentFieldName: String
+
+  """
+  {field: parent_field_name} The entity parent field name to which this entity is referenced.
+  """
+  parentFieldNameRawField: FieldItemListString
+
+  """
+  {value} {field: parent_id} The ID of the parent entity of which this entity is referenced.
+  """
+  parentId: String
+
+  """
+  {field: parent_id} The ID of the parent entity of which this entity is referenced.
+  """
+  parentIdRawField: FieldItemListString
+
+  """
+  {value} {field: parent_type} The entity parent type to which this entity is referenced.
+  """
+  parentType: String
+
+  """
+  {field: parent_type} The entity parent type to which this entity is referenced.
+  """
+  parentTypeRawField: FieldItemListString
+
+  """"""
+  props: Paragraph
+
+  """{value} {field: status} """
+  status: Boolean
+
+  """{field: status} """
+  statusRawField: FieldItemListBoolean
+
+  """Get a specific translation."""
+  translation(
+    """
+    Return entity in current language if translation language does not exist.
+    """
+    fallback: Boolean
+
+    """"""
+    langcode: Langcode!
+  ): ParagraphImageGridItem
+
+  """Get all translations."""
+  translations: [ParagraphImageGridItem]
 
   """{value} {field: type} """
   type: ParagraphsType

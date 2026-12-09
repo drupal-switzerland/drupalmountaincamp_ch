@@ -1,0 +1,9 @@
+fragment paragraphImageGrid on ParagraphImageGrid {
+  title: fieldTitle
+  paragraphs: fieldContent {
+    ...paragraphsFieldItem
+    props {
+      ...paragraphImageGridItem
+    }
+  }
+}

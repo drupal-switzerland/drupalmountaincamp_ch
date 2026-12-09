@@ -1,38 +1,35 @@
 export const SPONSOR_YEAR = 2027
 export const SPONSORSHIP_PATH = '/sponsorship'
-export const PLATINUM_SPOTS = 3
+// Spots per package on /sponsorship; Bronze has no limit.
+export const TIER_SPOTS: Record<string, number> = {
+  platinum: 3,
+  gold: 5,
+  silver: 8,
+  bronze: Infinity,
+}
+export const PLATINUM_SPOTS = TIER_SPOTS.platinum!
 
 export type LogoBox = {
-  area: number
   maxWidth: number
   maxHeight: number
 }
 
-// Logos get the same visual area whatever their shape, capped to their tile
-// (tile size minus the 2px border and 16px side padding).
+// Inner size of each tile (tile width minus its side padding). Logos take the
+// full width and the tile grows to their height; maxHeight only sizes SVGs
+// that Drupal stores without dimensions.
 export const LOGO_BOXES = {
-  // Homepage card, 140px tall tiles in a 3-column grid.
-  card: { area: 14000, maxWidth: 260, maxHeight: 100 },
-  // Footer tiles: 280x100, 240x88, 200x72.
-  large: { area: 11000, maxWidth: 248, maxHeight: 84 },
-  medium: { area: 9000, maxWidth: 208, maxHeight: 72 },
-  standard: { area: 7000, maxWidth: 168, maxHeight: 64 },
+  // Homepage card in a 3-column grid.
+  card: { maxWidth: 260, maxHeight: 100 },
+  // Sponsors page pills (3px border, 32px side padding): 320, 250, 190 wide.
+  pillPlatinum: { maxWidth: 250, maxHeight: 112 },
+  pillLarge: { maxWidth: 180, maxHeight: 78 },
+  pillSmall: { maxWidth: 120, maxHeight: 50 },
+  // Footer tiles: 280, 240, 200, 160 wide.
+  large: { maxWidth: 248, maxHeight: 72 },
+  medium: { maxWidth: 208, maxHeight: 60 },
+  standard: { maxWidth: 168, maxHeight: 44 },
+  small: { maxWidth: 128, maxHeight: 34 },
 } satisfies Record<string, LogoBox>
-
-export function logoSize(width: number, height: number, box: LogoBox) {
-  const ratio = width / height
-  let w = Math.sqrt(box.area * ratio)
-  let h = w / ratio
-  if (h > box.maxHeight) {
-    h = box.maxHeight
-    w = h * ratio
-  }
-  if (w > box.maxWidth) {
-    w = box.maxWidth
-    h = w / ratio
-  }
-  return { width: Math.round(w), height: Math.round(h) }
-}
 
 type Derivative = { urlPath?: string | null; width?: number | null }
 

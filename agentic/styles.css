@@ -32,15 +32,19 @@
 :root {
   color-scheme: light;
   --navy: #12285f;
-  --blue: #006aa9;
-  --sky: #009cde;
-  --ice: #ccedf9;
+  --violet: #4a1fa8;
+  --orchid: #a98bff;
+  --cyan: #33d6ff;
+  --mist: #e5dcff;
   --lilac: #ccbaf4;
-  --tint: #f0f8ff;
+  --tint: #f6f2ff;
   --white: #fff;
   --text: #12285f;
   --muted: #353f57;
   --line: #c8d3e6;
+  /* Every point of the gradient is at least 7:1 on navy. */
+  --glow: linear-gradient(90deg, #c6b2ff, #8fc4ff, var(--cyan));
+  --dusk: linear-gradient(180deg, var(--navy), #3d2c9f 55%, #2f6fd0);
   --heading: 'ZT Gatha', 'ZT Gatha Fallback', system-ui, sans-serif;
   --body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --radius: 1rem;
@@ -89,23 +93,29 @@ h3 {
   font-size: 1.5rem;
 }
 
-p {
+p,
+h4 {
   margin: 0;
+}
+
+p {
   text-wrap: pretty;
 }
 
 a {
-  color: var(--blue);
+  color: var(--navy);
   text-underline-offset: 0.15em;
 }
 
 a:hover {
-  color: var(--navy);
+  color: var(--violet);
 }
 
 :where(a, summary, input):focus-visible {
-  outline: 3px solid var(--sky);
+  /* The white ring inside the outline keeps it visible on the dark sections. */
+  outline: 3px solid var(--violet);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--white);
   border-radius: 4px;
 }
 
@@ -174,11 +184,11 @@ svg {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--violet);
 }
 
 .eyebrow-on-dark {
-  color: var(--ice);
+  color: var(--mist);
 }
 
 /* Buttons: pills, as on drupalmountaincamp.ch */
@@ -203,7 +213,7 @@ svg {
 }
 
 .button-light:hover {
-  background: var(--ice);
+  background: var(--mist);
   color: var(--navy);
 }
 
@@ -213,7 +223,7 @@ svg {
 }
 
 .button-dark:hover {
-  background: var(--blue);
+  background: var(--violet);
   color: var(--white);
 }
 
@@ -263,7 +273,7 @@ svg {
 }
 
 .brand {
-  block-size: 3.5rem;
+  block-size: 4.5rem;
   inline-size: auto;
 }
 
@@ -290,33 +300,50 @@ svg {
 }
 
 .nav-list a:not(.button):hover {
-  color: var(--ice);
+  color: var(--mist);
   text-decoration: underline;
 }
 
-/* Hero: navy into blue, like the main site. The gradient sits behind the
-   artwork only, so text stays on navy at any zoom (white on sky is ~3:1). */
+/* Hero: the name leads, then one row of tagline, facts and actions, then the
+   scene. The gradient sits behind the scene only, so text stays on navy at
+   any zoom (white on the horizon colour is under 4:1). */
 .hero {
   background: var(--navy);
   color: var(--white);
 }
 
-.hero-text {
+.hero-wrap {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  padding-block: clamp(3rem, 8vw, 6rem) 0;
-  text-align: center;
+  gap: 2rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem) 0;
 }
 
 .hero h1 {
-  font-size: clamp(2.75rem, 1.5rem + 5.5vw, 6rem);
-  line-height: 1;
+  font-size: clamp(2.75rem, 1rem + 6vw, 6rem);
+  line-height: 0.95;
 }
 
 .hero .accent {
-  color: var(--sky);
+  background: var(--glow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+}
+
+.hero-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: 2rem 3rem;
+}
+
+.hero-say {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .hero-sub {
@@ -324,17 +351,35 @@ svg {
   font-weight: 700;
   font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
   line-height: 1.1;
-  color: var(--ice);
+  color: var(--mist);
 }
 
-.lead {
-  max-width: 40rem;
-  font-size: 1.25rem;
+.hero-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
 }
 
-.hero .actions {
-  justify-content: center;
-  padding-top: 0.5rem;
+.hero-facts dt {
+  color: var(--mist);
+  font-size: 1rem;
+}
+
+.hero-facts dd {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.hero-facts a {
+  color: var(--white);
+}
+
+.hero-row .actions {
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-stage {
@@ -342,14 +387,31 @@ svg {
   margin-top: 1.5rem;
 }
 
-/* The art keeps the viewBox's 18:5 shape, so wide screens never crop the
-   top (where the third agent stands). Narrow screens crop the left side. */
-.hero-art {
+.scene {
   display: block;
   inline-size: 100%;
-  /* 100vw * 5 / 18. aspect-ratio with a min height widens the box instead. */
-  block-size: max(12rem, 27.78vw);
-  background: linear-gradient(180deg, var(--navy), #0b5a9a 55%, var(--sky));
+  /* The viewBox is 3440 wide, so a band of 100vw * 510 / 3440 or taller
+     never crops the summit. Narrow screens show the middle. */
+  block-size: max(clamp(12.2rem, 26.6vw, 21rem), 14.9vw);
+  background: var(--dusk);
+}
+
+/* A travelling agent keeps its transform attribute where offset-path is not
+   supported, and then stays beside its own person. */
+@supports (offset-path: path('M0 0')) {
+  .hop {
+    transform: none;
+    offset-rotate: 0deg;
+  }
+  .fly-1 {
+    offset-path: path('M436,262 Q480,150 528,212');
+  }
+  .fly-3 {
+    offset-path: path('M916,160 Q990,20 1046,46');
+  }
+  .fly-5 {
+    offset-path: path('M1200,70 Q1420,60 1604,190');
+  }
 }
 
 .motion-toggle {
@@ -368,7 +430,7 @@ svg {
 }
 
 .motion-toggle input {
-  accent-color: var(--sky);
+  accent-color: var(--orchid);
 }
 
 /* Continuous motion, only for users who allow it. It runs longer than five
@@ -377,93 +439,80 @@ svg {
   .motion-toggle {
     display: inline-flex;
   }
-  .hero-art .signal {
-    animation:
-      signal 2.4s ease-out 0.4s both,
-      flow 1.4s linear 2.8s infinite;
+  @supports (offset-path: path('M0 0')) {
+    .hop {
+      animation: hop 18s ease-in-out infinite;
+    }
+    .fly-1 {
+      animation-delay: -3s;
+      animation-duration: 18s;
+    }
+    .fly-3 {
+      animation-delay: -9s;
+      animation-duration: 22s;
+    }
+    .fly-5 {
+      animation-delay: -15s;
+      animation-duration: 26s;
+    }
   }
-  .hero-art use {
-    animation:
-      rise 0.8s ease-out both,
-      bob 3s ease-in-out 0.8s infinite alternate;
+  .agent {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hover 3.2s ease-in-out infinite alternate;
   }
-  .hero-art use:nth-of-type(2) {
-    animation-delay: 0.15s, 1.8s;
+  .scene-cloud {
+    animation: drift 26s ease-in-out infinite alternate;
   }
-  .hero-art use:nth-of-type(3) {
-    animation-delay: 0.3s, 1.3s;
+  .scene-glow {
+    animation: breathe 5s ease-in-out infinite alternate;
   }
-  .hero-stage:has(#pause-motion:checked) .hero-art * {
+  .hero-stage:has(#pause-motion:checked) .scene * {
     animation-play-state: paused;
   }
 }
 
-/* One dash period (2 + 12), so the loop has no jump. */
-@keyframes flow {
-  from {
-    stroke-dashoffset: 0;
+/* An agent waits at each person before it travels on. */
+@keyframes hop {
+  0%,
+  20% {
+    offset-distance: 0%;
   }
-  to {
-    stroke-dashoffset: -14;
+  45%,
+  62% {
+    offset-distance: 100%;
+  }
+  87%,
+  100% {
+    offset-distance: 0%;
   }
 }
 
-@keyframes bob {
+@keyframes hover {
+  from {
+    rotate: -5deg;
+  }
   to {
     translate: 0 -6px;
+    rotate: 5deg;
   }
 }
 
-@keyframes signal {
-  from {
-    opacity: 0;
-    stroke-dashoffset: 280;
-  }
+@keyframes drift {
   to {
-    opacity: 1;
-    stroke-dashoffset: 0;
+    translate: 48px 0;
   }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 12px;
+@keyframes breathe {
+  to {
+    opacity: 0.5;
   }
 }
 
-.facts {
-  background: var(--ice);
-  color: var(--navy);
-}
-
-.facts-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  padding-block: 1.5rem;
-}
-
-.facts-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 3rem;
-  margin: 0;
-}
-
-.facts-list dt {
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--blue);
-}
-
-.facts-list dd {
-  margin: 0;
-  font-weight: 600;
+.lead {
+  max-width: 40rem;
+  font-size: 1.25rem;
 }
 
 /* Sections */
@@ -473,14 +522,6 @@ svg {
 
 .section-tint {
   background: var(--tint);
-}
-
-.section-theme {
-  background: linear-gradient(110deg, var(--ice), var(--lilac));
-}
-
-.section-theme .eyebrow {
-  color: var(--navy);
 }
 
 .section-navy {
@@ -507,10 +548,6 @@ svg {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
 
-.cards-2 {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-}
-
 .card {
   display: flex;
   flex-direction: column;
@@ -525,22 +562,60 @@ svg {
   font-size: 1.0625rem;
 }
 
-.card-icon {
-  margin-bottom: 0.5rem;
+/* Three ways: a small scene leads each card. */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.card-outline {
-  border: 2px solid var(--line);
+.ways li {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
-.card-dashed {
-  justify-content: center;
-  border: 2px dashed var(--line);
-  background: transparent;
+.ways svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--dusk);
+}
+
+.ways div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.ways h3 {
+  font-size: 2rem;
+}
+
+.ways-what {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.ways-text {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.ways-link {
+  font-weight: 700;
 }
 
 .card-navy {
-  background: #1d3a7a;
+  background: #26307f;
 }
 
 .section-navy .card p,
@@ -548,7 +623,8 @@ svg {
   color: var(--white);
 }
 
-.card-navy ul {
+.card-navy ul,
+.program-lead ul {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -558,11 +634,40 @@ svg {
 
 .day {
   font-weight: 700;
-  color: var(--ice);
+  color: var(--mist);
+}
+
+/* Program: the main stage day is the large white card between the other two. */
+.program-days {
+  grid-template-columns: 1fr;
+  @media (width >= 64rem) {
+    grid-template-columns: 1fr 1.35fr 1fr;
+    align-items: center;
+  }
+}
+
+.program-lead {
+  color: var(--navy);
+  @media (width >= 64rem) {
+    padding-block: 3rem;
+  }
+}
+
+.program-lead h3 {
+  font-size: 2.25rem;
+}
+
+.section-navy .program-lead li {
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+
+.section-navy .program-lead .day {
+  color: var(--violet);
 }
 
 .section-navy .intro p {
-  color: var(--ice);
+  color: var(--mist);
 }
 
 .link-on-dark {
@@ -571,27 +676,108 @@ svg {
 }
 
 .link-on-dark:hover {
-  color: var(--ice);
+  color: var(--mist);
 }
 
 .avatar {
-  display: grid;
-  place-items: center;
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
+  inline-size: clamp(4.5rem, 12vw, 6.5rem);
+  block-size: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--navy);
-  color: var(--white);
-  font-family: var(--heading);
-  font-size: 1.5rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--mist);
 }
 
 .talk {
   font-weight: 700;
 }
 
-/* Hack steps */
-.steps {
+/* Hack: the steps rise like a path and end at the awards. The section stays
+   white, because the Hack Apertus logo is made for light backgrounds. */
+.hack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 4.5rem);
+}
+
+.hack-head {
+  align-items: start;
+}
+
+.hack-intro,
+.hack-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hack-intro {
+  gap: 1.25rem;
+}
+
+.hack-lockup {
+  gap: 0.75rem;
+}
+
+.hack-lockup img {
+  inline-size: 24rem;
+  block-size: auto;
+}
+
+.hack-facts,
+.hack-lead {
+  font-size: 1.25rem;
+}
+
+.hack-facts {
+  font-weight: 700;
+}
+
+.hack-stairs {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hack-stairs > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.hack-stairs strong {
+  font-size: 1.1875rem;
+}
+
+.hack-num,
+.hack-figure {
+  font-family: var(--heading);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.hack-num {
+  color: var(--violet);
+}
+
+.hack-note,
+.hack-foot {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.hack-stairs > .hack-summit {
+  gap: 1rem;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.hack-summit ul {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -600,35 +786,136 @@ svg {
   list-style: none;
 }
 
-.steps li {
+.hack-summit li {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
   align-items: baseline;
-  padding: 1.125rem 1.5rem;
-  border-radius: 0.75rem;
-  background: var(--white);
+  gap: 0.25rem 0.75rem;
 }
 
-.steps strong {
-  display: block;
-  font-size: 1.125rem;
+.hack-summit .hack-note {
+  margin-block-start: auto;
+  color: var(--mist);
 }
 
-.step-n {
-  font-family: var(--heading);
-  font-size: 1.5rem;
-  color: var(--blue);
+/* Each step is one rise taller than the one before. The nginx CSP allows no
+   inline styles, so the rise is set by position. */
+@media (width >= 64rem) {
+  .hack-stairs {
+    --rise: 2.75rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .hack-stairs > li {
+    min-block-size: 11rem;
+  }
+
+  .hack-stairs > li:nth-child(2) {
+    min-block-size: calc(11rem + var(--rise));
+  }
+
+  .hack-stairs > li:nth-child(3) {
+    min-block-size: calc(11rem + 2 * var(--rise));
+  }
+
+  .hack-stairs > li:nth-child(4) {
+    min-block-size: calc(11rem + 3 * var(--rise));
+  }
+
+  .hack-stairs > .hack-summit {
+    grid-column: span 2;
+    min-block-size: calc(11rem + 4 * var(--rise));
+  }
 }
 
 /* Ticket */
-.ticket {
+/* Speakers: portrait beside the text, one wide card each. */
+.speakers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.speakers li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  align-items: start;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.speakers div,
+.speakers-more {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  padding: 2.25rem;
+  gap: 0.5rem;
+}
+
+.speakers p:not(.talk) {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+/* Ticket: one navy panel, the stub is cut off by two notches. */
+.ticket {
+  display: grid;
+  overflow: hidden;
   border-radius: 1.25rem;
   background: var(--navy);
   color: var(--white);
+  @media (width >= 48rem) {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.ticket-main,
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.ticket-main p:not(.eyebrow) {
+  max-width: 34rem;
+  color: var(--mist);
+}
+
+.ticket-stub {
+  position: relative;
+  background: #26307f;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  top: -1rem;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.ticket-stub::before {
+  left: -1rem;
+}
+
+.ticket-stub::after {
+  right: -1rem;
+  @media (width >= 48rem) {
+    top: auto;
+    right: auto;
+    bottom: -1rem;
+    left: -1rem;
+  }
 }
 
 .ticket ul {
@@ -639,10 +926,63 @@ svg {
   padding-left: 1.25rem;
 }
 
-/* FAQ: native details, marker drawn before the label */
+/* Summits: one panel, both summits at the same round table. */
+.summits {
+  display: grid;
+  align-items: center;
+  gap: 2rem 3rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius);
+  background: var(--white);
+  @media (width >= 54rem) {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+.summits div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.summits div:first-child {
+  @media (width >= 54rem) {
+    text-align: end;
+  }
+}
+
+.summits h3 {
+  font-size: 1.75rem;
+}
+
+.summits p {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.summits svg {
+  justify-self: center;
+  inline-size: min(100%, 16rem);
+  block-size: auto;
+}
+
+.partners {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--radius);
+  background: var(--mist);
+}
+
+/* FAQ: native details as white rows, marker drawn before the label */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
 .faq details {
-  border-bottom: 1px solid var(--line);
-  padding-block: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--white);
 }
 
 .faq summary {
@@ -684,7 +1024,51 @@ svg {
 /* Footer */
 .site-footer {
   background: var(--navy);
-  color: var(--ice);
+  color: var(--mist);
+}
+
+.footer-partners {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block-start: 3rem;
+}
+
+.footer-partners h2 {
+  font-family: var(--body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-partners ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-partners li {
+  flex: 1 1 6rem;
+  max-inline-size: 11rem;
+}
+
+.footer-partners a {
+  display: grid;
+  place-items: center;
+  block-size: clamp(4rem, 14vw, 5.5rem);
+  padding: clamp(0.75rem, 3vw, 1.25rem) clamp(0.75rem, 3.5vw, 1.5rem);
+  border-radius: 0.75rem;
+  background: var(--white);
+}
+
+.footer-partners img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
 }
 
 .footer-row {
@@ -710,11 +1094,337 @@ svg {
 }
 
 .footer-links a:hover {
-  color: var(--ice);
+  color: var(--mist);
+}
+
+.brand-link {
+  display: block;
+}
+
+.kit-top {
+  background: var(--mist);
+}
+
+.kit-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.kit-top h1 {
+  font-size: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+}
+
+.kit-band-logo {
+  inline-size: clamp(9rem, 20vw, 14rem);
+  block-size: auto;
+}
+
+/* Side menu: sticky beside the content on wide screens, a sideways row on phones.
+   The site allows no scripts, so it does not mark the current section. */
+.kit-layout {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  background: var(--tint);
+  box-shadow: 0 0 0 100vmax var(--tint);
+  clip-path: inset(0 -100vmax);
+}
+
+.kit-layout .section {
+  padding-block: 2.5rem;
+  background: none;
+}
+
+.kit-layout .container {
+  padding-inline: 0;
+}
+
+.kit-side {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  display: flex;
+  gap: 0.25rem 1.25rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0.75rem var(--gutter);
+  padding-inline-end: calc(var(--gutter) + 2.5rem);
+  overflow-x: auto;
+  background: var(--tint);
+  white-space: nowrap;
+  scrollbar-width: none;
+  /* The fade at the right edge shows that the row scrolls sideways. */
+  mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+}
+
+.kit-side::-webkit-scrollbar {
+  display: none;
+}
+
+.kit-side ul {
+  display: contents;
+  list-style: none;
+}
+
+.kit-side li {
+  flex: none;
+  list-style: none;
+}
+
+.kit-side-group {
+  display: none;
+  margin: 1.5rem 0 0.25rem;
+  font-family: var(--heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.kit-side-group:first-child {
+  margin-block-start: 0;
+}
+
+.kit-side a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kit-side a:hover,
+.kit-side a:focus-visible {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.kit-content :target > h2,
+.kit-content :target > h3,
+.kit-content :target > .kit-rule h3 {
+  color: var(--violet);
+}
+
+@media (min-width: 54rem) {
+  .kit-layout {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .kit-side {
+    inset-block-start: 1rem;
+    align-self: start;
+    display: block;
+    max-block-size: calc(100vh - 2rem);
+    margin: 2.5rem 0;
+    padding: 0;
+    overflow: auto;
+    white-space: normal;
+    scrollbar-width: auto;
+    mask-image: none;
+  }
+
+  .kit-side ul {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-side-group {
+    display: block;
+  }
+}
+
+.kit-sheet {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  padding-block: 1.5rem;
+}
+
+@media (min-width: 50rem) {
+  .kit-sheet {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+.kit-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kit-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+.kit-blocks li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: 10rem;
+  padding: 1rem;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.kit-blocks .kit-block-navy {
+  color: var(--white);
+  background: var(--navy);
+}
+
+.kit-blocks .kit-block-violet {
+  color: var(--white);
+  background: var(--violet);
+}
+
+.kit-blocks .kit-block-lilac {
+  background: #c6b2ff;
+}
+
+.kit-blocks .kit-block-cyan {
+  background: var(--cyan);
+}
+
+.kit-blocks .kit-block-mist {
+  background: var(--mist);
+}
+
+.kit-blocks .kit-block-glow {
+  background: var(--glow);
+}
+
+.kit-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-tint {
+  background: var(--tint);
+}
+
+@media (min-width: 48rem) {
+  .kit-wide {
+    grid-column: span 2;
+  }
+}
+
+.kit-show {
+  display: grid;
+  place-items: center;
+  min-block-size: 11rem;
+  padding: 1.5rem;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.kit-show img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.kit-on-navy {
+  background: var(--navy);
+}
+
+.kit-on-white {
+  background: var(--white);
+}
+
+.section-tint .kit-on-white {
+  background: var(--tint);
+}
+
+.kit-flush {
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.kit-square {
+  inline-size: 8rem;
+  border-radius: 0.75rem;
+}
+
+.kit-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  margin-block-start: auto;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.kit-specimen p {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.kit-type-heading {
+  font-family: var(--heading);
+  font-weight: 700;
+}
+
+.kit-texts {
+  align-items: start;
+}
+
+.kit-facts {
+  gap: 1rem;
+  margin: 0;
+}
+
+.kit-facts dt {
+  font-size: 1rem;
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.kit-facts dd {
+  margin: 0;
 }
 
 @media (forced-colors: active) {
+  .kit-blocks li {
+    forced-color-adjust: none;
+  }
+
   .button {
     border-color: ButtonText;
+  }
+
+  .hero .accent {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Jumps from the side menu land below the sticky row on phones. */
+@media (max-width: 53.99rem) {
+  html:has(.kit-side) {
+    scroll-padding-top: 4rem;
   }
 }

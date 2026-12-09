@@ -1,0 +1,12 @@
+fragment paragraphImageGridItem on ParagraphImageGridItem {
+  title: fieldTitle
+  text: fieldText
+  image: fieldImage {
+    ...mediaImage
+  }
+  link: fieldLink {
+    uri {
+      path
+    }
+  }
+}

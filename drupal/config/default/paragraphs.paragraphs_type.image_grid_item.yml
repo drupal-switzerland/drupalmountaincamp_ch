@@ -1,0 +1,18 @@
+uuid: a23c263e-393c-437b-bcca-5b652150fb04
+langcode: de
+status: true
+dependencies:
+  module:
+    - paragraphs_blokkli
+    - paragraphs_library
+third_party_settings:
+  paragraphs_library:
+    allow_library_conversion: false
+id: image_grid_item
+label: 'Bildraster Element'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins:
+  paragraphs_blokkli_data:
+    enabled: true
