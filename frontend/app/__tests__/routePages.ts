@@ -5,6 +5,7 @@ import SlugPage from '../pages/[...slug]/index.vue'
 import HomePage from '../pages/index.vue'
 import NewsArticlePage from '../pages/news/[...slug]/index.vue'
 import NodePage from '../pages/node/[nid]/index.vue'
+import { clearAppState } from './support/clearAppState'
 
 const { query, navigate } = vi.hoisted(() => ({
   // The app itself queries Drupal while it starts (init data, the user),
@@ -88,7 +89,7 @@ const pages: [string, Component, string][] = [
 describe('route pages', () => {
   beforeEach(() => {
     clearNuxtData()
-    clearNuxtState()
+    clearAppState()
     query.mockReset()
     navigate.mockReset()
   })
@@ -149,7 +150,7 @@ describe('news article breadcrumb', () => {
 
   beforeEach(() => {
     clearNuxtData()
-    clearNuxtState()
+    clearAppState()
     query.mockReset()
   })
 
@@ -180,7 +181,7 @@ describe('news article breadcrumb', () => {
 describe('content page', () => {
   beforeEach(() => {
     clearNuxtData()
-    clearNuxtState()
+    clearAppState()
     query.mockReset()
   })
 
@@ -199,7 +200,7 @@ describe('content page', () => {
 describe('/node/<nid>', () => {
   beforeEach(() => {
     clearNuxtData()
-    clearNuxtState()
+    clearAppState()
     query.mockReset()
   })
 
@@ -226,7 +227,7 @@ describe('/node/<nid>', () => {
 describe('home page', () => {
   beforeEach(() => {
     clearNuxtData()
-    clearNuxtState()
+    clearAppState()
     query.mockReset()
   })
 

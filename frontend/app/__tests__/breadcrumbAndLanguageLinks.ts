@@ -8,6 +8,7 @@ import {
 } from '../composables/breadcrumb'
 import { setLanguageLinksFromRoute } from '../composables/languageLinks'
 import useSiteOrigin from '../composables/useSiteOrigin'
+import { clearAppState } from './support/clearAppState'
 
 const { defineLinks } = vi.hoisted(() => ({ defineLinks: vi.fn() }))
 
@@ -24,7 +25,7 @@ const news = { title: 'News', url: { path: '/news' } }
 
 describe('breadcrumb links', () => {
   beforeEach(() => {
-    clearNuxtState()
+    clearAppState()
   })
 
   it('come from the route Drupal resolved', () => {
@@ -120,7 +121,7 @@ describe('language links', () => {
 
 describe('site origin', () => {
   beforeEach(() => {
-    clearNuxtState()
+    clearAppState()
   })
 
   it('keeps the origin the server resolved and sent in the payload', () => {

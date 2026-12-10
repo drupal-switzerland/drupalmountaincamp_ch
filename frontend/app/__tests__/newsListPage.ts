@@ -4,6 +4,7 @@ import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderDOMHead } from 'unhead/client'
 import NewsPage from '../pages/news/index.vue'
 import { sizesProblems } from './support/sizes'
+import { clearAppState } from './support/clearAppState'
 
 const PAGE_SIZE = 10
 
@@ -102,7 +103,7 @@ function listRequests() {
 describe('news list page', () => {
   beforeEach(() => {
     clearNuxtData()
-    clearNuxtState()
+    clearAppState()
     clearError()
     query.mockReset()
   })
