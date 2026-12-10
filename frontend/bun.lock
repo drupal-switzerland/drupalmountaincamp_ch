@@ -21,7 +21,7 @@
         "vuepal": "^3.2.0",
       },
       "devDependencies": {
-        "@nuxt/devtools": "^4.2.2",
+        "@nuxt/devtools": "^4.3.0",
         "@nuxt/eslint": "^1.17.0",
         "@nuxt/test-utils": "^4.4.0",
         "@nuxtjs/tailwindcss": "^6.14.0",
@@ -429,11 +429,11 @@
 
     "@nuxt/devalue": ["@nuxt/devalue@2.0.2", "", {}, "sha512-GBzP8zOc7CGWyFQS6dv1lQz8VVpz5C2yRszbXufwG/9zhStTIH50EtD87NmWbTMwXDvZLNg8GIpb1UFdH93JCA=="],
 
-    "@nuxt/devtools": ["@nuxt/devtools@4.2.2", "", { "dependencies": { "@devframes/hub": "^1.4.0", "@devframes/plugin-assets": "^1.4.0", "@devframes/plugin-code-server": "^1.4.0", "@devframes/plugin-data-inspector": "^1.4.0", "@devframes/plugin-og": "^1.4.0", "@nuxt/devtools-assets": "4.2.2", "@nuxt/devtools-kit": "4.2.2", "@vitejs/devtools": "^0.8.3", "@vitejs/devtools-kit": "^0.8.3", "consola": "^3.4.2", "destr": "^2.0.5", "devframe": "^1.4.0", "error-stack-parser-es": "^2.0.1", "escape-string-regexp": "^5.0.0", "fast-npm-meta": "^2.2.0", "hookable": "^6.1.2", "local-pkg": "^2.0.0", "magic-string": "^1.4.5", "magicast": "^0.5.5", "mlly": "^1.8.2", "pathe": "^2.0.3", "perfect-debounce": "^2.1.0", "tinyglobby": "^0.2.17", "unplugin": "^3.7.0", "verkit": "^0.5.0", "vite-plugin-vue-devtools": "^9.0.0-rc.3", "vite-plugin-vue-tracer": "^1.7.0" }, "peerDependencies": { "@nuxt/kit": "^4.0.0-0 || ^5.0.0-0", "nitro": "*", "nitropack": "^2.0.0", "unstorage": "^1.0.0 || ^2.0.0-0", "vite": "^8.1.5", "vite-plugin-inspect": "^12.1.0" }, "optionalPeers": ["nitro", "nitropack", "unstorage", "vite-plugin-inspect"] }, "sha512-i/NQNXZfDKTaWc+rMK0So41JdTzEIizDIEfK5A2jhPrfOMkUlYMA0GHpQprv6akwbfEaR8pazLmii4tdp0dq1Q=="],
+    "@nuxt/devtools": ["@nuxt/devtools@4.3.0", "", { "dependencies": { "@devframes/hub": "^1.4.0", "@devframes/plugin-assets": "^1.4.0", "@devframes/plugin-code-server": "^1.4.0", "@devframes/plugin-data-inspector": "^1.4.0", "@devframes/plugin-og": "^1.4.0", "@nuxt/devtools-assets": "4.3.0", "@nuxt/devtools-kit": "4.3.0", "@vitejs/devtools": "^0.8.3", "@vitejs/devtools-kit": "^0.8.3", "consola": "^3.4.2", "destr": "^2.0.5", "devframe": "^1.4.0", "error-stack-parser-es": "^2.0.1", "escape-string-regexp": "^5.0.0", "fast-npm-meta": "^2.2.0", "hookable": "^6.1.2", "local-pkg": "^2.0.0", "magic-string": "^1.4.5", "magicast": "^0.5.5", "mlly": "^1.8.2", "pathe": "^2.0.3", "perfect-debounce": "^2.1.0", "tinyglobby": "^0.2.17", "unplugin": "^3.7.0", "verkit": "^0.5.0", "vite-plugin-vue-devtools": "^9.0.0-rc.4", "vite-plugin-vue-tracer": "^1.7.0" }, "peerDependencies": { "@nuxt/kit": "^4.0.0-0 || ^5.0.0-0", "nitro": "*", "nitropack": "^2.0.0", "unstorage": "^1.0.0 || ^2.0.0-0", "vite": "^8.1.5", "vite-plugin-inspect": "^12.1.0" }, "optionalPeers": ["nitro", "nitropack", "unstorage", "vite-plugin-inspect"] }, "sha512-mAN5svVtoZWEjhjpXYvPI9a0t8DTXmx2+P7aY3aPXT0vccmTgoorDZtYyN9j2gOYDDAwm3AnEbsZNdts49DCfg=="],
 
-    "@nuxt/devtools-assets": ["@nuxt/devtools-assets@4.2.2", "", {}, "sha512-/qN0RrnkE0VhQZmYVH8wbAcKydMLjEWqwjTAmBdecjHWtFnnQqIj4WegbirTn3skmpPmf2HD/subJqGm3SCpNg=="],
+    "@nuxt/devtools-assets": ["@nuxt/devtools-assets@4.3.0", "", {}, "sha512-DVga4/PLnc4wmzeZanb+LLztsNpJ3W87/LcqOPfMC57n8WJhhBb0VehjyNnAoniUS5mhGFjnuaaolamZbJLrcw=="],
 
-    "@nuxt/devtools-kit": ["@nuxt/devtools-kit@4.2.2", "", { "dependencies": { "nostics": "^1.4.0", "tinyexec": "^1.3.1" }, "peerDependencies": { "@nuxt/kit": "^4.0.0-0 || ^5.0.0-0", "nitro": "*", "nitropack": "^2.0.0", "vite": ">=6.0" }, "optionalPeers": ["nitro", "nitropack"] }, "sha512-IFKt31lUvn30u/9lvAcTNS9DRUTGM4I+rPK18K1vRQGBbjOrQr2NYYZbtvFKX2xTAVs4BkrqGN+ScmrqLzHhwg=="],
+    "@nuxt/devtools-kit": ["@nuxt/devtools-kit@4.3.0", "", { "dependencies": { "nostics": "^1.4.0", "tinyexec": "^1.4.0" }, "peerDependencies": { "@nuxt/kit": "^4.0.0-0 || ^5.0.0-0", "nitro": "*", "nitropack": "^2.0.0", "vite": ">=6.0" }, "optionalPeers": ["nitro", "nitropack"] }, "sha512-GZvdU/wKQNuAgcS+j8CJdBOxgk0ktojYlHSigJwI4hnROyBfiUHSwssJ8a26Ad8ltSacilB/7LYXbEJ8WotYFw=="],
 
     "@nuxt/devtools-onboard": ["@nuxt/devtools-onboard@4.2.2", "", { "dependencies": { "@devframes/hub-ui-onboard": "^1.4.0", "pkg-types": "^2.4.0" }, "peerDependencies": { "@nuxt/devtools": "*", "@nuxt/kit": "^4.0.0-0 || ^5.0.0-0" }, "optionalPeers": ["@nuxt/devtools"] }, "sha512-EyaWYBVy5FugEDIXl+m/GfjirkDcqw/J0m3lz/mF1VIt+biq8yhBK4XoVhOoiPcc1uyAS/MxLKU6v6NBllmfBg=="],
 
