@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Tests that the site checks for updates and mails security releases.
+ * Tests that the site checks for updates daily without mailing anyone.
  */
 #[Group('blokkli_starterkit')]
 #[RunTestsInSeparateProcesses]
@@ -31,16 +31,16 @@ class UpdateStatusConfigTest extends KernelTestBase {
   }
 
   /**
-   * Security releases are mailed to the site address once a day.
+   * Updates are checked once a day and no notification emails are sent.
    *
    * Saving the exported values also checks them against the config schema.
    */
-  public function testSecurityReleasesAreMailed(): void {
+  public function testUpdatesAreCheckedWithoutEmails(): void {
     $this->config('update.settings')->setData($this->exportedConfig('update.settings'))->save();
     $settings = $this->config('update.settings');
 
     $this->assertSame('security', $settings->get('notification.threshold'));
-    $this->assertSame(['info@drupalmountaincamp.ch'], $settings->get('notification.emails'));
+    $this->assertSame([], $settings->get('notification.emails'));
     $this->assertSame(1, $settings->get('check.interval_days'));
   }
 
