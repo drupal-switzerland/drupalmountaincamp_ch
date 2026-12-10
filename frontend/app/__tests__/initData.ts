@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import useInitData from '../composables/useInitData'
 import type { InitData } from '../composables/useInitData'
+import { clearAppState } from './support/clearAppState'
 
 function cachedInitData(): InitData {
   return {
@@ -31,7 +32,7 @@ useGraphqlQueryMock.mockResolvedValue({ data: {} })
 
 describe('useInitData', () => {
   beforeEach(() => {
-    clearNuxtState()
+    clearAppState()
     useDataCacheMock.mockClear()
     useDataCacheMock.mockImplementation(readCache)
     useGraphqlQueryMock.mockReset()

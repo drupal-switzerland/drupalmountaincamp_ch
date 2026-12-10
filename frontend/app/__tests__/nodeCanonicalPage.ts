@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import NodePage from '../pages/node/[nid]/index.vue'
+import { clearAppState } from './support/clearAppState'
 
 // The app itself queries Drupal while it starts (init data, the user), before
 // any test has said what Drupal answers.
@@ -19,7 +20,7 @@ let wrapper: Wrapper | undefined
 describe('/node/<nid>', () => {
   beforeEach(() => {
     clearNuxtData()
-    clearNuxtState()
+    clearAppState()
     query.mockReset()
   })
 

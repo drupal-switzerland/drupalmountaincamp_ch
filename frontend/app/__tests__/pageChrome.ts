@@ -6,13 +6,14 @@ import {
 } from '../composables/pageChrome'
 import { useBreadcrumbLinks } from '../composables/breadcrumb'
 import { usePageHasHero } from '../composables/pageHero'
+import { clearAppState } from './support/clearAppState'
 
 const home = { title: 'Home', url: { path: '/' } }
 const news = { title: 'News', url: { path: '/news' } }
 
 describe('page chrome', () => {
   beforeEach(() => {
-    clearNuxtState()
+    clearAppState()
   })
 
   it('shows the page values before the first commit', () => {
