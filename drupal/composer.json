@@ -135,6 +135,9 @@
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "weitzman/drupal-test-traits": "^2.1"
     },
+    "conflict": {
+        "webonyx/graphql-php": ">=15.52.1"
+    },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "config": {

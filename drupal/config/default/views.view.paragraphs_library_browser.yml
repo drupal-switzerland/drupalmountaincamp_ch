@@ -6,6 +6,7 @@ dependencies:
     - entity_browser
     - paragraphs
     - paragraphs_library
+    - user
 _core:
   default_config_hash: 1JRFcz5C2u0_XbanN1ZK55S1KDMAwDhJuIVhtw6m7XY
 id: paragraphs_library_browser
@@ -640,12 +641,13 @@ display:
       footer: {  }
       display_extenders: {  }
     cache_metadata:
-      max-age: 0
+      max-age: -1
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
         - url.query_args
+        - user.permissions
       tags: {  }
   entity_browser:
     id: entity_browser
@@ -656,9 +658,10 @@ display:
       rendering_language: '***LANGUAGE_language_interface***'
       display_extenders: {  }
     cache_metadata:
-      max-age: 0
+      max-age: -1
       contexts:
         - 'languages:language_interface'
         - url
         - url.query_args
+        - user.permissions
       tags: {  }

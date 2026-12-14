@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fb1cefe517ee00dee2cafc842fd59d7b",
+    "content-hash": "ced7451f8dcb2eca96f4db4b1fe6dbd1",
     "packages": [
         {
             "name": "amazeeio/drupal_integrations",
@@ -2787,7 +2787,8 @@
             "homepage": "https://www.drupal.org/project/chosen",
             "support": {
                 "source": "https://git.drupalcode.org/project/chosen"
-            }
+            },
+            "published-time": "2026-08-05T09:24:16+00:00"
         },
         {
             "name": "drupal/config_ignore",
