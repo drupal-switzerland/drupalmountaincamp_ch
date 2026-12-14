@@ -1,13 +1,21 @@
 uuid: f2c8fd32-46b4-4a03-a7a2-bde937f9f9a6
 langcode: de
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - paragraphs_blokkli_comment
 _core:
   default_config_hash: QiKqQS_YGAT3Qr4vaAgZICJknm-MGCzt_xBAMqg-tRM
 name: 'Eingeschränktes HTML'
 format: restricted_html
 weight: 1
 filters:
+  blokkli_comment_html:
+    id: blokkli_comment_html
+    provider: paragraphs_blokkli_comment
+    status: false
+    weight: -10
+    settings: {  }
   filter_autop:
     id: filter_autop
     provider: filter
@@ -20,7 +28,7 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<a href hreflang> <em> <strong> <cite> <blockquote cite> <code> <ul type> <ol start type> <li> <dl> <dt> <dd> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id>'
+      allowed_html: '<a href hreflang> <blockquote cite> <cite> <code> <dd> <dl> <dt> <em> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <li> <ol start type> <strong> <ul type>'
       filter_html_help: true
       filter_html_nofollow: false
   filter_url:
