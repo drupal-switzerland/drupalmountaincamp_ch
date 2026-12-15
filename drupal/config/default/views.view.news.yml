@@ -6,8 +6,6 @@ dependencies:
     - core.entity_view_mode.node.rss
     - node.type.press_release
     - taxonomy.vocabulary.tags
-  content:
-    - 'taxonomy_term:tags:51131d3e-f01d-4c2f-9897-a4e2372d3d1d'
   module:
     - node
     - taxonomy

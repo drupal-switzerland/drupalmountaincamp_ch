@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.rss
+    - core.entity_view_mode.paragraph.rss
     - field.field.node.press_release.field_date
     - field.field.node.press_release.field_image
     - field.field.node.press_release.field_lead

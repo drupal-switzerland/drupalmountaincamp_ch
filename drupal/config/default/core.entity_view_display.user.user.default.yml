@@ -6,7 +6,7 @@ dependencies:
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
-    - svg_image
+    - image
     - user
 _core:
   default_config_hash: mZLyuWM9CQx2ZJVqFGSbzgFnHzudVbHBYmdU256A5Wk
@@ -35,6 +35,5 @@ content:
     weight: 0
     region: content
 hidden:
-  created: true
   langcode: true
   search_api_excerpt: true

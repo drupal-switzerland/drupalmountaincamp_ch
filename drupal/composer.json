@@ -136,6 +136,8 @@
         "weitzman/drupal-test-traits": "^2.1"
     },
     "conflict": {
+        "drupal/core": ">=11.5.0",
+        "drupal/graphql_core_schema": ">=1.0.30",
         "webonyx/graphql-php": ">=15.52.1"
     },
     "minimum-stability": "dev",
