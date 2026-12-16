@@ -1,5 +1,5 @@
 {
-    "_hash": "c233f6012b1e047af454e510da82c19005fba7d85b0bb72d466720f918c103d4",
+    "_hash": "044e84cede4c4f7a00b17bbf30d578e9793faffcfdde3b20e70fd37998b22fa1",
     "patches": {
         "drupal/graphql": [
             {
@@ -7,6 +7,18 @@
                 "description": "Skip closures when serializing ExecutionResult, https://www.drupal.org/node/3623248",
                 "url": "patches/graphql--3623248-execution-result-sleep.patch",
                 "sha256": "54805a2819c60d198570694d8c058e1e0a579326b3dd84d6891e6bf5d1a487ee",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/graphql_core_schema": [
+            {
+                "package": "drupal/graphql_core_schema",
+                "description": "Keep responses to token requests cacheable for the frontend",
+                "url": "patches/graphql_core_schema--token-access-max-age.patch",
+                "sha256": "17267f69dd0c339631c812366672a6cd3eb1dc9e393a870ca3f70540cc75326c",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"
