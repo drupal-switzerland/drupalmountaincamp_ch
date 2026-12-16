@@ -1,4 +1,17 @@
 {
-    "_hash": "6142bfcb78f54dfbf5247ae5e463f25bdb8fff1890806e2e45aa81a59c211653",
-    "patches": []
+    "_hash": "c233f6012b1e047af454e510da82c19005fba7d85b0bb72d466720f918c103d4",
+    "patches": {
+        "drupal/graphql": [
+            {
+                "package": "drupal/graphql",
+                "description": "Skip closures when serializing ExecutionResult, https://www.drupal.org/node/3623248",
+                "url": "patches/graphql--3623248-execution-result-sleep.patch",
+                "sha256": "54805a2819c60d198570694d8c058e1e0a579326b3dd84d6891e6bf5d1a487ee",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
 }

@@ -137,8 +137,7 @@
     },
     "conflict": {
         "drupal/core": ">=11.5.0",
-        "drupal/graphql_core_schema": ">=1.0.30",
-        "webonyx/graphql-php": ">=15.52.1"
+        "drupal/graphql_core_schema": ">=1.0.30"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -235,6 +234,9 @@
             }
         },
         "patches": {
+            "drupal/graphql": {
+                "Skip closures when serializing ExecutionResult, https://www.drupal.org/node/3623248": "patches/graphql--3623248-execution-result-sleep.patch"
+            }
         },
         "drupal-lenient": {
             "allowed-list": []
