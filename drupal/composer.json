@@ -136,8 +136,7 @@
         "weitzman/drupal-test-traits": "^2.1"
     },
     "conflict": {
-        "drupal/core": ">=11.5.0",
-        "drupal/graphql_core_schema": ">=1.0.30"
+        "drupal/core": ">=11.5.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -236,6 +235,9 @@
         "patches": {
             "drupal/graphql": {
                 "Skip closures when serializing ExecutionResult, https://www.drupal.org/node/3623248": "patches/graphql--3623248-execution-result-sleep.patch"
+            },
+            "drupal/graphql_core_schema": {
+                "Keep responses to token requests cacheable for the frontend": "patches/graphql_core_schema--token-access-max-age.patch"
             }
         },
         "drupal-lenient": {

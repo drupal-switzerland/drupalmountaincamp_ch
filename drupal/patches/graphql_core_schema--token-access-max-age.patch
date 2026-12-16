@@ -1,0 +1,18 @@
+diff --git a/modules/graphql_security/src/Routing/GraphqlSecurityAccessCheck.php b/modules/graphql_security/src/Routing/GraphqlSecurityAccessCheck.php
+index c5c767a..f88bc9d 100644
+--- a/modules/graphql_security/src/Routing/GraphqlSecurityAccessCheck.php
++++ b/modules/graphql_security/src/Routing/GraphqlSecurityAccessCheck.php
+@@ -82,10 +82,10 @@ class GraphqlSecurityAccessCheck implements AccessInterface {
+     $token = Settings::get('access_graphql.token');
+     $tokenHeader = $this->requestStack->getCurrentRequest()?->headers->get(self::HEADER);
+ 
+-    // Header-dependent decisions must not be cached with the secret in a
+-    // cache key.
++    // The route has the no_cache option, so no page cache stores this decision.
++    // A max-age of 0 would also make the response uncacheable for the frontend.
+     if (is_string($token) && $token && $tokenHeader && hash_equals($token, $tokenHeader)) {
+-      return AccessResult::allowed()->setCacheMaxAge(0);
++      return AccessResult::allowed();
+     }
+ 
+     return AccessResult::forbidden()->cachePerPermissions()->setCacheMaxAge(0);
