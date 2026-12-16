@@ -1,0 +1,24 @@
+diff --git a/src/GraphQL/Execution/ExecutionResult.php b/src/GraphQL/Execution/ExecutionResult.php
+index 604c04456f879c16e6f8bced232370fa1fe6f42b..d2e960ec5232a88cbdd4cb053c72eba1e1dc8666 100644
+--- a/src/GraphQL/Execution/ExecutionResult.php
++++ b/src/GraphQL/Execution/ExecutionResult.php
+@@ -15,14 +15,14 @@ class ExecutionResult extends LibraryExecutionResult implements CacheableDepende
+   use RefinableCacheableDependencyTrait;
+ 
+   /**
+-   * PHP Serialization: skip some class members when serializing during tests.
++   * PHP Serialization: skip members that can hold closures.
++   *
++   * Cache backends serialize results, and closures cannot be serialized.
++   * Without them, toArray() falls back to the default error formatter.
+    */
+   public function __sleep(): array {
+-    // PHPUnit error: Fatal error: Uncaught Exception: Serialization of
+-    // 'Closure' is not allowed.
+-    // Remove some closure-containing members before serializing.
+     $vars = get_object_vars($this);
+-    unset($vars['extensions']);
++    unset($vars['extensions'], $vars['errorFormatter'], $vars['errorsHandler']);
+     return array_keys($vars);
+   }
+ 
