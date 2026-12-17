@@ -139,11 +139,13 @@ describe('The nuxt-graphql-middleware config', () => {
     return { event, headers }
   }
 
+  // What Drupal sends for a response that does not expire.
+  const PERMANENT = '-1'
+
   function createResponse(cookies: string[]) {
     const response = new Response('{}', {
       headers: [
-        // Drupal marks the response cacheable for an hour.
-        ['x-nuxt-expires', '3600'],
+        ['x-nuxt-expires', PERMANENT],
         ...cookies.map((cookie): [string, string] => ['set-cookie', cookie]),
       ],
     })

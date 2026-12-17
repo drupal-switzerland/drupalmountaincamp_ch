@@ -104,7 +104,7 @@ beforeEach(() => {
   dataCache.addToCache.mockReset()
   fetchRaw.mockReset().mockImplementation(async () =>
     drupalResponse(ICON, {
-      'x-nuxt-expires': '3600',
+      'x-nuxt-expires': '-1',
       'x-nuxt-cache-tags': 'media:7',
       'surrogate-key': 'cdn-media-7',
     }),
