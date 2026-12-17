@@ -93,6 +93,8 @@ class GraphqlResponseCacheTest extends KernelTestBase {
   public function testSecondRequestIsAnsweredFromCache(): void {
     $first = $this->request();
     $this->assertSame(['data' => ['entityById' => ['label' => 'First title']]], $first);
+    $query = $this->container->get('cache.graphql_extra_cache.query')->get(hash('sha256', self::QUERY));
+    $this->assertSame(self::QUERY, $query->data ?? NULL);
 
     // Written without the entity API, so that no cache tag is invalidated.
     $this->container->get('database')->update('node_field_data')->fields(['title' => 'Second title'])->execute();
