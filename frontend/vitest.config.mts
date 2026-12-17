@@ -5,13 +5,13 @@ import { defineVitestConfig } from '@nuxt/test-utils/config'
 // 10s default from load 55, which fails the whole file with its tests skipped.
 const HOOK_TIMEOUT_MS = 60_000
 
-// About three points under the measured 86.4 / 74.5 / 84.8 / 86.3, so an
+// About three points under the measured 93.4 / 82.1 / 93.5 / 93.1, so an
 // unrelated change does not fail the run. Raise them when coverage rises.
 const COVERAGE_THRESHOLDS = {
-  lines: 83,
-  branches: 71,
-  functions: 81,
-  statements: 83,
+  lines: 90,
+  branches: 79,
+  functions: 90,
+  statements: 90,
 }
 
 export default defineVitestConfig({
