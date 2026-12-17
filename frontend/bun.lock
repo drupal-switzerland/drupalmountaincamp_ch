@@ -43,6 +43,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "@blokkli/editor@2.0.0-alpha.74": "patches/@blokkli%2Feditor@2.0.0-alpha.74.patch",
+  },
   "overrides": {
     "serialize-javascript": "^7.0.3",
   },

@@ -2771,9 +2771,10 @@ type Mutation {
   When uuids is empty or omitted, all of the user's notifications are marked
   read. Otherwise only the listed (and owned) notifications are marked read.
   
-  Returns the number of unread notifications remaining afterwards.
+  Returns the number of unread notifications remaining afterwards. Null for a
+  user who may not use blökkli.
   """
-  pbMarkNotificationsAsRead(uuids: [String!]): Int!
+  pbMarkNotificationsAsRead(uuids: [String!]): Int
 
   """
   The token for the upload route's X-CSRF-Token header: the current session's
@@ -6960,6 +6961,12 @@ type ParagraphsBlokkliDroppableFieldConfig {
   """"""
   fieldType: ParagraphsBlokkliDroppableFieldType!
 
+  """
+  Whether the value can differ per language. An untranslatable field's value
+  is shared by every translation.
+  """
+  isTranslatable: Boolean!
+
   """"""
   label: String!
 
@@ -7232,11 +7239,28 @@ enum ParagraphsBlokkliEditableFieldConfigType {
 }
 
 """"""
+type ParagraphsBlokkliEntitiesSearchBundleLabel {
+  """
+  The bundle's entity type: bundles of different entity types can have the
+  same ID.
+  """
+  entityType: String!
+
+  """"""
+  id: String!
+
+  """"""
+  label: String!
+}
+
+""""""
 type ParagraphsBlokkliEntitiesSearchItem {
   """"""
   bundle: String!
 
-  """"""
+  """
+  What tells the entity apart from others with the same label, as plain text.
+  """
   context: String
 
   """"""
@@ -7245,7 +7269,7 @@ type ParagraphsBlokkliEntitiesSearchItem {
   """"""
   id: String!
 
-  """"""
+  """The entity's label, as plain text."""
   label: String
 
   """"""
@@ -7267,7 +7291,7 @@ type ParagraphsBlokkliEntitiesSearchLabel {
 """"""
 type ParagraphsBlokkliEntitiesSearchResult {
   """"""
-  bundleLabels: [ParagraphsBlokkliEntitiesSearchLabel!]!
+  bundleLabels: [ParagraphsBlokkliEntitiesSearchBundleLabel!]!
 
   """"""
   entityTypeLabels: [ParagraphsBlokkliEntitiesSearchLabel!]!
@@ -7290,8 +7314,21 @@ type ParagraphsBlokkliEntity {
 
 """"""
 type ParagraphsBlokkliEntityConfig {
+  """
+  Whether the current user may change the entity's options. TRUE if the entity
+  has no field for them.
+  """
+  canEditHostOptions: Boolean!
+
   """"""
   linkPath: String
+
+  """
+  The fields that the current user may not edit: the entity's own, and the
+  fields of each paragraph type, as for a paragraph in the entity. The editor
+  offers no change to them.
+  """
+  readOnlyFields: [ParagraphsBlokkliFieldReference!]!
 }
 
 """"""
@@ -7358,7 +7395,10 @@ type ParagraphsBlokkliFieldConfig {
   """"""
   allowedBundles: [String!]!
 
-  """"""
+  """
+  Whether blökkli edits the field. With "Restrict paragraph fields", it doesn't
+  edit the other fields of a host bundle: the editor shows what they hold.
+  """
   canEdit: Boolean!
 
   """"""
@@ -7372,6 +7412,18 @@ type ParagraphsBlokkliFieldConfig {
 
   """"""
   label: String!
+
+  """"""
+  name: String!
+}
+
+""""""
+type ParagraphsBlokkliFieldReference {
+  """"""
+  entityBundle: String!
+
+  """"""
+  entityType: String!
 
   """"""
   name: String!
@@ -7441,7 +7493,7 @@ type ParagraphsBlokkliImportSkippedBundle {
 type ParagraphsBlokkliImportSummary {
   """
   Field names dropped during resolution because the field doesn't exist on
-  the target paragraph bundle.
+  the target paragraph bundle, or its value doesn't validate there.
   """
   droppedFields: [ParagraphsBlokkliImportDroppedField!]!
 
@@ -7485,13 +7537,15 @@ type ParagraphsBlokkliLibraryItemsSearchResults {
 
 """"""
 type ParagraphsBlokkliMediaItem {
-  """"""
+  """
+  What tells the media apart from others with the same name, as plain text.
+  """
   context: String!
 
   """"""
   icon: String
 
-  """"""
+  """The media's name, as plain text."""
   label: String!
 
   """"""
@@ -7669,6 +7723,18 @@ type ParagraphsBlokkliParagraphEditContext {
   but the translation has not been updated yet.
   """
   outdatedTranslations: [String!]!
+
+  """The paragraph in each of its languages."""
+  translations: [ParagraphsBlokkliParagraphTranslation!]!
+}
+
+"""A paragraph in one of its languages."""
+type ParagraphsBlokkliParagraphTranslation {
+  """The status of the translation."""
+  isPublished: Boolean!
+
+  """The langcode of the translation."""
+  langcode: String!
 }
 
 """
@@ -7787,7 +7853,9 @@ enum ParagraphsBlokkliRemoteVideoProvider {
 
 """"""
 type ParagraphsBlokkliSearchItem {
-  """"""
+  """
+  What tells the result apart from others with the same title, as plain text.
+  """
   context: String
 
   """"""
@@ -7805,10 +7873,10 @@ type ParagraphsBlokkliSearchItem {
   """"""
   targetBundles: [String!]!
 
-  """"""
+  """A summary of the entity, as plain text."""
   text: String
 
-  """"""
+  """The title, as plain text."""
   title: String!
 }
 
@@ -7975,6 +8043,12 @@ type ParagraphsBlokkliTranslationState {
   """The generally available languages."""
   availableLanguages: [LanguageInterface!]
 
+  """
+  Whether each translation has a publish status of its own. False when the
+  status is shared by every language, null when the entity has no status.
+  """
+  isStatusTranslatable: Boolean
+
   """Whether the entity is translatable."""
   isTranslatable: Boolean
 
@@ -7987,6 +8061,13 @@ type ParagraphsBlokkliTranslationState {
 
 """"""
 type ParagraphsBlokkliTranslationStateEntityTranslation {
+  """
+  Whether the user may change the translation's published status, which
+  publishing an unpublished translation does. False for an entity without a
+  status.
+  """
+  canChangeStatus: Boolean!
+
   """"""
   editUrl: String
 
@@ -8499,10 +8580,19 @@ type ParagraphsEditMutationState {
     uuid: String!
   ): ParagraphsBlokkliMutationResult
 
-  """Duplicates multiple paragraphs."""
+  """Duplicates multiple paragraphs, in place or into another field."""
   duplicate_multiple(
     """The UUID of the paragraph after which to duplicate this one."""
     afterUuid: String
+
+    """The field name of the target host."""
+    hostFieldName: String
+
+    """The entity type of the target host."""
+    hostType: String
+
+    """The UUID of the target host."""
+    hostUuid: String
 
     """The UUIDs of the paragraphs being duplicated."""
     uuids: [String]!
@@ -8598,7 +8688,12 @@ type ParagraphsEditMutationState {
     """The UUIDs of the paragraphs being moved."""
     uuids: [String]!
   ): ParagraphsBlokkliMutationResult
-  publish(createNewState: Boolean, publishIfUnpublished: Boolean, revisionLogMessage: String): ParagraphsBlokkliMutationResult
+
+  """
+  Publish the changes, and the translations in the given languages. The other
+  translations keep their status.
+  """
+  publish(createNewState: Boolean, languages: [String!], revisionLogMessage: String): ParagraphsBlokkliMutationResult
 
   """Rearrange paragraphs within a field."""
   rearrange(
@@ -8630,6 +8725,11 @@ type ParagraphsEditMutationState {
 
   """Replaces the entity reference on an existing paragraph."""
   replace_entity_reference(
+    """
+    Whether to replace the reference in every translation of the paragraph, if the field is translatable.
+    """
+    allLanguages: Boolean
+
     """The specific paragraph field to update."""
     fieldName: String
 
@@ -8648,6 +8748,11 @@ type ParagraphsEditMutationState {
 
   """Replace referenced media."""
   replace_host_entity_media(
+    """
+    Whether to replace the media in every translation of the host entity, if the field is translatable.
+    """
+    allLanguages: Boolean
+
     """The name of the field."""
     fieldName: String!
 
@@ -8660,6 +8765,11 @@ type ParagraphsEditMutationState {
 
   """Replace referenced media."""
   replace_media(
+    """
+    Whether to replace the media in every translation of the paragraph, if the field is translatable.
+    """
+    allLanguages: Boolean
+
     """The name of the field."""
     fieldName: String!
 
@@ -8781,6 +8891,12 @@ type ParagraphsEditViolation {
 
   """"""
   entityUuid: String
+
+  """
+  The language of the entity's translation that has the invalid value. Null
+  for a violation that isn't one of an entity.
+  """
+  langcode: String
 
   """"""
   message: String!
@@ -8979,6 +9095,11 @@ type Query {
   paragraphsBlokkliGetTransformPlugins(entityType: EntityType!, entityUuid: String!, langcode: String!): [ParagraphsBlokkliTransformPlugin!]
   paragraphsBlokkliGetUser: ParagraphsBlokkliUser
   paragraphsBlokkliGetUsers: [ParagraphsBlokkliUserSearchItem!]
+
+  """
+  A library item, by the id in its canonical URL, in the current language.
+  """
+  paragraphsBlokkliLibraryItemGet(id: ID!): ParagraphsLibraryItem
   paragraphsBlokkliSearch(id: String, text: String!): [ParagraphsBlokkliSearchItem]
   paragraphsBlokkliSearchLibraryItems(bundles: [String]!, filters: [ParagraphsBlokkliUserConfigInput], page: Int): ParagraphsBlokkliLibraryItemsSearchResults
   paragraphsBlokkliSearchTabs: [ParagraphsBlokkliSearchTab]

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "791223f46d18cc4851e355620aeba828",
+    "content-hash": "76b0962bbaadcc7dd927bff7cf8afdca",
     "packages": [
         {
             "name": "amazeeio/drupal_integrations",
@@ -6405,7 +6405,7 @@
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/paragraphs_blokkli.git",
-                "reference": "1b08d602de4c4e0f85d824f8d2efd86f6f8d7a39"
+                "reference": "afce1c779657dd59632a0f5ea165a55d9e446c98"
             },
             "require": {
                 "drupal/core": "^11.2",
