@@ -71,12 +71,14 @@ describe('sponsors fragment', () => {
 
   it('names the section and the list by their headings', async () => {
     const wrapper = await mountWithPlatinum(1)
+    const sectionHeading = wrapper.get('h2').attributes('id')
+    const listHeading = wrapper.get('h3').attributes('id')
 
+    expect(sectionHeading).toBeTruthy()
+    expect(listHeading).toBeTruthy()
     expect(wrapper.get('section').attributes('aria-labelledby')).toBe(
-      wrapper.get('h2').attributes('id'),
+      sectionHeading,
     )
-    expect(wrapper.get('ul').attributes('aria-labelledby')).toBe(
-      wrapper.get('h3').attributes('id'),
-    )
+    expect(wrapper.get('ul').attributes('aria-labelledby')).toBe(listHeading)
   })
 })
