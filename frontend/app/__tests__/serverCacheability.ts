@@ -1,8 +1,11 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { H3Event } from 'h3'
 import { extractCacheability } from '../../server/utils/cacheability'
 import { MAX_AGE } from '../../server/helpers'
+
+const NOW = Date.UTC(2027, 1, 23) / 1000
+const IN_ONE_HOUR = String(NOW + 3600)
 
 function createEvent(cookie?: string) {
   return { node: { req: { headers: { cookie } } } } as unknown as H3Event
@@ -13,10 +16,18 @@ function createResponse(headers: Record<string, string>) {
 }
 
 describe('extractCacheability', () => {
+  beforeAll(() => {
+    vi.useFakeTimers({ now: NOW * 1000, toFake: ['Date'] })
+  })
+
+  afterAll(() => {
+    vi.useRealTimers()
+  })
+
   it('reads max age and tags from the Drupal headers', () => {
     const result = extractCacheability(
       createResponse({
-        'x-nuxt-expires': '3600',
+        'x-nuxt-expires': IN_ONE_HOUR,
         'x-nuxt-cache-tags': 'node:1  config:main',
         'surrogate-key': 'abc def',
         'x-drupal-cache-tags': 'node:1 node_list',
@@ -36,7 +47,7 @@ describe('extractCacheability', () => {
   it('uses the Drupal tags for the CDN when there is no surrogate key', () => {
     const result = extractCacheability(
       createResponse({
-        'x-nuxt-expires': '60',
+        'x-nuxt-expires': IN_ONE_HOUR,
         'x-drupal-cache-tags': 'node:1',
       }),
       createEvent(),
@@ -57,6 +68,8 @@ describe('extractCacheability', () => {
 
   it.each([
     ['no expires header', {}],
+    ['an expiry that has passed', { 'x-nuxt-expires': String(NOW - 1) }],
+    ['an expiry of this second', { 'x-nuxt-expires': String(NOW) }],
     ['expires 0', { 'x-nuxt-expires': '0' }],
     ['a non-numeric expires header', { 'x-nuxt-expires': 'soon' }],
   ])('is uncacheable with %s', (_, headers) => {
@@ -68,7 +81,7 @@ describe('extractCacheability', () => {
 
   it('is uncacheable for a request with a Drupal session', () => {
     const result = extractCacheability(
-      createResponse({ 'x-nuxt-expires': '3600' }),
+      createResponse({ 'x-nuxt-expires': IN_ONE_HOUR }),
       createEvent('other=1; SSESS123=abc'),
     )
 
@@ -78,7 +91,7 @@ describe('extractCacheability', () => {
 
   it('is uncacheable for the session cookie Drupal sets over plain HTTP', () => {
     const result = extractCacheability(
-      createResponse({ 'x-nuxt-expires': '3600' }),
+      createResponse({ 'x-nuxt-expires': IN_ONE_HOUR }),
       createEvent('SESS0123456789abcdef0123456789abcdef=abc'),
     )
 
@@ -87,7 +100,7 @@ describe('extractCacheability', () => {
 
   it('stays cacheable when "SSESS" only appears in another cookie', () => {
     const result = extractCacheability(
-      createResponse({ 'x-nuxt-expires': '3600' }),
+      createResponse({ 'x-nuxt-expires': IN_ONE_HOUR }),
       createEvent('ref=SSESSabc; XSSESSION=1'),
     )
 
@@ -96,7 +109,7 @@ describe('extractCacheability', () => {
 
   it('has no tags without tag headers', () => {
     const result = extractCacheability(
-      createResponse({ 'x-nuxt-expires': '3600' }),
+      createResponse({ 'x-nuxt-expires': IN_ONE_HOUR }),
       createEvent(),
     )
 

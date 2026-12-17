@@ -18,24 +18,20 @@ function extractCacheTags(
     .filter(Boolean)
 }
 
+const PERMANENT = -1
+
+/**
+ * The max age in seconds for the X-Nuxt-Expires header of nuxt_multi_cache:
+ * -1 for permanent, 0 for uncacheable, otherwise a Unix timestamp in seconds.
+ */
 function calculateMaxAge(expires: string | null): number {
-  if (!expires) {
-    return MAX_AGE.UNCACHEABLE
-  }
-  const expiresValue = parseInt(expires)
-  if (isNaN(expiresValue)) {
-    return MAX_AGE.UNCACHEABLE
-  }
-
-  if (expiresValue === 0) {
-    return MAX_AGE.UNCACHEABLE
-  }
-
-  if (expiresValue === -1) {
+  const expiresAt = parseInt(expires ?? '')
+  if (expiresAt === PERMANENT) {
     return MAX_AGE.ONE_YEAR
   }
 
-  return expiresValue
+  const secondsLeft = expiresAt - Math.floor(Date.now() / 1000)
+  return secondsLeft > 0 ? secondsLeft : MAX_AGE.UNCACHEABLE
 }
 
 /**
@@ -57,11 +53,10 @@ export function extractCacheability(
   // During development, we also pass the original Drupal cache tags.
   const tagsDrupal = extractCacheTags(response, 'x-drupal-cache-tags')
 
-  const expires = response.headers.get('x-nuxt-expires')
-  const maxAge = calculateMaxAge(expires)
+  const maxAge = calculateMaxAge(response.headers.get('x-nuxt-expires'))
 
   return {
-    isCacheable: expires !== '0' && !!maxAge && !hasSessionCookie,
+    isCacheable: maxAge > 0 && !hasSessionCookie,
     maxAge,
     tagsNuxt,
     tagsCdn: tagsCdn.length ? tagsCdn : tagsDrupal,
