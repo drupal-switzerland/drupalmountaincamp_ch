@@ -101,9 +101,10 @@ Run in `drupal/` inside DDEV: `ddev exec -d /var/www/html/drupal <command>`.
 - The Drupal module `paragraphs_blokkli` is pinned to a commit in
   `drupal/composer.json` and `@blokkli/editor` to an exact version in
   `frontend/package.json`. They change together, with
-  `frontend/schema.graphql` regenerated from the updated Drupal. The
-  frontend's queries run as persisted queries through `graphql_extra_cache`
-  (`dynamic_cached_persisted_query` in
+  `frontend/schema.graphql` regenerated from the updated Drupal. A patch in
+  `frontend/patches/` adapts the editor to the pinned module; its README
+  says when to remove it. The frontend's queries run as persisted queries
+  through `graphql_extra_cache` (`dynamic_cached_persisted_query` in
   `drupal/config/default/graphql.graphql_servers.graphql.yml`), and the
   graphql module does not validate persisted queries. A field the module
   removed is dropped without an error, and the editor then locks every

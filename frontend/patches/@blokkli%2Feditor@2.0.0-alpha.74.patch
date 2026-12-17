@@ -1,0 +1,48 @@
+diff --git a/dist/modules/drupal/graphql/features/publishNew.graphql b/dist/modules/drupal/graphql/features/publishNew.graphql
+index 8262f3f56ae9e4865fd5699b8ea8f4b60331dbfe..db49fd8ffc7d34b0b8c5ab58b1a1fe4a32827bb8 100644
+--- a/dist/modules/drupal/graphql/features/publishNew.graphql
++++ b/dist/modules/drupal/graphql/features/publishNew.graphql
+@@ -3,7 +3,7 @@ mutation pbPublish(
+   $entityUuid: String!
+   $langcode: String
+   $createNewState: Boolean
+-  $publishIfUnpublished: Boolean
++  $languages: [String!]
+   $revisionLogMessage: String
+ ) {
+   state: paragraphsEditMutationState(
+@@ -12,7 +12,7 @@ mutation pbPublish(
+   ) {
+     action: publish(
+       createNewState: $createNewState
+-      publishIfUnpublished: $publishIfUnpublished
++      languages: $languages
+       revisionLogMessage: $revisionLogMessage
+     ) {
+       ...paragraphsBlokkliMutationResult
+diff --git a/dist/modules/drupal/index.mjs b/dist/modules/drupal/index.mjs
+index a900d6d1c7fb488583784ef3fe381811bddb6205..ab67d0787354e030f373743db0482fb75e2d20cc 100644
+--- a/dist/modules/drupal/index.mjs
++++ b/dist/modules/drupal/index.mjs
+@@ -435,7 +435,7 @@ fragment blokkliUploadForm on ParagraphsBlokkliUploadForm {
+     }
+     const paragraphsBlokkliEditContextFields = [
+       ...getTypeFields("ParagraphsBlokkliParagraphEditContext").keys()
+-    ];
++    ].filter((name) => name !== "translations");
+     graphql.addDocument(
+       "blokkli:paragraphsBlokkliParagraphEditContext",
+       `
+diff --git a/dist/modules/drupal/runtime/adapter/index.js b/dist/modules/drupal/runtime/adapter/index.js
+index 7d2c5d46d03dbb55b13abf52097e31430c2d95fa..7b92e665104162b2b453cfa3a585913be4eecd4b 100644
+--- a/dist/modules/drupal/runtime/adapter/index.js
++++ b/dist/modules/drupal/runtime/adapter/index.js
+@@ -587,7 +587,7 @@ export default defineBlokkliEditAdapter(
+         entityType: options.hostEntityType.toUpperCase(),
+         entityUuid: options.hostEntityUuid,
+         createNewState: !options.closeAfterPublish,
+-        publishIfUnpublished: options.publishIfUnpublished,
++        languages: options.publishIfUnpublished ? [ctx.value.langcode] : [],
+         revisionLogMessage: options.revisionLogMessage
+       }).then(mapMutation);
+     }

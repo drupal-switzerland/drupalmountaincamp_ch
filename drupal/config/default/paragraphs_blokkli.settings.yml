@@ -12,6 +12,7 @@ clipboard_text_paragraphs:
   -
     bundle: text
     field: field_text
+disable_shared_fields_in_translations: true
 validation_types:
   - paragraph
 media_mapping:
