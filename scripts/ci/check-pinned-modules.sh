@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Compares every package in a composer.lock that is installed from a git
-# branch with the newest commit of that branch. Neither Dependabot nor
-# `composer outdated` nor `composer audit` reports new commits for these.
+# branch with the newest commit of that branch. Dependabot ignores them
+# (.github/dependabot.yml) and `composer audit` only reports advisories.
 #
 # Exits 1 when a package is behind its branch, or when a branch cannot be
 # read. Needs git and jq.
