@@ -14,10 +14,11 @@ the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md); setup is in
 | `.ddev/`                | Local environment used by the READMEs.                  |
 | `.lagoon/`              | Production images and nginx config.                     |
 | `agentic/`              | Static site served on agenticmountaincamp.ch.           |
-| `.github/workflows/`    | The five CI workflows.                                  |
+| `.github/workflows/`    | The six CI workflows.                                   |
 | `scripts/ci/`           | Shell scripts that CI calls.                            |
 
-- CI calls `scripts/ci/nginx-headers.sh` and `scripts/ci/check-doc-paths.sh`.
+- CI calls `scripts/ci/nginx-headers.sh`, `scripts/ci/check-doc-paths.sh` and
+  `scripts/ci/check-pinned-modules.sh`.
 
 Three local setups are in the repository. Use DDEV.
 
