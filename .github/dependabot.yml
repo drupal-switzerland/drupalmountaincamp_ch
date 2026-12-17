@@ -16,6 +16,7 @@ updates:
     ignore:
       # Dev branches installed from git. Dependabot's proxy does not allow
       # git.drupalcode.org, so checking them fails the run; they get no updates.
+      # pinned-modules.yml reports their new commits instead.
       - dependency-name: drupal/config_patch
       - dependency-name: drupal/devel_entity_updates
       - dependency-name: drupal/paragraphs_blokkli
