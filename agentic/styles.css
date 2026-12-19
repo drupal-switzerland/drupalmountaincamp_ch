@@ -830,13 +830,16 @@ svg {
 }
 
 /* Ticket */
-/* Speakers: portrait beside the text, one wide card each. */
+/* Speakers: portrait beside the text, one wide card each. The list has no box
+   of its own, so "More to come" takes the next free cell of the grid. */
 .speakers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.5rem;
-  margin: 0;
-  padding: 0;
+}
+
+.speakers ul {
+  display: contents;
   list-style: none;
 }
 
@@ -850,14 +853,18 @@ svg {
   background: var(--white);
 }
 
-.speakers div,
+.speakers li > div,
 .speakers-more {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.speakers p:not(.talk) {
+.speakers-more {
+  align-self: center;
+}
+
+.speakers li p:not(.talk) {
   color: var(--muted);
   font-size: 1.0625rem;
 }
@@ -926,7 +933,7 @@ svg {
   padding-left: 1.25rem;
 }
 
-/* Summits: one panel, both summits at the same round table. */
+/* Summits: one panel, the text beside a round table. */
 .summits {
   display: grid;
   align-items: center;
@@ -934,36 +941,18 @@ svg {
   padding: clamp(1.5rem, 4vw, 3rem);
   border-radius: var(--radius);
   background: var(--white);
-  @media (width >= 54rem) {
-    grid-template-columns: 1fr auto 1fr;
+  @media (width >= 48rem) {
+    grid-template-columns: 1fr auto;
   }
-}
-
-.summits div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.summits div:first-child {
-  @media (width >= 54rem) {
-    text-align: end;
-  }
-}
-
-.summits h3 {
-  font-size: 1.75rem;
-}
-
-.summits p {
-  color: var(--muted);
-  font-size: 1.0625rem;
 }
 
 .summits svg {
   justify-self: center;
-  inline-size: min(100%, 16rem);
+  inline-size: min(100%, 18rem);
   block-size: auto;
+  @media (48rem <= width < 64rem) {
+    inline-size: 14rem;
+  }
 }
 
 .partners {
