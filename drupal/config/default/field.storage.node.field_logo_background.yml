@@ -23,6 +23,9 @@ settings:
     -
       value: midnight
       label: 'Midnight navy'
+    -
+      value: none
+      label: 'None (the logo has its own background)'
   allowed_values_function: ''
 module: options
 locked: false

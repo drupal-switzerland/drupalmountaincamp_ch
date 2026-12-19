@@ -44,7 +44,7 @@
               <SponsorTile
                 :sponsor
                 :box="LOGO_BOXES.card"
-                tile-class="min-h-[140px] w-full"
+                tile-class="w-full"
                 :described-by="newTabHintId"
               />
             </li>

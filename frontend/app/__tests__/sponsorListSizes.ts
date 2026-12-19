@@ -1,6 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import SponsorList from '../components/Paragraph/SponsorList/index.vue'
+
+const { LOGO } = vi.hoisted(() => ({
+  LOGO: {
+    first: {
+      entity: { image: { wide: { urlPath: '/a.png', width: 2, height: 1 } } },
+    },
+  },
+}))
 
 const TIERS = ['platinum', 'gold', 'silver', 'bronze', 'hosting']
 
@@ -16,26 +24,27 @@ mockNuxtImport('useAllSponsors', () => async () => ({
       tier,
       year: 2027,
       link: { uri: { path: `https://${tier}.example.org/` } },
-      logo: null,
+      logo: LOGO,
     })),
   ),
 }))
 
 describe('sponsor list panels', () => {
-  it('shows Platinum largest, then Gold and Silver, then the rest', async () => {
+  it('gives each tier a fixed size, smaller than the tier above, then the rest', async () => {
     const wrapper = await mountSuspended(SponsorList, { props: { year: 2027 } })
-    const widths = TIERS.map((tier) =>
-      wrapper
-        .find(`a[href="https://${tier}.example.org/"]`)
-        .classes()
-        .find((c) => c.startsWith('w-[')),
-    )
-    expect(widths).toEqual([
-      'w-[320px]',
-      'w-[250px]',
-      'w-[250px]',
-      'w-[190px]',
-      'w-[190px]',
+    const sizes = TIERS.map((tier) => {
+      const tile = wrapper.find(`a[href="https://${tier}.example.org/"]`)
+      return [
+        tile.classes().find((c) => c.startsWith('w-[')),
+        tile.attributes('style'),
+      ]
+    })
+    expect(sizes).toEqual([
+      ['w-[320px]', 'height: 160px;'],
+      ['w-[280px]', 'height: 138px;'],
+      ['w-[250px]', 'height: 124px;'],
+      ['w-[190px]', 'height: 104px;'],
+      ['w-[190px]', 'height: 104px;'],
     ])
   })
 
