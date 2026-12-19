@@ -160,8 +160,13 @@ const TOP_TILE = {
     'w-[320px] max-w-full shadow-[0_18px_36px_-18px_rgba(18,40,95,0.6)]',
   openClass: 'h-[96px] w-[220px]',
 }
-const LARGE_TILE = {
-  box: LOGO_BOXES.pillLarge,
+const GOLD_TILE = {
+  box: LOGO_BOXES.pillGold,
+  tileClass: 'w-[280px] max-w-full',
+  openClass: 'h-[76px] w-[180px]',
+}
+const SILVER_TILE = {
+  box: LOGO_BOXES.pillSilver,
   tileClass: 'w-[250px] max-w-full',
   openClass: 'h-[76px] w-[180px]',
 }
@@ -169,8 +174,8 @@ type Tile = { box: LogoBox; tileClass: string; openClass: string }
 const TILE_BY_TIER: Record<string, Tile> = {
   diamond: TOP_TILE,
   platinum: TOP_TILE,
-  gold: LARGE_TILE,
-  silver: LARGE_TILE,
+  gold: GOLD_TILE,
+  silver: SILVER_TILE,
 }
 const DEFAULT_TILE = {
   box: LOGO_BOXES.pillSmall,

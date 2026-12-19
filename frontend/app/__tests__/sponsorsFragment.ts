@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import SponsorsFragment from '../components/Paragraph/BlokkliFragment/Sponsors/index.vue'
-import { PLATINUM_SPOTS, SPONSORSHIP_PATH } from '../helpers/sponsors'
+import {
+  LOGO_BOXES,
+  PLATINUM_SPOTS,
+  SPONSORSHIP_PATH,
+} from '../helpers/sponsors'
 
 const { tiers } = vi.hoisted(() => ({
   tiers: { value: {} as Record<string, unknown[]> },
@@ -50,6 +54,16 @@ describe('sponsors fragment', () => {
     expect(wrapper.findAll('li')).toHaveLength(PLATINUM_SPOTS)
     expect(spots).toHaveLength(PLATINUM_SPOTS - 1)
     expect(spots[0]!.attributes('href')).toBe(SPONSORSHIP_PATH)
+  })
+
+  it('gives a sponsor tile the height of an open spot', async () => {
+    const wrapper = await mountWithPlatinum(1)
+    const spot = wrapper.findAll('li a').find((a) => a.text() === OPEN_SPOT)!
+
+    expect(spot.classes()).toContain(`h-[${LOGO_BOXES.card.height}px]`)
+    expect(
+      wrapper.get('a[href="https://sponsor-0.example"]').attributes('style'),
+    ).toContain(`height: ${LOGO_BOXES.card.height}px`)
   })
 
   it('shows only platinum sponsors', async () => {

@@ -7,10 +7,15 @@
     :aria-describedby="href ? describedBy : undefined"
     class="flex items-center justify-center"
     :class="[shapeClass, tileClass]"
+    :style="tileStyle"
   >
     <template v-if="image || icon">
       <!-- The logo is decorative; the sponsor name below names the tile. -->
-      <span class="block" :style="logoStyle" aria-hidden="true">
+      <span
+        class="block size-full"
+        :style="isBare ? undefined : { maxWidth: maxLogoWidth }"
+        aria-hidden="true"
+      >
         <img
           v-if="image"
           :src="toDrupalFilePath(image.urlPath)"
@@ -28,7 +33,7 @@
     </template>
     <span
       v-else
-      class="text-center font-bold"
+      class="min-w-0 break-words text-center font-bold"
       :class="isDark ? 'text-white' : 'text-primary-500'"
     >
       {{ sponsor.title }}
@@ -53,6 +58,8 @@ const href = computed(() => props.sponsor.link?.uri?.path)
 // Side padding of a padded tile (px-4 on each side), added back to the logo
 // width when a navy tile drops its padding.
 const TILE_SIDE_PADDING = 32
+// Side padding and border of a pill.
+const PILL_SIDE_PADDING = 70
 const background = computed(() => props.sponsor.logoBackground)
 const isDark = computed(() =>
   ['dark', 'navy', 'midnight'].includes(background.value ?? ''),
@@ -60,7 +67,17 @@ const isDark = computed(() =>
 // A navy logo box blends into a tile of the same colour, so the logo runs to
 // the tile's edge: its own navy margin is the padding.
 const fillsTile = computed(() => background.value === 'navy')
+// A logo with its own background is the tile itself.
+const isBare = computed(
+  () => background.value === 'none' && !!(image.value || icon.value),
+)
 const shapeClass = computed(() => {
+  if (isBare.value) {
+    return [
+      'mx-auto overflow-hidden',
+      props.pill ? 'rounded-full' : 'rounded-xl',
+    ]
+  }
   if (props.pill) {
     return [
       'gradient-border rounded-full',
@@ -103,37 +120,44 @@ const icon = computed(() => {
   return entity && 'svg' in entity ? entity : null
 })
 
-// Also the <img>'s width and height, so the browser knows its ratio before
-// the file loads.
+// Every logo tile of a tier is the same height. A name without a logo may grow
+// its tile, so enlarged text is never cut off.
+const tileStyle = computed(() => {
+  if (isBare.value) {
+    return bareStyle.value
+  }
+  const height = `${props.box.height}px`
+  return image.value || icon.value ? { height } : { minHeight: height }
+})
+
 const intrinsicSize = computed(() => {
-  const source = image.value ?? icon.value?.svg?.first
+  const source = image.value
   return source?.width && source.height
     ? { width: source.width, height: source.height }
     : null
 })
 
-const maxLogoWidth = computed(
-  () => `${props.box.maxWidth + (fillsTile.value ? TILE_SIDE_PADDING : 0)}px`,
-)
-
-// Every logo takes the tile's full width; its height follows its shape, so
-// the tile grows to fit it. The cap keeps a logo small in a tile that
-// stretches with its column.
-const logoStyle = computed(() => {
-  const size = intrinsicSize.value
-  // Drupal stores no dimensions for SVG uploads; the SVG then scales to fit
-  // the box and keeps its own aspect ratio.
-  if (!size) {
-    return {
-      width: '100%',
-      maxWidth: maxLogoWidth.value,
-      height: `${props.box.maxHeight}px`,
-    }
-  }
+// The full tile height at the logo's own shape, or less when that would be
+// wider than the tiles next to it.
+const bareStyle = computed(() => {
+  const { maxWidth, height } = props.box
+  const tileWidth =
+    maxWidth + (props.pill ? PILL_SIDE_PADDING : TILE_SIDE_PADDING)
+  const size = intrinsicSize.value ?? { width: tileWidth, height }
+  const ratio = size.width / size.height
   return {
-    width: '100%',
-    maxWidth: maxLogoWidth.value,
+    width: `${Math.min(tileWidth, Math.round(height * ratio))}px`,
+    maxWidth: '100%',
     aspectRatio: `${size.width} / ${size.height}`,
   }
+})
+
+// Keeps a logo small in a tile that stretches with its column.
+const maxLogoWidth = computed(() => {
+  if (isBare.value) {
+    return bareStyle.value.width
+  }
+  const extra = fillsTile.value ? TILE_SIDE_PADDING : 0
+  return `${props.box.maxWidth + extra}px`
 })
 </script>

@@ -11,24 +11,24 @@ export const PLATINUM_SPOTS = TIER_SPOTS.platinum!
 
 export type LogoBox = {
   maxWidth: number
-  maxHeight: number
+  height: number
 }
 
-// Inner size of each tile (tile width minus its side padding). Logos take the
-// full width and the tile grows to their height; maxHeight only sizes SVGs
-// that Drupal stores without dimensions.
+// maxWidth caps the logo (tile width minus its side padding); height is the
+// whole tile's. The logo scales to fit inside both.
 export const LOGO_BOXES = {
   // Homepage card in a 3-column grid.
-  card: { maxWidth: 260, maxHeight: 100 },
-  // Sponsors page pills (3px border, 32px side padding): 320, 250, 190 wide.
-  pillPlatinum: { maxWidth: 250, maxHeight: 112 },
-  pillLarge: { maxWidth: 180, maxHeight: 78 },
-  pillSmall: { maxWidth: 120, maxHeight: 50 },
+  card: { maxWidth: 260, height: 140 },
+  // Sponsors page pills (3px border, 32px side padding): 320, 280, 250, 190 wide.
+  pillPlatinum: { maxWidth: 250, height: 160 },
+  pillGold: { maxWidth: 210, height: 138 },
+  pillSilver: { maxWidth: 180, height: 124 },
+  pillSmall: { maxWidth: 120, height: 104 },
   // Footer tiles: 280, 240, 200, 160 wide.
-  large: { maxWidth: 248, maxHeight: 72 },
-  medium: { maxWidth: 208, maxHeight: 60 },
-  standard: { maxWidth: 168, maxHeight: 44 },
-  small: { maxWidth: 128, maxHeight: 34 },
+  large: { maxWidth: 248, height: 144 },
+  medium: { maxWidth: 208, height: 124 },
+  standard: { maxWidth: 168, height: 102 },
+  small: { maxWidth: 128, height: 96 },
 } satisfies Record<string, LogoBox>
 
 type Derivative = { urlPath?: string | null; width?: number | null }
