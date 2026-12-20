@@ -2,7 +2,7 @@ import { CANONICAL_HOST } from '../../../config/publicHosts'
 
 /** Names the site in its path; the Plausible site settings show it. */
 export const PLAUSIBLE_SCRIPT_URL =
-  'https://stats.sinduri.lol/js/pa-fO-8Iijafn3XLBrjb1zcE.js'
+  'https://stats.sinduri.lol/js/pa-1yJ1H01dsHrZV2wqzRmKC.js'
 
 const EDITOR_PARAMS = ['blokkliEditing', 'blokkliPreview']
 
