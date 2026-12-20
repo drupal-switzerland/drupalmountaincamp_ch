@@ -192,6 +192,18 @@ within a second and once more six seconds later:
 - `robots.txt` is `frontend/public/robots.txt`. nginx adds `X-Robots-Tag` on
   Drupal's admin paths (`$admin_robots_tag` in `.lagoon/nginx-lagoon.conf`).
 
+## Analytics
+
+- Both sites send page views, outside link clicks, file downloads and form
+  submissions to a self-hosted Plausible server, `stats.sinduri.lol`. What is
+  recorded is set per site in Plausible, not in this repository.
+- Main site: `frontend/app/plugins/plausible.client.ts` loads the script on
+  the production host only, and not for editors
+  (`frontend/app/helpers/plausible/index.ts`).
+- agenticmountaincamp.ch: script tags in `agentic/index.html` and
+  `agentic/media/index.html`. Its Content-Security-Policy in
+  `.lagoon/nginx-lagoon.conf` names the Plausible server.
+
 ## Fonts, styles and design tokens
 
 - Colours, font families and breakpoints: `frontend/tailwind.config.ts`.
