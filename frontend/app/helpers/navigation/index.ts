@@ -55,8 +55,8 @@ export const NEWS_OVERVIEW_PATH = '/news'
 export const NEWS_FEED_PATH = '/news/planet_drupal.xml'
 export const NEWS_FEED_TITLE = 'Drupal Mountain Camp'
 
-// Main menu marks: a fill only, so text colour, weight and padding stay the
-// same in every state and nothing moves. Checked in colorContrast.ts.
+// Main menu marks: a fill, plus bold text on the current item (MenuLabel
+// reserves the bold width), so nothing moves. Checked in colorContrast.ts.
 export const MENU_ITEM_CURRENT = 'bg-primary-300/30'
 export const MENU_ITEM_HOVER = 'hover:bg-white/10'
 // Submenu links sit on navy on phones and in the white dropdown on desktop.
