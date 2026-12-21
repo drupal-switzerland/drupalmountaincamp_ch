@@ -70,7 +70,6 @@ module:
   graphql_rokka_schema: 0
   graphql_security: 0
   graphql_tablefield_schema: 0
-  graphql_telephone: 0
   graphql_translatable_config_pages: 0
   help: 0
   image: 0
@@ -149,8 +148,6 @@ module:
   system: 0
   tablefield: 0
   taxonomy: 0
-  telephone: 0
-  telephone_validation: 0
   term_sidebar: 0
   text: 0
   texts: 0
