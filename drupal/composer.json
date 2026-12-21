@@ -60,6 +60,7 @@
         "drupal/frontend_routing": "^1.0",
         "drupal/geofield": "^10.3",
         "drupal/gin": "^5.0",
+        "drupal/gin_toolbar": "^3.0",
         "drupal/graphql": "^5.0",
         "drupal/graphql_core_schema": "~1.0",
         "drupal/graphql_extra_cache": "^1.0",
