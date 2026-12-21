@@ -3,11 +3,16 @@ import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import GlobalMenuLinkGroup from '../components/PageHeader/GlobalMenuLinkGroup.vue'
 import PageHeader from '../components/PageHeader/index.vue'
 import DrupalMessages from '../components/DrupalMessages/index.vue'
+import { MENU_ITEM_CURRENT, SUBMENU_ITEM_CURRENT } from '../helpers/navigation'
 
-// Reactive, so a test can cross the breakpoint while a component is mounted.
-const { viewport } = await vi.hoisted(async () => {
+// Reactive, so a test can cross the breakpoint or change the page while a
+// component is mounted.
+const { viewport, currentRoute } = await vi.hoisted(async () => {
   const { reactive } = await import('vue')
-  return { viewport: reactive({ isLessThanMd: false }) }
+  return {
+    viewport: reactive({ isLessThanMd: false }),
+    currentRoute: reactive({ path: '/' }),
+  }
 })
 
 mockNuxtImport('useEasyTexts', () => () => ({
@@ -21,7 +26,18 @@ mockNuxtImport(
       mainMenuLinks: [
         {
           link: { label: 'News', url: { path: '/news' } },
-          subtree: [{ link: { label: 'Article', url: { path: '/news/a' } } }],
+          subtree: [
+            { link: { label: 'Article', url: { path: '/news/a' } } },
+            { link: { label: 'Other', url: { path: '/other' } } },
+          ],
+        },
+        { link: { label: 'Davos', url: { path: '/davos' } }, subtree: [] },
+        {
+          link: { label: 'Sponsorship', url: { path: '/sponsorship' } },
+          subtree: [
+            { link: { label: 'Become', url: { path: '/sponsorship' } } },
+            { link: { label: 'Ours', url: { path: '/sponsors' } } },
+          ],
         },
       ],
     }),
@@ -33,12 +49,31 @@ mockNuxtImport('useViewport', () => () => ({
   isLessThanMd: computed(() => viewport.isLessThanMd),
 }))
 
-async function mountGroup() {
+mockNuxtImport('useRoute', () => () => currentRoute)
+
+async function mountGroup(linkIndex = 0) {
   return mountSuspended(GlobalMenuLinkGroup, {
-    props: { linkIndex: 0 },
+    props: { linkIndex },
     attachTo: document.body,
   })
 }
+
+type Group = Awaited<ReturnType<typeof mountGroup>>
+
+// The desktop toggle is the named chevron; the phone toggle is the whole row,
+// named by its text.
+const desktopToggle = (wrapper: Group) => wrapper.get('button[aria-label]')
+const phoneToggle = (wrapper: Group) =>
+  wrapper.get('button[aria-controls]:not([aria-label])')
+const submenuOf = (wrapper: Group) =>
+  wrapper.get(`#${desktopToggle(wrapper).attributes('aria-controls')}`)
+
+const pointer = (type: string, pointerType: string) =>
+  new PointerEvent(type, { pointerType })
+const mousePointer = (type: string) => pointer(type, 'mouse')
+
+// The element that takes the pointer for the row and its dropdown.
+const groupOf = (wrapper: Group) => phoneToggle(wrapper).element.parentElement!
 
 function pressEscapeOnWindow() {
   window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
@@ -47,8 +82,8 @@ function pressEscapeOnWindow() {
 // The menu state is shared between components, and so between tests.
 beforeEach(() => {
   viewport.isLessThanMd = false
+  currentRoute.path = '/'
   useMainMenuOpen().value = false
-  usePhoneSubmenuOpen().value = null
   useMainMenuToggleFocusRequests().value = 0
   useDrupalMessages().messages.value = []
 })
@@ -61,24 +96,25 @@ describe('header with its menu', () => {
     return {
       wrapper,
       menuToggle: wrapper.get('button[aria-controls="global-menu"]'),
-      submenuToggle: wrapper.get('nav button[aria-controls]'),
+      phoneToggle: wrapper.get('nav button[aria-controls]:not([aria-label])'),
+      desktopToggle: wrapper.get('nav button[aria-label][aria-controls]'),
     }
   }
 
-  it('closes one level per Escape on phones', async () => {
+  it('closes the phone list on Escape pressed in it, then the menu on the next one', async () => {
     viewport.isLessThanMd = true
-    const { wrapper, menuToggle, submenuToggle } = await mountHeaderWithMenu()
+    const { wrapper, menuToggle, phoneToggle } = await mountHeaderWithMenu()
 
     await menuToggle.trigger('click')
-    await submenuToggle.trigger('click')
-    await nextTick()
-    ;(document.activeElement as HTMLElement).blur()
+    await phoneToggle.trigger('click')
+    const subLink = wrapper.get('a[href="/news/a"]')
+    ;(subLink.element as HTMLElement).focus()
 
-    pressEscapeOnWindow()
+    await subLink.trigger('keydown', { key: 'Escape' })
     await nextTick()
-    await nextTick()
-    expect(submenuToggle.attributes('aria-expanded')).toBe('false')
+    expect(phoneToggle.attributes('aria-expanded')).toBe('false')
     expect(menuToggle.attributes('aria-expanded')).toBe('true')
+    expect(document.activeElement).toBe(phoneToggle.element)
 
     pressEscapeOnWindow()
     await nextTick()
@@ -86,74 +122,75 @@ describe('header with its menu', () => {
     wrapper.unmount()
   })
 
-  it('closes a submenu left open on desktop when the viewport becomes a phone', async () => {
-    const { wrapper, menuToggle, submenuToggle } = await mountHeaderWithMenu()
-
-    await submenuToggle.trigger('click')
-    expect(submenuToggle.attributes('aria-expanded')).toBe('true')
-
+  it('opens the group with the phone menu on a page inside it', async () => {
     viewport.isLessThanMd = true
-    await nextTick()
-    expect(submenuToggle.attributes('aria-expanded')).toBe('false')
+    currentRoute.path = '/news/a'
+    const { wrapper, menuToggle, phoneToggle } = await mountHeaderWithMenu()
 
-    // So the menu opened next needs one Escape, and closes with it.
+    expect(phoneToggle.attributes('aria-expanded')).toBe('false')
     await menuToggle.trigger('click')
-    pressEscapeOnWindow()
     await nextTick()
-    expect(menuToggle.attributes('aria-expanded')).toBe('false')
+    expect(phoneToggle.attributes('aria-expanded')).toBe('true')
+    wrapper.unmount()
+  })
+
+  it('leaves the group closed with the phone menu on other pages', async () => {
+    viewport.isLessThanMd = true
+    currentRoute.path = '/davos'
+    const { wrapper, menuToggle, phoneToggle } = await mountHeaderWithMenu()
+
+    await menuToggle.trigger('click')
+    await nextTick()
+    expect(phoneToggle.attributes('aria-expanded')).toBe('false')
     wrapper.unmount()
   })
 
   // On phones the menu is hidden until it is opened, so the button that opens
   // it is the nearest thing that can take focus.
-  it('moves focus from a desktop submenu link to the menu button when the viewport becomes a phone', async () => {
-    const { wrapper, menuToggle, submenuToggle } = await mountHeaderWithMenu()
+  it('moves focus from a desktop dropdown link to the menu button when the viewport becomes a phone', async () => {
+    const { wrapper, menuToggle, desktopToggle } = await mountHeaderWithMenu()
 
-    await submenuToggle.trigger('click')
+    await desktopToggle.trigger('click')
     ;(wrapper.get('a[href="/news/a"]').element as HTMLElement).focus()
 
     viewport.isLessThanMd = true
     await nextTick()
     await nextTick()
-    expect(submenuToggle.attributes('aria-expanded')).toBe('false')
+    expect(desktopToggle.attributes('aria-expanded')).toBe('false')
     expect(menuToggle.attributes('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(menuToggle.element)
     wrapper.unmount()
   })
 
-  it('leaves focus alone at that change when it was not in the submenu', async () => {
-    const { wrapper, submenuToggle } = await mountHeaderWithMenu()
-    const link = wrapper.get('a[href="/news"]')
+  it('leaves focus alone at that change when it was outside the group', async () => {
+    const { wrapper, desktopToggle } = await mountHeaderWithMenu()
+    const outside = wrapper.get('a[href="/davos"]')
 
-    link.element.parentElement!.dispatchEvent(new MouseEvent('mouseenter'))
-    ;(link.element as HTMLElement).focus()
-    await nextTick()
-    expect(submenuToggle.attributes('aria-expanded')).toBe('true')
+    await desktopToggle.trigger('click')
+    ;(outside.element as HTMLElement).focus()
 
     viewport.isLessThanMd = true
     await nextTick()
     await nextTick()
-    expect(submenuToggle.attributes('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(link.element)
+    expect(desktopToggle.attributes('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(outside.element)
     wrapper.unmount()
   })
 
-  it('moves focus from Back to the submenu toggle, not the menu button, when a phone becomes a desktop', async () => {
+  it('moves focus from the phone row to the desktop toggle when a phone becomes a desktop', async () => {
     viewport.isLessThanMd = true
-    const { wrapper, menuToggle, submenuToggle } = await mountHeaderWithMenu()
+    const { wrapper, menuToggle, phoneToggle, desktopToggle } =
+      await mountHeaderWithMenu()
 
     await menuToggle.trigger('click')
-    await submenuToggle.trigger('click')
-    await nextTick()
-    expect(document.activeElement).toBe(
-      wrapper.get('button[aria-label="menu.back"]').element,
-    )
+    await phoneToggle.trigger('click')
+    ;(phoneToggle.element as HTMLElement).focus()
 
     viewport.isLessThanMd = false
     await nextTick()
     await nextTick()
-    expect(submenuToggle.attributes('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(submenuToggle.element)
+    expect(desktopToggle.attributes('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(desktopToggle.element)
     wrapper.unmount()
   })
 })
@@ -180,19 +217,6 @@ describe('phone menu', () => {
     wrapper.unmount()
   })
 
-  it('leaves Escape to an open phone submenu', async () => {
-    const wrapper = await mountHeader()
-    const toggle = wrapper.get('button[aria-controls="global-menu"]')
-
-    await toggle.trigger('click')
-    usePhoneSubmenuOpen().value = 0
-    pressEscapeOnWindow()
-    await nextTick()
-
-    expect(toggle.attributes('aria-expanded')).toBe('true')
-    wrapper.unmount()
-  })
-
   it('draws the toggle focus ring inside the button', async () => {
     const wrapper = await mountHeader()
 
@@ -203,10 +227,83 @@ describe('phone menu', () => {
   })
 })
 
-describe('main menu submenu toggle', () => {
-  it('is a named button outside the link that controls the submenu', async () => {
+describe('main menu marks', () => {
+  async function mountMenu() {
+    return mountSuspended(
+      (await import('../components/PageHeader/GlobalMenu.vue')).default,
+    )
+  }
+
+  // The link keeps its classes apart from the fill; the label turns bold in a
+  // box that always reserves the bold width, so nothing moves or reflows.
+  it('marks the current page with a fill and bold text, and the same classes otherwise', async () => {
+    currentRoute.path = '/davos'
+    const wrapper = await mountMenu()
+    const current = wrapper.get('a[href="/davos"]').classes()
+
+    currentRoute.path = '/'
+    await nextTick()
+    const other = wrapper.get('a[href="/davos"]').classes()
+
+    const fill = MENU_ITEM_CURRENT.split(' ')
+    expect(current).toEqual(expect.arrayContaining(fill))
+    // The router adds its own active classes; they carry no style here.
+    const layout = (classes: string[]) =>
+      classes.filter(
+        (c) =>
+          !fill.includes(c) &&
+          !c.startsWith('hover:') &&
+          !c.startsWith('nuxt-link'),
+      )
+    expect(layout(current)).toEqual(layout(other))
+    expect(current.join(' ')).not.toMatch(/underline|border|font-bold/)
+
+    const label = wrapper.get('a[href="/davos"] [data-label]')
+    expect(label.classes()).not.toContain('font-bold')
+    expect(label.classes()).toContain('after:font-bold')
+    expect(label.attributes('data-label')).toBe('Davos')
+    currentRoute.path = '/davos'
+    await nextTick()
+    expect(label.classes()).toContain('font-bold')
+  })
+
+  it('starts every label 12px in: links, the phone row and the desktop group', async () => {
+    const wrapper = await mountMenu()
+
+    for (const selector of [
+      'a[href="/davos"]',
+      'a[href="/news/a"]',
+      'nav button[aria-controls]:not([aria-label])',
+    ]) {
+      expect(wrapper.get(selector).classes()).toEqual(
+        expect.arrayContaining(['rounded-lg', 'px-3']),
+      )
+    }
+    const groupLink = wrapper.get('a[href="/news"]')
+    expect(groupLink.classes()).toContain('pl-3')
+    expect(groupLink.element.parentElement!.classList).toContain('rounded-lg')
+  })
+
+  it('marks the current submenu link and its group with a fill', async () => {
+    currentRoute.path = '/news/a'
+    const wrapper = await mountMenu()
+
+    expect(wrapper.get('a[href="/news/a"]').classes()).toEqual(
+      expect.arrayContaining(SUBMENU_ITEM_CURRENT.split(' ')),
+    )
+    expect(wrapper.get('a[href="/other"]').classes()).not.toEqual(
+      expect.arrayContaining(SUBMENU_ITEM_CURRENT.split(' ')),
+    )
+    expect(
+      wrapper.get('a[href="/news"]').element.parentElement!.classList,
+    ).toContain(MENU_ITEM_CURRENT)
+  })
+})
+
+describe('main menu submenu toggles', () => {
+  it('has a named desktop button outside the link that controls the submenu', async () => {
     const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
+    const toggle = desktopToggle(wrapper)
 
     expect(toggle.attributes('type')).toBe('button')
     expect(toggle.attributes('aria-label')).toBe('News menu.submenu')
@@ -216,28 +313,52 @@ describe('main menu submenu toggle', () => {
     ).toBe(true)
   })
 
-  it('marks its panel as light, so focus rings inside it are navy', async () => {
+  it('has a phone button that is the whole row, named by its text, controlling the same submenu', async () => {
     const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
-    const panel = wrapper.get(`#${toggle.attributes('aria-controls')}`)
+    const toggle = phoneToggle(wrapper)
 
-    expect(panel.classes()).toContain('on-light')
-    expect(panel.classes()).toContain('bg-gray-50')
+    expect(toggle.attributes('type')).toBe('button')
+    expect(toggle.text()).toBe('News')
+    expect(toggle.classes()).toEqual(
+      expect.arrayContaining(['w-full', 'md:hidden']),
+    )
+    expect(toggle.attributes('aria-controls')).toBe(
+      desktopToggle(wrapper).attributes('aria-controls'),
+    )
   })
 
+  it('marks its submenu light from md, so focus rings in the dropdown are navy', async () => {
+    const wrapper = await mountGroup()
+
+    expect(submenuOf(wrapper).classes()).toEqual(
+      expect.arrayContaining(['on-light-from-md', 'md:bg-white']),
+    )
+  })
+
+  it('hides the closed submenu and makes it inert', async () => {
+    const wrapper = await mountGroup()
+
+    expect(submenuOf(wrapper).classes()).toContain('hidden')
+    expect(submenuOf(wrapper).attributes('inert')).toBeDefined()
+
+    await phoneToggle(wrapper).trigger('click')
+    expect(submenuOf(wrapper).classes()).not.toContain('hidden')
+    expect(submenuOf(wrapper).attributes('inert')).toBeUndefined()
+    expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('true')
+    wrapper.unmount()
+  })
+})
+
+describe('main menu dropdown on desktop', () => {
   it('opens, and Escape closes and returns focus to the toggle', async () => {
     const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
-    const submenu = () => wrapper.get(`#${toggle.attributes('aria-controls')}`)
-
-    expect(toggle.attributes('aria-expanded')).toBe('false')
-    expect(submenu().attributes('inert')).toBeDefined()
+    const toggle = desktopToggle(wrapper)
 
     await toggle.trigger('click')
     expect(toggle.attributes('aria-expanded')).toBe('true')
-    expect(submenu().attributes('inert')).toBeUndefined()
 
-    await submenu().get('a').trigger('keydown', { key: 'Escape' })
+    await submenuOf(wrapper).get('a').trigger('keydown', { key: 'Escape' })
+    await nextTick()
     expect(toggle.attributes('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(toggle.element)
     wrapper.unmount()
@@ -245,177 +366,64 @@ describe('main menu submenu toggle', () => {
 
   it('opened by hover, closes on Escape without taking focus', async () => {
     const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
-    const row = wrapper.get('a[href="/news"]').element.parentElement!
 
-    row.dispatchEvent(new MouseEvent('mouseenter'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerenter'))
     await nextTick()
-    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('true')
 
     pressEscapeOnWindow()
     await nextTick()
-    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(document.body)
     wrapper.unmount()
   })
 
   it('opened by hover, Escape on the parent link closes it and keeps focus there', async () => {
     const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
     const link = wrapper.get('a[href="/news"]')
 
-    link.element.parentElement!.dispatchEvent(new MouseEvent('mouseenter'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerenter'))
     ;(link.element as HTMLElement).focus()
     await nextTick()
-    expect(toggle.attributes('aria-expanded')).toBe('true')
 
     await link.trigger('keydown', { key: 'Escape' })
-    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(link.element)
     wrapper.unmount()
   })
 
-  it('closes on Escape after focus left the open phone submenu', async () => {
-    viewport.isLessThanMd = true
+  it('stays open when a click on it blurs focus to nothing', async () => {
     const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
+    await desktopToggle(wrapper).trigger('click')
 
-    await toggle.trigger('click')
-    await nextTick()
-    ;(document.activeElement as HTMLElement).blur()
+    await submenuOf(wrapper).trigger('focusout', { relatedTarget: null })
+    expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('true')
 
-    pressEscapeOnWindow()
-    await nextTick()
-    await nextTick()
-    expect(toggle.attributes('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(toggle.element)
-    wrapper.unmount()
-  })
-
-  it('moves focus to a named Back button on phones', async () => {
-    viewport.isLessThanMd = true
-    const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
-
-    await toggle.trigger('click')
-    await nextTick()
-    const back = wrapper.get('button[aria-label="menu.back"]')
-    expect(document.activeElement).toBe(back.element)
-
-    await back.trigger('click')
-    expect(toggle.attributes('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(toggle.element)
-    wrapper.unmount()
-  })
-
-  it('makes the row it covers on phones inert until it closes', async () => {
-    viewport.isLessThanMd = true
-    const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
-    const row = () => wrapper.get('a[href="/news"]').element.parentElement!
-
-    await toggle.trigger('click')
-    expect(row().hasAttribute('inert')).toBe(true)
-    expect(usePhoneSubmenuOpen().value).toBe(0)
-
-    await wrapper.get('button[aria-label="menu.back"]').trigger('click')
-    await nextTick()
-    expect(row().hasAttribute('inert')).toBe(false)
-    expect(usePhoneSubmenuOpen().value).toBeNull()
-    expect(document.activeElement).toBe(toggle.element)
-    wrapper.unmount()
-  })
-
-  it('leaves the row reachable when the submenu opens on desktop', async () => {
-    const wrapper = await mountGroup()
-    await wrapper.get('button[aria-controls]').trigger('click')
-
-    expect(
-      wrapper
-        .get('a[href="/news"]')
-        .element.parentElement!.hasAttribute('inert'),
-    ).toBe(false)
-    expect(usePhoneSubmenuOpen().value).toBeNull()
+    await submenuOf(wrapper).trigger('focusout', {
+      relatedTarget: document.body,
+    })
+    expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('false')
     wrapper.unmount()
   })
 })
 
-// Crossing the breakpoint closes an open submenu, and a closed one is inert.
-describe('main menu submenu at a breakpoint change', () => {
-  it('closes a phone submenu on desktop and moves focus from Back to the toggle', async () => {
-    viewport.isLessThanMd = true
+describe('main menu dropdown on a touch screen at desktop width', () => {
+  it('opens with the first tap on the chevron', async () => {
     const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
+    const toggle = desktopToggle(wrapper)
 
+    groupOf(wrapper).dispatchEvent(pointer('pointerenter', 'touch'))
     await toggle.trigger('click')
-    await nextTick()
-    expect(document.activeElement).toBe(
-      wrapper.get('button[aria-label="menu.back"]').element,
-    )
-
-    viewport.isLessThanMd = false
-    await nextTick()
-    await nextTick()
-    expect(toggle.attributes('aria-expanded')).toBe('false')
-    expect(usePhoneSubmenuOpen().value).toBeNull()
-    expect(document.activeElement).toBe(toggle.element)
-    wrapper.unmount()
-  })
-
-  // On phones the whole menu is hidden until it is opened, so this group's
-  // toggle cannot take focus there. The group asks the header instead (see
-  // 'header with its menu' for where focus lands).
-  it('closes a desktop submenu on phones and asks for focus on the menu button', async () => {
-    const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
-
-    await toggle.trigger('click')
-    ;(wrapper.get('a[href="/news/a"]').element as HTMLElement).focus()
-
-    viewport.isLessThanMd = true
-    await nextTick()
-    await nextTick()
-    expect(toggle.attributes('aria-expanded')).toBe('false')
-    expect(useMainMenuToggleFocusRequests().value).toBe(1)
-    expect(document.activeElement).not.toBe(toggle.element)
-    wrapper.unmount()
-  })
-})
-
-describe('main menu submenu panel', () => {
-  it('stays open when a tap on the panel blurs focus to nothing', async () => {
-    viewport.isLessThanMd = true
-    const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
-    await toggle.trigger('click')
-
-    await wrapper
-      .get('button[aria-label="menu.back"]')
-      .trigger('focusout', { relatedTarget: null })
     expect(toggle.attributes('aria-expanded')).toBe('true')
 
-    await wrapper
-      .get('button[aria-label="menu.back"]')
-      .trigger('focusout', { relatedTarget: document.body })
-    expect(toggle.attributes('aria-expanded')).toBe('false')
-    wrapper.unmount()
-  })
-
-  it('takes taps across the open phone panel', async () => {
-    viewport.isLessThanMd = true
-    const wrapper = await mountGroup()
-    const toggle = wrapper.get('button[aria-controls]')
-    const panel = () => wrapper.get(`#${toggle.attributes('aria-controls')}`)
-    expect(panel().classes()).toContain('pointer-events-none')
-
-    await toggle.trigger('click')
-    expect(panel().classes()).toContain('pointer-events-auto')
-    expect(panel().classes()).not.toContain('pointer-events-none')
+    groupOf(wrapper).dispatchEvent(pointer('pointerleave', 'touch'))
+    await nextTick()
+    expect(toggle.attributes('aria-expanded')).toBe('true')
     wrapper.unmount()
   })
 })
 
-describe('main menu submenu when the pointer leaves on desktop', () => {
+describe('main menu dropdown when the pointer leaves on desktop', () => {
   let unmount = () => {}
 
   afterEach(() => {
@@ -423,54 +431,107 @@ describe('main menu submenu when the pointer leaves on desktop', () => {
     unmount = () => {}
   })
 
-  async function mountGroupWithParts() {
+  it('stays open while keyboard focus is in it, and closes when focus leaves', async () => {
     const wrapper = await mountGroup()
     unmount = () => wrapper.unmount()
-    const toggle = wrapper.get('button[aria-controls]')
-    return {
-      wrapper,
-      toggle,
-      row: wrapper.get('a[href="/news"]').element.parentElement!,
-      panel: wrapper.get(`#${toggle.attributes('aria-controls')}`).element,
-    }
-  }
+    const toggle = desktopToggle(wrapper)
+    await toggle.trigger('click')
+    const subLink = wrapper.get('a[href="/news/a"]').element as HTMLElement
+    subLink.focus()
 
-  it.each(['row', 'panel'] as const)(
-    'stays open while keyboard focus is in the submenu, when it leaves the %s',
-    async (area) => {
-      const { wrapper, toggle, ...areas } = await mountGroupWithParts()
-      await toggle.trigger('click')
-      const subLink = wrapper.get('a[href="/news/a"]').element as HTMLElement
-      subLink.focus()
-
-      areas[area].dispatchEvent(new MouseEvent('mouseleave'))
-      await nextTick()
-      expect(toggle.attributes('aria-expanded')).toBe('true')
-      expect(document.activeElement).toBe(subLink)
-
-      // Then focus leaving the group closes it.
-      subLink.dispatchEvent(
-        new FocusEvent('focusout', {
-          bubbles: true,
-          relatedTarget: document.body,
-        }),
-      )
-      await nextTick()
-      expect(toggle.attributes('aria-expanded')).toBe('false')
-    },
-  )
-
-  it('closes a submenu opened by hover while focus is elsewhere', async () => {
-    const { toggle, row } = await mountGroupWithParts()
-
-    row.dispatchEvent(new MouseEvent('mouseenter'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerleave'))
     await nextTick()
     expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(document.activeElement).toBe(subLink)
 
-    row.dispatchEvent(new MouseEvent('mouseleave'))
+    subLink.dispatchEvent(
+      new FocusEvent('focusout', {
+        bubbles: true,
+        relatedTarget: document.body,
+      }),
+    )
     await nextTick()
     expect(toggle.attributes('aria-expanded')).toBe('false')
+  })
+
+  it('closes a dropdown opened by hover while focus is elsewhere', async () => {
+    const wrapper = await mountGroup()
+    unmount = () => wrapper.unmount()
+
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerenter'))
+    await nextTick()
+    expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('true')
+
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerleave'))
+    await nextTick()
+    expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(document.body)
+  })
+})
+
+describe('main menu list on phones', () => {
+  beforeEach(() => {
+    viewport.isLessThanMd = true
+  })
+
+  it('opens and closes with the row button, keeping focus on it', async () => {
+    const wrapper = await mountGroup()
+    const toggle = phoneToggle(wrapper)
+    ;(toggle.element as HTMLElement).focus()
+
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(document.activeElement).toBe(toggle.element)
+
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    wrapper.unmount()
+  })
+
+  it('does not open on hover', async () => {
+    const wrapper = await mountGroup()
+
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerenter'))
+    await nextTick()
+    expect(phoneToggle(wrapper).attributes('aria-expanded')).toBe('false')
+    wrapper.unmount()
+  })
+
+  it('stays open when focus moves on to the rest of the menu', async () => {
+    const wrapper = await mountGroup()
+    await phoneToggle(wrapper).trigger('click')
+
+    await submenuOf(wrapper).trigger('focusout', {
+      relatedTarget: document.body,
+    })
+    pressEscapeOnWindow()
+    await nextTick()
+    expect(phoneToggle(wrapper).attributes('aria-expanded')).toBe('true')
+    wrapper.unmount()
+  })
+
+  it('closes a desktop dropdown on phones and asks for focus on the menu button', async () => {
+    viewport.isLessThanMd = false
+    const wrapper = await mountGroup()
+    await desktopToggle(wrapper).trigger('click')
+    ;(wrapper.get('a[href="/news/a"]').element as HTMLElement).focus()
+
+    viewport.isLessThanMd = true
+    await nextTick()
+    await nextTick()
+    expect(phoneToggle(wrapper).attributes('aria-expanded')).toBe('false')
+    expect(useMainMenuToggleFocusRequests().value).toBe(1)
+    wrapper.unmount()
+  })
+
+  it('closes with the route change', async () => {
+    const wrapper = await mountGroup()
+    await phoneToggle(wrapper).trigger('click')
+
+    currentRoute.path = '/news/a'
+    await nextTick()
+    expect(phoneToggle(wrapper).attributes('aria-expanded')).toBe('false')
+    wrapper.unmount()
   })
 })
 
@@ -633,5 +694,47 @@ describe('Drupal messages: clicks outside the dismiss button', () => {
     await wrapper.get('[aria-live="polite"] > div').trigger('click')
 
     expect(useDrupalMessages().messages.value).toHaveLength(1)
+  })
+})
+
+describe('main menu current item and parent link', () => {
+  const labelOf = (wrapper: Group, href: string) =>
+    wrapper.get(
+      `#${desktopToggle(wrapper).attributes('aria-controls')} a[href="${href}"] [data-label]`,
+    )
+
+  it('marks the current sub-link with bold text as well as the fill', async () => {
+    currentRoute.path = '/news/a'
+    const wrapper = await mountGroup()
+
+    expect(labelOf(wrapper, '/news/a').classes()).toContain('font-bold')
+    expect(labelOf(wrapper, '/other').classes()).not.toContain('font-bold')
+    wrapper.unmount()
+  })
+
+  it('on phones, lists the parent page when no child links to it', async () => {
+    viewport.isLessThanMd = true
+    const wrapper = await mountGroup()
+    await phoneToggle(wrapper).trigger('click')
+
+    expect(
+      submenuOf(wrapper)
+        .findAll('a')
+        .map((a) => a.attributes('href')),
+    ).toEqual(['/news', '/news/a', '/other'])
+    wrapper.unmount()
+  })
+
+  it('does not repeat the parent page when a child links to it', async () => {
+    viewport.isLessThanMd = true
+    const wrapper = await mountGroup(2)
+    await phoneToggle(wrapper).trigger('click')
+
+    expect(
+      submenuOf(wrapper)
+        .findAll('a')
+        .map((a) => a.attributes('href')),
+    ).toEqual(['/sponsorship', '/sponsors'])
+    wrapper.unmount()
   })
 })

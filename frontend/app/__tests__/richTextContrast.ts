@@ -142,7 +142,7 @@ describe("a table's white panel on a dark section", () => {
   const NOT_RICH_TEXT = [
     '.on-dark .ticket-button',
     ':where(.on-dark) .theme-line',
-    '.on-dark .on-light :focus-visible',
+    '.on-dark .on-light-from-md :focus-visible',
   ]
   const PANEL_RULES = [
     '.on-dark .ck-content figure.table',

@@ -13,9 +13,12 @@
     outline-color: theme(colors.white);
   }
 
-  /* A light panel inside a dark area, such as the header's submenus. */
-  .on-dark .on-light :focus-visible {
-    outline-color: theme(colors.brand.navy);
+  /* A light panel inside a dark area from md: the header's submenus, which
+     are part of the navy phone menu below md and a white dropdown from md. */
+  @screen md {
+    .on-dark .on-light-from-md :focus-visible {
+      outline-color: theme(colors.brand.navy);
+    }
   }
 
   /* Fixed over the navy header on the homepage and the light event strip
