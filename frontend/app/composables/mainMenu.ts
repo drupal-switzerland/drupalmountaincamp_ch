@@ -7,14 +7,6 @@ export function useMainMenuOpen() {
 }
 
 /**
- * The main menu link whose submenu covers the phone menu, if any. Everything
- * the open submenu covers is inert, so focus stays on the submenu.
- */
-export function usePhoneSubmenuOpen() {
-  return useState<number | null>('phoneSubmenuOpen', () => null)
-}
-
-/**
  * Counts the requests to move keyboard focus to the button that opens the
  * phone menu. The page header owns that button and answers each request.
  */

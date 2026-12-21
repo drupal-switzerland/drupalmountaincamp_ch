@@ -137,13 +137,12 @@ function closeMenuAndFocusToggle() {
 }
 
 // On window: with the page behind the menu inert, focus can leave the header
-// for the browser's own controls. An open phone submenu takes Escape first.
-const phoneSubmenuOpen = usePhoneSubmenuOpen()
+// for the browser's own controls. An open submenu stops Escape pressed in it.
 useEventListener(
   () => (isMenuOpen.value ? window : null),
   'keydown',
   (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && phoneSubmenuOpen.value === null) {
+    if (event.key === 'Escape') {
       closeMenuAndFocusToggle()
     }
   },

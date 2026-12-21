@@ -24,6 +24,28 @@ function relativeLuminance(hex: string): number {
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
 }
 
+// A colour at some opacity over a background, as Tailwind's bg-x/NN draws it.
+function over(colour: string, alpha: number, background: string): string {
+  const channel = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16)
+  return (
+    '#' +
+    [1, 3, 5]
+      .map((i) =>
+        Math.round(
+          channel(colour, i) * alpha + channel(background, i) * (1 - alpha),
+        )
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  )
+}
+
+// The fills of the main menu (helpers/navigation): sky at 30% marks the
+// current page, white at 10% the pointer.
+const MENU_CURRENT_FILL = over(brand.sky, 0.3, brand.navy)
+const MENU_HOVER_FILL = over(WHITE, 0.1, brand.navy)
+
 function contrast(a: string, b: string): number {
   const [light, dark] = [relativeLuminance(a), relativeLuminance(b)].sort(
     (x, y) => y - x,
@@ -53,11 +75,18 @@ const pairs: [string, string, string, number][] = [
   // Get tickets: navy pill on the ice hero bar, white pill on navy.
   ['navy ticket button on ice', brand.navy, brand.ice, AA_NON_TEXT],
   ['white ticket button on navy', WHITE, brand.navy, AA_NON_TEXT],
-  // Navy header: white links, sky hover and current mark, white Tickets pill
-  // turning ice on hover, white focus ring; submenus are gray-50 panels.
+  // Navy header: white links on a fill when current or hovered, white Tickets
+  // pill turning ice on hover, white focus ring; on desktop the submenus are
+  // white dropdowns with tint and ice fills.
   ['header link on navy', WHITE, brand.navy, AA_TEXT],
-  ['header link hover on navy', brand.sky, brand.navy, AA_TEXT],
-  ['header current mark on navy', brand.sky, brand.navy, AA_NON_TEXT],
+  ['header link on its hover fill', WHITE, MENU_HOVER_FILL, AA_TEXT],
+  ['header link on its current fill', WHITE, MENU_CURRENT_FILL, AA_TEXT],
+  [
+    'white focus outline on the current fill',
+    WHITE,
+    MENU_CURRENT_FILL,
+    AA_NON_TEXT,
+  ],
   ['header scrolled edge on navy', brand.sky, brand.navy, AA_NON_TEXT],
   ['header tickets pill on navy', WHITE, brand.navy, AA_NON_TEXT],
   ['header tickets text on white', brand.navy, WHITE, AA_TEXT],
@@ -67,14 +96,25 @@ const pairs: [string, string, string, number][] = [
   // event strip and the white page.
   ['skip link rim on event strip', brand.navy, colors.primary[50], AA_NON_TEXT],
   ['skip link rim on white', brand.navy, WHITE, AA_NON_TEXT],
-  ['submenu link on gray-50', brand.navy, colors.gray[50], AA_TEXT],
-  ['submenu link hover on gray-50', brand.blue, colors.gray[50], AA_TEXT],
-  ['navy focus outline on gray-50', brand.navy, colors.gray[50], AA_NON_TEXT],
+  ['submenu link on white', brand.navy, WHITE, AA_TEXT],
+  ['submenu link on its hover fill', brand.navy, colors.primary[50], AA_TEXT],
+  [
+    'submenu link on its current fill',
+    brand.navy,
+    colors.primary[100],
+    AA_TEXT,
+  ],
+  ['navy focus outline on the submenu', brand.navy, WHITE, AA_NON_TEXT],
+  [
+    'navy focus outline on the current fill',
+    brand.navy,
+    colors.primary[100],
+    AA_NON_TEXT,
+  ],
   // Navigation loading bar (blue) over the event strip, header and menus.
   // Over the navy header its white bottom edge is what stands out.
   ['loading bar on white', LOADING_BAR, WHITE, AA_NON_TEXT],
   ['loading bar on tint', LOADING_BAR, brand.tint, AA_NON_TEXT],
-  ['loading bar on gray-50', LOADING_BAR, colors.gray[50], AA_NON_TEXT],
   ['loading bar edge on navy', LOADING_BAR_EDGE, brand.navy, AA_NON_TEXT],
   ['loading bar on its edge', LOADING_BAR, LOADING_BAR_EDGE, AA_NON_TEXT],
   // Image and video copyright captions.
