@@ -104,7 +104,6 @@
         "drupal/svg_image": "^3.0",
         "drupal/symfony_mailer_lite": "^2.0",
         "drupal/tablefield": "~3.0",
-        "drupal/telephone_validation": "^2.4",
         "drupal/term_sidebar": "^1.0",
         "drupal/texts": "^1.0",
         "drupal/token": "^1.5",
@@ -121,7 +120,6 @@
         "loophp/phposinfo": "^1.8",
         "mglaman/composer-drupal-lenient": "^2.0",
         "rokka/client-cli": "^1.8",
-        "ronanguilloux/isocodes": "^2.3",
         "vlucas/phpdotenv": "^5.5"
     },
     "require-dev": {
