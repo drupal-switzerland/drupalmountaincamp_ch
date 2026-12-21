@@ -23,7 +23,10 @@
           class="my-1 flex min-h-12 w-full items-center rounded-lg px-3 md:my-0 md:min-h-0 md:w-auto md:self-center md:whitespace-nowrap md:py-2"
           :class="item.isActive ? MENU_ITEM_CURRENT : MENU_ITEM_HOVER"
         >
-          {{ item.link.link.label }}
+          <PageHeaderMenuLabel
+            :label="item.link.link.label"
+            :current="item.isActive"
+          />
         </VuepalLink>
       </li>
       <li

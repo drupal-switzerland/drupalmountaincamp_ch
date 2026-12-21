@@ -32,6 +32,13 @@ mockNuxtImport(
           ],
         },
         { link: { label: 'Davos', url: { path: '/davos' } }, subtree: [] },
+        {
+          link: { label: 'Sponsorship', url: { path: '/sponsorship' } },
+          subtree: [
+            { link: { label: 'Become', url: { path: '/sponsorship' } } },
+            { link: { label: 'Ours', url: { path: '/sponsors' } } },
+          ],
+        },
       ],
     }),
 )
@@ -44,9 +51,9 @@ mockNuxtImport('useViewport', () => () => ({
 
 mockNuxtImport('useRoute', () => () => currentRoute)
 
-async function mountGroup() {
+async function mountGroup(linkIndex = 0) {
   return mountSuspended(GlobalMenuLinkGroup, {
-    props: { linkIndex: 0 },
+    props: { linkIndex },
     attachTo: document.body,
   })
 }
@@ -60,6 +67,10 @@ const phoneToggle = (wrapper: Group) =>
   wrapper.get('button[aria-controls]:not([aria-label])')
 const submenuOf = (wrapper: Group) =>
   wrapper.get(`#${desktopToggle(wrapper).attributes('aria-controls')}`)
+
+const pointer = (type: string, pointerType: string) =>
+  new PointerEvent(type, { pointerType })
+const mousePointer = (type: string) => pointer(type, 'mouse')
 
 // The element that takes the pointer for the row and its dropdown.
 const groupOf = (wrapper: Group) => phoneToggle(wrapper).element.parentElement!
@@ -223,8 +234,9 @@ describe('main menu marks', () => {
     )
   }
 
-  // Only the fill changes between states, so nothing moves or reflows.
-  it('marks the current page with a fill and the same classes otherwise', async () => {
+  // The link keeps its classes apart from the fill; the label turns bold in a
+  // box that always reserves the bold width, so nothing moves or reflows.
+  it('marks the current page with a fill and bold text, and the same classes otherwise', async () => {
     currentRoute.path = '/davos'
     const wrapper = await mountMenu()
     const current = wrapper.get('a[href="/davos"]').classes()
@@ -245,6 +257,14 @@ describe('main menu marks', () => {
       )
     expect(layout(current)).toEqual(layout(other))
     expect(current.join(' ')).not.toMatch(/underline|border|font-bold/)
+
+    const label = wrapper.get('a[href="/davos"] [data-label]')
+    expect(label.classes()).not.toContain('font-bold')
+    expect(label.classes()).toContain('after:font-bold')
+    expect(label.attributes('data-label')).toBe('Davos')
+    currentRoute.path = '/davos'
+    await nextTick()
+    expect(label.classes()).toContain('font-bold')
   })
 
   it('starts every label 12px in: links, the phone row and the desktop group', async () => {
@@ -347,7 +367,7 @@ describe('main menu dropdown on desktop', () => {
   it('opened by hover, closes on Escape without taking focus', async () => {
     const wrapper = await mountGroup()
 
-    groupOf(wrapper).dispatchEvent(new MouseEvent('mouseenter'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerenter'))
     await nextTick()
     expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('true')
 
@@ -362,7 +382,7 @@ describe('main menu dropdown on desktop', () => {
     const wrapper = await mountGroup()
     const link = wrapper.get('a[href="/news"]')
 
-    groupOf(wrapper).dispatchEvent(new MouseEvent('mouseenter'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerenter'))
     ;(link.element as HTMLElement).focus()
     await nextTick()
 
@@ -387,6 +407,22 @@ describe('main menu dropdown on desktop', () => {
   })
 })
 
+describe('main menu dropdown on a touch screen at desktop width', () => {
+  it('opens with the first tap on the chevron', async () => {
+    const wrapper = await mountGroup()
+    const toggle = desktopToggle(wrapper)
+
+    groupOf(wrapper).dispatchEvent(pointer('pointerenter', 'touch'))
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+
+    groupOf(wrapper).dispatchEvent(pointer('pointerleave', 'touch'))
+    await nextTick()
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    wrapper.unmount()
+  })
+})
+
 describe('main menu dropdown when the pointer leaves on desktop', () => {
   let unmount = () => {}
 
@@ -403,7 +439,7 @@ describe('main menu dropdown when the pointer leaves on desktop', () => {
     const subLink = wrapper.get('a[href="/news/a"]').element as HTMLElement
     subLink.focus()
 
-    groupOf(wrapper).dispatchEvent(new MouseEvent('mouseleave'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerleave'))
     await nextTick()
     expect(toggle.attributes('aria-expanded')).toBe('true')
     expect(document.activeElement).toBe(subLink)
@@ -422,11 +458,11 @@ describe('main menu dropdown when the pointer leaves on desktop', () => {
     const wrapper = await mountGroup()
     unmount = () => wrapper.unmount()
 
-    groupOf(wrapper).dispatchEvent(new MouseEvent('mouseenter'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerenter'))
     await nextTick()
     expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('true')
 
-    groupOf(wrapper).dispatchEvent(new MouseEvent('mouseleave'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerleave'))
     await nextTick()
     expect(desktopToggle(wrapper).attributes('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(document.body)
@@ -455,7 +491,7 @@ describe('main menu list on phones', () => {
   it('does not open on hover', async () => {
     const wrapper = await mountGroup()
 
-    groupOf(wrapper).dispatchEvent(new MouseEvent('mouseenter'))
+    groupOf(wrapper).dispatchEvent(mousePointer('pointerenter'))
     await nextTick()
     expect(phoneToggle(wrapper).attributes('aria-expanded')).toBe('false')
     wrapper.unmount()
@@ -658,5 +694,47 @@ describe('Drupal messages: clicks outside the dismiss button', () => {
     await wrapper.get('[aria-live="polite"] > div').trigger('click')
 
     expect(useDrupalMessages().messages.value).toHaveLength(1)
+  })
+})
+
+describe('main menu current item and parent link', () => {
+  const labelOf = (wrapper: Group, href: string) =>
+    wrapper.get(
+      `#${desktopToggle(wrapper).attributes('aria-controls')} a[href="${href}"] [data-label]`,
+    )
+
+  it('marks the current sub-link with bold text as well as the fill', async () => {
+    currentRoute.path = '/news/a'
+    const wrapper = await mountGroup()
+
+    expect(labelOf(wrapper, '/news/a').classes()).toContain('font-bold')
+    expect(labelOf(wrapper, '/other').classes()).not.toContain('font-bold')
+    wrapper.unmount()
+  })
+
+  it('on phones, lists the parent page when no child links to it', async () => {
+    viewport.isLessThanMd = true
+    const wrapper = await mountGroup()
+    await phoneToggle(wrapper).trigger('click')
+
+    expect(
+      submenuOf(wrapper)
+        .findAll('a')
+        .map((a) => a.attributes('href')),
+    ).toEqual(['/news', '/news/a', '/other'])
+    wrapper.unmount()
+  })
+
+  it('does not repeat the parent page when a child links to it', async () => {
+    viewport.isLessThanMd = true
+    const wrapper = await mountGroup(2)
+    await phoneToggle(wrapper).trigger('click')
+
+    expect(
+      submenuOf(wrapper)
+        .findAll('a')
+        .map((a) => a.attributes('href')),
+    ).toEqual(['/sponsorship', '/sponsors'])
+    wrapper.unmount()
   })
 })

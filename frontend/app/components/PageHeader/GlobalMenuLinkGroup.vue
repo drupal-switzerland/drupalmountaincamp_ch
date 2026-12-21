@@ -8,8 +8,8 @@
     class="w-full md:relative md:flex md:h-full md:w-auto md:items-center"
     @keydown.esc="closeAndFocusToggle"
     @focusout="onFocusOut"
-    @mouseenter="menuHoverOpen"
-    @mouseleave="menuHoverClose"
+    @pointerenter="menuHoverOpen"
+    @pointerleave="menuHoverClose"
   >
     <!-- Phone: the whole row opens and closes the links below it. -->
     <button
@@ -23,7 +23,10 @@
       :aria-controls="submenuId"
       @click="subtreeOpen = !subtreeOpen"
     >
-      {{ link.link.label }}
+      <PageHeaderMenuLabel
+        :label="link.link.label"
+        :current="isGroupActive && !subtreeOpen"
+      />
       <SpriteSymbol
         name="chevron-down-menu"
         class="size-4 transition-transform duration-250 ease-in-out"
@@ -42,7 +45,10 @@
         :aria-current="route.path === link.link.url?.path ? 'page' : undefined"
         class="whitespace-nowrap py-2 pl-3 pr-1"
       >
-        {{ link.link.label }}
+        <PageHeaderMenuLabel
+          :label="link.link.label"
+          :current="isGroupActive"
+        />
       </VuepalLink>
       <button
         ref="toggleButton"
@@ -73,6 +79,23 @@
       class="on-light-from-md pb-2 pl-4 md:absolute md:left-0 md:top-full md:z-[100] md:w-max md:min-w-full md:origin-top md:rounded-lg md:bg-white md:p-2 md:text-primary-500 md:shadow-xl md:transition-transform md:duration-250 md:ease-in-out"
     >
       <ul class="flex flex-col md:gap-0.5">
+        <!-- On phones the row only opens this list, so the parent page needs
+             its own link here unless a child already points to it. -->
+        <li v-if="parentNeedsPhoneLink" class="md:hidden">
+          <VuepalLink
+            :to="link.link.url?.path"
+            :aria-current="
+              route.path === link.link.url?.path ? 'page' : undefined
+            "
+            class="my-1 flex min-h-11 items-center rounded-lg px-3 text-lg"
+            :class="isParentActive ? SUBMENU_ITEM_CURRENT : SUBMENU_ITEM_HOVER"
+          >
+            <PageHeaderMenuLabel
+              :label="link.link.label"
+              :current="isParentActive"
+            />
+          </VuepalLink>
+        </li>
         <li v-for="(subLink, j) in link.subtree" :key="`subLink_${j}`">
           <VuepalLink
             :to="subLink.link?.url?.path"
@@ -86,7 +109,10 @@
                 : SUBMENU_ITEM_HOVER
             "
           >
-            {{ subLink.link.label }}
+            <PageHeaderMenuLabel
+              :label="subLink.link.label"
+              :current="isActivePath(route.path, subLink.link?.url?.path)"
+            />
           </VuepalLink>
         </li>
       </ul>
@@ -120,6 +146,14 @@ const isGroupActive = computed(
     link.subtree.some((sub) => isActivePath(route.path, sub.link?.url?.path)),
 )
 
+const parentNeedsPhoneLink =
+  !!link.link.url?.path &&
+  !link.subtree.some((sub) => sub.link?.url?.path === link.link.url?.path)
+
+const isParentActive = computed(() =>
+  isActivePath(route.path, link.link.url?.path),
+)
+
 const { isLessThanMd } = useViewport()
 const { $texts } = useEasyTexts()
 const submenuId = useId()
@@ -132,8 +166,10 @@ const phoneToggle = ref<HTMLButtonElement | null>(null)
 const visibleToggle = () =>
   isLessThanMd.value ? phoneToggle.value : toggleButton.value
 
-const menuHoverOpen = function () {
-  if (!isLessThanMd.value) {
+// A tap also fires pointerenter just before its click, which would open the
+// dropdown and let the click close it again, so only a mouse opens on hover.
+const menuHoverOpen = function (event: PointerEvent) {
+  if (event.pointerType === 'mouse' && !isLessThanMd.value) {
     subtreeOpen.value = true
   }
 }
@@ -141,8 +177,11 @@ const menuHoverOpen = function () {
 // With keyboard focus inside, the pointer leaving would make the dropdown
 // inert under it and drop focus to the body; it closes when focus leaves
 // instead. A mouse click also focuses the toggle, but without :focus-visible,
-// so a dropdown opened by a click still closes on mouseleave.
-const menuHoverClose = function () {
+// so a dropdown opened by a click still closes when the mouse leaves.
+const menuHoverClose = function (event: PointerEvent) {
+  if (event.pointerType !== 'mouse') {
+    return
+  }
   const focused = document.activeElement
   const hasKeyboardFocus =
     !!focused?.matches(':focus-visible') && !!group.value?.contains(focused)
