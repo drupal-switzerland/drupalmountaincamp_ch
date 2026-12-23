@@ -1057,34 +1057,9 @@ svg {
 .footer-partners img {
   inline-size: 100%;
   block-size: 100%;
+  min-block-size: 0;
+  max-block-size: 100%;
   object-fit: contain;
-}
-
-.footer-partners .partner-wide {
-  flex-basis: 12rem;
-  max-inline-size: 16rem;
-}
-
-.footer-partners .partner-named {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  color: var(--navy);
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-}
-
-.footer-partners .partner-named img {
-  inline-size: auto;
-}
-
-@media (max-width: 29.99rem) {
-  .footer-partners .partner-wide {
-    flex-basis: 100%;
-    max-inline-size: none;
-  }
 }
 
 .footer-row {
