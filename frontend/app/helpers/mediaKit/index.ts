@@ -174,6 +174,96 @@ export const QR_CODES: KitItem[] = [
   },
 ]
 
+const DCH_PNG_WIDTH = 2000
+
+const dchLogo = (
+  name: string,
+  title: string,
+  text: string,
+  alt: string,
+  height: number,
+  background: KitPreview,
+  wide = false,
+): KitItem => ({
+  title,
+  text,
+  preview: `previews/drupal-switzerland-${name}.webp`,
+  alt,
+  width: DCH_PNG_WIDTH,
+  height,
+  background,
+  wide,
+  files: [
+    { file: `drupal-switzerland-${name}.svg`, label: 'SVG' },
+    {
+      file: `drupal-switzerland-${name}.png`,
+      label: `PNG, ${DCH_PNG_WIDTH} x ${height}`,
+    },
+  ],
+})
+
+const DCH_LOGO_ALT = 'Drupal Switzerland logo: a mountain with a Swiss cross'
+
+export const DRUPAL_SWITZERLAND_LOGOS: KitItem[] = [
+  dchLogo(
+    'logo-navy',
+    'Drupal Switzerland, light backgrounds',
+    'Navy, with the name beside the mountain.',
+    `${DCH_LOGO_ALT}, the name beside it, in navy`,
+    873,
+    'light',
+  ),
+  dchLogo(
+    'logo-white',
+    'Drupal Switzerland, dark backgrounds',
+    'White, with the name beside the mountain.',
+    `${DCH_LOGO_ALT}, the name beside it, in white`,
+    873,
+    'navy',
+  ),
+  dchLogo(
+    'logo-stacked-navy',
+    'Drupal Switzerland stacked, light backgrounds',
+    'Navy, with the name under the mountain.',
+    `${DCH_LOGO_ALT}, the name under it, in navy`,
+    1560,
+    'light',
+  ),
+  dchLogo(
+    'logo-stacked-white',
+    'Drupal Switzerland stacked, dark backgrounds',
+    'White, with the name under the mountain.',
+    `${DCH_LOGO_ALT}, the name under it, in white`,
+    1560,
+    'navy',
+  ),
+  dchLogo(
+    'mark-navy',
+    'Drupal Switzerland mountain, light backgrounds',
+    'The mountain alone, in navy, for small sizes.',
+    'Navy mountain with a white Swiss cross',
+    1284,
+    'light',
+  ),
+  dchLogo(
+    'mark-white',
+    'Drupal Switzerland mountain, dark backgrounds',
+    'The mountain alone, in white, for small sizes.',
+    'White mountain with a navy Swiss cross',
+    1283,
+    'navy',
+  ),
+  dchLogo(
+    'logo-wide-white',
+    'Drupal Switzerland wide, dark backgrounds',
+    'White, small mountain and the name on one line, for headers and footers.',
+    `${DCH_LOGO_ALT}, the name on one line beside it, in white`,
+    254,
+    'navy',
+    true,
+  ),
+]
+
 const POST_SIZE = 2400
 const POST_LABEL = `PNG, ${POST_SIZE} x ${POST_SIZE}`
 
@@ -491,6 +581,11 @@ export const SECTION_GROUPS: {
     id: 'more',
     title: 'More',
     sections: [{ id: 'contact', title: 'Contact' }],
+  },
+  {
+    id: 'drupal-switzerland',
+    title: 'Drupal Switzerland',
+    sections: [{ id: 'drupal-switzerland-logos', title: 'Logos' }],
   },
 ]
 

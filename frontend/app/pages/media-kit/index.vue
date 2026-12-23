@@ -324,6 +324,34 @@
               </div>
             </section>
           </section>
+
+          <section
+            id="drupal-switzerland"
+            aria-labelledby="drupal-switzerland-title"
+          >
+            <h2 id="drupal-switzerland-title" :class="H2">
+              Drupal Switzerland
+            </h2>
+            <section
+              id="drupal-switzerland-logos"
+              aria-labelledby="drupal-switzerland-logos-title"
+            >
+              <h3 id="drupal-switzerland-logos-title" :class="H3">Logos</h3>
+              <p :class="INTRO">
+                The logo of Drupal Switzerland, in the same navy as Mountain
+                Camp. Use it as it is, without recolouring, stretching or
+                rotating it.
+              </p>
+              <ul :class="GRID">
+                <MediaKitItem
+                  v-for="item in DRUPAL_SWITZERLAND_LOGOS"
+                  :key="item.title"
+                  v-bind="item"
+                  heading-tag="h4"
+                />
+              </ul>
+            </section>
+          </section>
         </div>
       </div>
     </div>
@@ -336,6 +364,7 @@ import {
   AGENTIC_URL,
   COLOURS,
   CONTACT_EMAIL,
+  DRUPAL_SWITZERLAND_LOGOS,
   EMPTY_BACKGROUNDS,
   FACTS,
   LOGOS,
