@@ -59,7 +59,7 @@
     "vitest": "^5.1.2",
     "vue": "^3.5.47",
     "vue-router": "^5.7.1",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.4"
   },
   "patchedDependencies": {
     "@blokkli/editor@2.0.0-alpha.74": "patches/@blokkli%2Feditor@2.0.0-alpha.74.patch"
