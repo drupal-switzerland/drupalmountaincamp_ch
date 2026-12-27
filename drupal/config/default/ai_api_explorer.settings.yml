@@ -1,0 +1,4 @@
+history:
+  enabled: false
+  max_runs: 50
+  max_age: 30
