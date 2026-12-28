@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 430" width="1440" height="430">
+  <polygon points="790,258 610,370 804,370 795,282" fill="#0F4A82"/>
+  <polygon points="790,258 980,370 804,370 795,282" fill="#0C3C70"/>
+  <polygon points="790,258 741,288 760,281 777,292 795,282" fill="#F0F8FF"/>
+  <polygon points="790,258 795,282 816,292 828,282 841,288" fill="#B4DEF1"/>
+  <polyline points="610,370 790,258 980,370" fill="none" stroke="#F0F8FF" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="580,212 310,370 600,370 587,245" fill="#0074B6"/>
+  <polygon points="580,212 840,370 600,370 587,245" fill="#00588F"/>
+  <polygon points="580,212 507,255 535,244 560,260 587,245" fill="#F0F8FF"/>
+  <polygon points="580,212 587,245 615,260 632,245 650,255" fill="#B4DEF1"/>
+  <polyline points="310,370 580,212 840,370" fill="none" stroke="#F0F8FF" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="1190,50 860,370 1230,370 1204,117" fill="#0074B6"/>
+  <polygon points="1190,50 1560,370 1230,370 1204,117" fill="#00588F"/>
+  <polygon points="1190,50 1101,136 1135,116 1166,147 1204,117" fill="#F0F8FF"/>
+  <polygon points="1190,50 1204,117 1240,147 1264,117 1290,136" fill="#B4DEF1"/>
+  <polyline points="860,370 1190,50 1560,370" fill="none" stroke="#F0F8FF" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="0,330 240,312 520,330 800,318 1080,338 1440,316 1440,432 0,432" fill="#F0F8FF"/>
+</svg>
