@@ -46,14 +46,6 @@
       var(--gradient-fill) padding-box,
       var(--gradient-edge) border-box;
 
-    &.is-lilac {
-      --gradient-edge: linear-gradient(
-        135deg,
-        theme(colors.brand.navy),
-        theme(colors.brand.lilac)
-      );
-    }
-
     /* Tint fill, keeps the navy-to-sky edge (homepage sponsors card). */
     &.is-light {
       --gradient-fill: linear-gradient(
@@ -74,17 +66,11 @@
       );
     }
 
-    /* Conference theme band: lilac only behind navy text (lilac fails as text). */
+    /* Text paragraph "Theme card": the theme band's ice, as a card. */
     &.is-theme {
       --gradient-fill: linear-gradient(
-        90deg,
         theme(colors.brand.ice),
-        theme(colors.brand.lilac)
-      );
-      --gradient-edge: linear-gradient(
-        135deg,
-        theme(colors.brand.navy),
-        theme(colors.brand.lilac)
+        theme(colors.brand.ice)
       );
 
       .label {
@@ -290,11 +276,12 @@
       @apply grid grid-cols-2 gap-[10px];
 
       .button {
-        @apply m-0 justify-center px-3 text-sm;
+        @apply m-0 min-h-[50px] items-center justify-center px-2;
+        font-size: clamp(1rem, 4.6vw, 1.125rem);
       }
 
-      /* Below 340px two buttons side by side wrap their labels; stack them. */
-      @media (max-width: 339.98px) {
+      /* Below 360px two buttons side by side wrap their labels; stack them. */
+      @media (max-width: 359.98px) {
         @apply grid-cols-1;
       }
     }

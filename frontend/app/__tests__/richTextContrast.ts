@@ -105,18 +105,27 @@ describe('homepage links', () => {
   })
 })
 
-describe('theme card (ice to lilac)', () => {
-  it('rejects the link colour on its lilac end', () => {
-    expect(contrast(colors.link.DEFAULT, brand.lilac)).toBeLessThan(AA_TEXT)
+describe('theme card (ice)', () => {
+  it('rejects the link colour at 7:1', () => {
+    expect(contrast(colors.link.DEFAULT, brand.ice)).toBeLessThan(AAA_TEXT)
   })
 
-  it('sets links in a colour that holds at both ends', () => {
-    const link = textColour(
-      bodyOf(CK_CONTENT, '.is-theme .ck-content a:not(.button)'),
-    )
+  it('sets links and highlights in a colour that reaches 7:1', () => {
+    for (const selector of [
+      '.is-theme .ck-content a:not(.button)',
+      '.is-theme .ck-content .highlight',
+    ]) {
+      const colour = textColour(bodyOf(CK_CONTENT, selector))
 
-    expect(contrast(link, brand.ice)).toBeGreaterThanOrEqual(AA_TEXT)
-    expect(contrast(link, brand.lilac)).toBeGreaterThanOrEqual(AA_TEXT)
+      expect(contrast(colour, brand.ice)).toBeGreaterThanOrEqual(AAA_TEXT)
+    }
+  })
+
+  it('has no lilac in its fill or edge', () => {
+    const body = bodyOf(BRAND, '.gradient-border.is-theme')
+
+    expect(body).toContain('theme(colors.brand.ice)')
+    expect(body).not.toContain('lilac')
   })
 })
 

@@ -28,7 +28,7 @@
               alt="Mountain Camp 2027"
               width="417"
               height="168"
-              class="h-9 w-auto md:h-14"
+              class="h-11 w-auto md:h-14"
             />
           </nuxt-link>
         </div>
@@ -39,7 +39,7 @@
         <TicketsButton
           v-if="!isMenuOpen"
           v-slot="{ label }"
-          class="button is-on-navy mr-1 px-4 py-2 text-sm md:hidden"
+          class="button is-on-navy mr-1 min-h-11 items-center px-5 py-2 md:hidden"
         >
           {{ label }}
         </TicketsButton>
