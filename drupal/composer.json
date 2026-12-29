@@ -118,6 +118,7 @@
         "elasticsearch/elasticsearch": "^9.3",
         "harvesthq/chosen": "^1.8",
         "loophp/phposinfo": "^1.8",
+        "masterminds/html5": "2.15.1 as 2.12.0",
         "mglaman/composer-drupal-lenient": "^2.0",
         "rokka/client-cli": "^1.8",
         "vlucas/phpdotenv": "^5.5"
