@@ -79,11 +79,11 @@
   }
 
   .week-stop-text {
-    @apply flex grow flex-col text-primary-100;
+    @apply flex grow flex-col text-lg leading-snug text-white;
 
     ul,
     ol {
-      @apply mb-0 grid gap-[6px];
+      @apply mb-0 grid gap-2;
     }
 
     @screen md {
@@ -100,7 +100,7 @@
     /* A later Label starts a lane (e.g. Social), pushed to the bottom so the
        lanes line up across days in the md row. */
     > p.label:not(:first-child) {
-      @apply mb-0 mt-6 border-t border-dashed border-primary-100/40 pt-4 text-brand-lilac;
+      @apply mb-0 mt-6 border-t border-dashed border-primary-100/40 pt-4 text-primary-100;
 
       @screen md {
         margin-top: auto;

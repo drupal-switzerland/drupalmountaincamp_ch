@@ -43,7 +43,10 @@
     />
   </article>
 
-  <article v-else-if="display === 'infoCards'" class="flex flex-col gap-5">
+  <article
+    v-else-if="display === 'infoCards'"
+    class="info-card flex flex-col gap-5"
+  >
     <!-- Optional photo above the text. -->
     <div
       v-if="image || isEditing"
@@ -57,7 +60,7 @@
         <MediaImage v-bind="image" :image-style="cardImageStyle" hide-caption />
       </ImageCredit>
     </div>
-    <div class="flex grow flex-col gap-3">
+    <div class="flex grow flex-col gap-3 text-lg">
       <h3
         v-if="hasText(title) || isEditing"
         v-blokkli-editable:field_title

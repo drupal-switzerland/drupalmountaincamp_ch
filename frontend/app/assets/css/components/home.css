@@ -91,7 +91,7 @@
   }
 
   .home-link {
-    @apply inline-flex min-h-11 items-center font-bold underline underline-offset-4 hover:decoration-[3px];
+    @apply inline-flex min-h-11 items-center text-lg font-bold underline underline-offset-4 hover:decoration-[3px];
   }
 
   /* From sm the peaks rise beside the text; the empty sky of the drawing lies
@@ -177,6 +177,15 @@
       img {
         @apply h-auto;
       }
+    }
+  }
+
+  /* Flatter photos on phones, where each one takes the full width. Important,
+     because the image style sets its ratio inline. */
+  @media (max-width: calc(theme('screens.sm') - 0.02px)) {
+    .home-blocks > .container:first-child img,
+    .home-blocks .info-card img {
+      @apply !aspect-[2/1] object-cover;
     }
   }
 

@@ -19,7 +19,7 @@
         <h1
           id="home-hero-title"
           v-blokkli-editable:title
-          class="max-w-full text-[length:min(2.5rem,12.5vw)] leading-none [text-wrap:balance] xs:text-6xl md:text-7xl lg:text-8xl"
+          class="max-w-full text-[length:min(2.875rem,12.5vw)] leading-none [text-wrap:balance] xs:text-6xl md:text-7xl lg:text-8xl"
         >
           {{ titleParts.name }}
           <span v-if="titleParts.year" class="text-primary-200">
@@ -40,7 +40,7 @@
           <div
             v-if="lead"
             v-blokkli-editable:field_lead
-            class="ck-content is-small home-hero-lead mx-auto mt-5 max-w-2xl text-center text-base xs:mt-6 md:text-2xl"
+            class="ck-content is-small home-hero-lead mx-auto mt-5 max-w-2xl text-center text-xl xs:mt-6 md:text-2xl"
             v-html="lead"
           />
         </div>

@@ -168,7 +168,7 @@
       }
     }
 
-    /* Blue fails on the lilac end of the theme card; navy holds across it. */
+    /* Link blue on the theme card's ice stays below 7:1. */
     .is-theme & a:not(.button) {
       @apply text-primary-500;
     }
