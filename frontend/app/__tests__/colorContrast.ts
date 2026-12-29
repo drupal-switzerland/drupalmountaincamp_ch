@@ -10,6 +10,7 @@ const TABLE_BORDER = (config.theme?.colors as Record<string, string>)[
   'table-border'
 ]!
 const AA_TEXT = 4.5
+const AAA_TEXT = 7
 const AA_LARGE_TEXT = 3
 const AA_NON_TEXT = 3
 // The colour loading-indicator.css gives the navigation loading bar.
@@ -68,10 +69,14 @@ const pairs: [string, string, string, number][] = [
   ['ice text on navy', brand.ice, brand.navy, AA_TEXT],
   ['lilac text on navy', brand.lilac, brand.navy, AA_TEXT],
   ['sky large heading on white', brand.sky, WHITE, AA_LARGE_TEXT],
-  // Week timeline: day numbers on sky stops, the rail and the dashed start.
-  ['navy day number on sky', brand.navy, brand.sky, AA_LARGE_TEXT],
-  ['sky timeline rail on navy', brand.sky, brand.navy, AA_NON_TEXT],
-  ['ice start stop on navy', brand.ice, brand.navy, AA_NON_TEXT],
+  // Homepage and footer: navy on ice and tint, white and ice on navy.
+  ['homepage text on ice', brand.navy, brand.ice, AAA_TEXT],
+  ['homepage text on tint', brand.navy, brand.tint, AAA_TEXT],
+  ['homepage text on navy', brand.ice, brand.navy, AAA_TEXT],
+  ['footer rule on ice', brand.navy, brand.ice, AA_NON_TEXT],
+  // Week timeline: day numbers on ice stops, the rail and the start ring.
+  ['navy day number on ice', brand.navy, brand.ice, AAA_TEXT],
+  ['ice rail and start ring on navy', brand.ice, brand.navy, AA_NON_TEXT],
   // Get tickets: navy pill on the ice hero bar, white pill on navy.
   ['navy ticket button on ice', brand.navy, brand.ice, AA_NON_TEXT],
   ['white ticket button on navy', WHITE, brand.navy, AA_NON_TEXT],
@@ -139,9 +144,12 @@ const pairs: [string, string, string, number][] = [
 ]
 
 describe('brand colour contrast', () => {
-  it.each(pairs)('%s meets WCAG AA', (_label, foreground, background, min) => {
-    expect(contrast(foreground, background)).toBeGreaterThanOrEqual(min)
-  })
+  it.each(pairs)(
+    '%s has enough contrast',
+    (_label, foreground, background, min) => {
+      expect(contrast(foreground, background)).toBeGreaterThanOrEqual(min)
+    },
+  )
 
   it('rejects sky as small text on white', () => {
     expect(contrast(brand.sky, WHITE)).toBeLessThan(AA_TEXT)

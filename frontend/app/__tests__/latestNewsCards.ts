@@ -5,7 +5,7 @@ import Card from '../components/Node/PressRelease/Card/index.vue'
 import { sizesProblems } from './support/sizes'
 
 const CARD_SIZES =
-  '(min-width: 1380px) 406px, (min-width: 1280px) calc((100vw - 144px) / 3 - 6px), (min-width: 1024px) calc((100vw - 112px) / 3 - 6px), calc(100vw - 38px)'
+  '(min-width: 1380px) 412px, (min-width: 1280px) calc((100vw - 144px) / 3), (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 64px) / 3), 70vw'
 
 // The app itself queries Drupal while it starts (init data, the user), before
 // any test has said what Drupal answers.
@@ -63,6 +63,24 @@ describe('homepage news cards', () => {
 })
 
 describe('news card', () => {
+  const withTeaser = {
+    ...article(1),
+    date: { formatted: '14. November 2026' },
+    teaser: '<p>Teaser text</p>',
+  }
+
+  it('leaves out the teaser on the homepage', async () => {
+    const plain = await mountSuspended(Card, {
+      props: { ...withTeaser, isPlain: true },
+    })
+    expect(plain.text()).toContain('14. November 2026')
+    expect(plain.text()).toContain('Article 1')
+    expect(plain.text()).not.toContain('Teaser text')
+
+    const full = await mountSuspended(Card, { props: withTeaser })
+    expect(full.text()).toContain('Teaser text')
+  })
+
   it('passes the sizes of the grid that holds it to its image', async () => {
     const wrapper = await mountSuspended(Card, {
       props: { ...article(1), imageSizes: '(min-width: 1024px) 50vw, 100vw' },

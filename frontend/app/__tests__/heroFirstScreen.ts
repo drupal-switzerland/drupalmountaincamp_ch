@@ -68,7 +68,7 @@ describe('hero heights', () => {
         HOME_HERO.indexOf('"', start + 7),
       ).split(/\s+/)
     }
-    const top = classesBefore('<p class="label">')
+    const top = classesBefore('<p class="text-xl')
     const below = classesBefore('<span class="home-hero-rise"')
 
     expect(top).toEqual(expect.arrayContaining(['grow', 'justify-end']))
@@ -108,40 +108,23 @@ describe('edition band on the homepage ridge', () => {
   })
 
   it('has no dividing lines', () => {
-    expect(BAND).toContain('10th anniversary gathering')
+    expect(BAND).toContain('home-fact')
     expect(BAND).not.toMatch(/\bborder(-[a-z0-9]+)*\b/)
   })
 
-  // A subgrid takes its own gap: without repeating the band's column gap,
-  // When and Where would sit closer together than the title and When.
-  it('keeps one column gap across the subgrid', () => {
-    const gaps = [...BAND.matchAll(/class="([^"]*)"/g)]
-      .map((m) =>
-        m[1]!
-          .split(/\s+/)
-          .filter((cls) => /^(md|lg):gap-x-/.test(cls))
-          .join(' '),
-      )
-      .filter(Boolean)
-
-    expect(gaps).toEqual(['md:gap-x-8 lg:gap-x-12', 'md:gap-x-8 lg:gap-x-12'])
-    expect(BAND).toContain('md:grid-cols-subgrid md:grid-rows-subgrid')
+  it('wraps its facts instead of cutting them when editors lengthen one', () => {
+    expect(BAND).toContain('sm:flex-wrap')
+    expect(BAND).not.toMatch(/\b(truncate|whitespace-nowrap|line-clamp-\d)\b/)
   })
 
-  it('keeps room for Where when editors lengthen the title', () => {
-    expect(BAND).toMatch(
-      /md:grid-cols-\[minmax\(0,max-content\)_minmax\(0,max-content\)_minmax\(\d+rem,1fr\)_auto\]/,
-    )
-  })
-
-  // The strip and footer keep the full venue; the band has a short one.
+  // The strip keeps the full venue; the band has a short one.
   // Regexes, because the easy-texts plugin rewrites $texts calls written as
   // strings in this file too.
   it('names the venue with its short text', () => {
-    expect(BAND).toMatch(
+    expect(HOME_HERO).toMatch(
       /\$texts\('edition\.venueShort', 'Davos Congress Centre'\)/,
     )
-    expect(BAND).not.toMatch(/'edition\.venue'/)
+    expect(HOME_HERO).not.toMatch(/'edition\.venue'/)
     expect(EVENT_STRIP).toMatch(
       /\$texts\('edition\.venue', 'Davos Congress Centre, Switzerland'\)/,
     )

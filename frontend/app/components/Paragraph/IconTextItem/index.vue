@@ -1,11 +1,10 @@
 <template>
   <li v-if="display === 'timeline'" class="week-stop">
     <span class="week-stop-node" aria-hidden="true">{{ stopNumber }}</span>
-    <p class="label">{{ dayLabel }}</p>
     <h3
       v-if="hasText(title) || isEditing"
       v-blokkli-editable:field_title
-      class="text-2xl"
+      class="text-2xl [text-wrap:balance]"
     >
       {{ title }}
     </h3>
@@ -44,12 +43,13 @@
     />
   </article>
 
-  <article
-    v-else-if="display === 'infoCards'"
-    class="gradient-border flex flex-col overflow-hidden rounded-[18px]"
-  >
-    <!-- Optional photo across the top of the card. -->
-    <div v-if="image || isEditing" v-blokkli-droppable:field_image>
+  <article v-else-if="display === 'infoCards'" class="flex flex-col gap-5">
+    <!-- Optional photo above the text. -->
+    <div
+      v-if="image || isEditing"
+      v-blokkli-droppable:field_image
+      class="overflow-hidden rounded-xl"
+    >
       <ImageCredit
         v-if="image"
         :copyright="isCreditOnImage ? image.copyright : ''"
@@ -57,7 +57,7 @@
         <MediaImage v-bind="image" :image-style="cardImageStyle" hide-caption />
       </ImageCredit>
     </div>
-    <div class="flex grow flex-col gap-3 p-6 md:p-8">
+    <div class="flex grow flex-col gap-3">
       <h3
         v-if="hasText(title) || isEditing"
         v-blokkli-editable:field_title

@@ -48,6 +48,8 @@ export function opensNewTab(target: string) {
   return target === NEW_TAB_TARGET
 }
 
+export const SPEAKERS_PATH = '/speakers'
+
 /** The news overview, parent of the news articles. */
 export const NEWS_OVERVIEW_PATH = '/news'
 

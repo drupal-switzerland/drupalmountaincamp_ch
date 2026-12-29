@@ -1,6 +1,12 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { groupByTier, logoSrcset, splitHighlight } from '../helpers/sponsors'
+import {
+  bareTileStyle,
+  groupByTier,
+  logoSrcset,
+  splitHighlight,
+  tilesPerRow,
+} from '../helpers/sponsors'
 
 describe('groupByTier', () => {
   it('groups items by tier and skips items without one', () => {
@@ -31,6 +37,45 @@ describe('splitHighlight', () => {
   it('returns null when the word is missing or empty', () => {
     expect(splitHighlight('Werden Sie Sponsor', 'top')).toBeNull()
     expect(splitHighlight('Put your brand on top', '')).toBeNull()
+  })
+})
+
+describe('tilesPerRow', () => {
+  const silver = { min: 3, max: 5 }
+
+  it.each([
+    [1, 3],
+    [3, 3],
+    [5, 5],
+    [6, 3],
+    [7, 4],
+    [8, 4],
+    [11, 4],
+  ])('puts %i sponsors in rows of %i', (count, perRow) => {
+    expect(tilesPerRow(count, silver)).toBe(perRow)
+  })
+
+  it('never puts more than the maximum in a row', () => {
+    for (let count = 0; count <= 40; count++) {
+      expect(tilesPerRow(count, silver)).toBeLessThanOrEqual(silver.max)
+      expect(tilesPerRow(count, silver)).toBeGreaterThanOrEqual(silver.min)
+    }
+  })
+})
+
+describe('bareTileStyle', () => {
+  it('follows the tile height, up to the width of the other tiles', () => {
+    expect(bareTileStyle(232, 112, { width: 900, height: 500 })).toEqual({
+      width: 'min(232px, calc(var(--tile-height, 112px) * 1.800))',
+      maxWidth: '100%',
+      aspectRatio: '900 / 500',
+    })
+  })
+
+  it('fills the tile for a logo without a size', () => {
+    expect(bareTileStyle(200, 100, null).width).toBe(
+      'min(200px, calc(var(--tile-height, 100px) * 2.000))',
+    )
   })
 })
 

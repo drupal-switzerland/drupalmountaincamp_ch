@@ -38,13 +38,21 @@ export const brand = {
   tint: '#F0F8FF',
 } as const
 
+// Homepage hero only: the year in the title and the lowest sky. Not part of
+// the style guide.
+export const heroTones = {
+  glacier: '#5CC8F5',
+  horizon: '#0077B8',
+} as const
+
 export const colors = {
-  brand,
+  brand: { ...brand, ...heroTones },
   // Kept as a scale because components reference primary-* by role:
   // 500 text and fills, 400 small accent text, 300 borders and decoration.
   primary: {
     50: brand.tint,
     100: brand.ice,
+    200: heroTones.glacier,
     300: brand.sky,
     400: brand.blue,
     500: brand.navy,
@@ -217,7 +225,12 @@ const config: Config = {
           '--ridge-summit-wide': `${(RIDGE_SUMMIT_TOP / RIDGE_SIZE.width) * 100}vw`,
         },
       })
-      addComponents(heroSkyProperties({ from: brand.blue, mid: brand.sky }))
+      addComponents(
+        heroSkyProperties(
+          { from: brand.blue, mid: brand.sky },
+          { from: brand.blue, mid: heroTones.horizon },
+        ),
+      )
     }),
   ],
   corePlugins: {

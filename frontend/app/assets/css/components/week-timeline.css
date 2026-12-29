@@ -8,7 +8,7 @@
 
     &::before {
       content: '';
-      @apply absolute bottom-0 top-0 w-0.5 bg-primary-300;
+      @apply absolute bottom-0 top-0 w-0.5 bg-primary-100;
       left: calc(var(--rail) - 1px);
     }
 
@@ -21,11 +21,6 @@
         @apply left-0 right-0 h-0.5 w-auto;
         top: calc(var(--rail) - 1px);
         bottom: auto;
-        background: linear-gradient(
-          90deg,
-          rgb(204 237 249 / 0.4) 0 22%,
-          theme(colors.brand.sky) 22% 100%
-        );
       }
     }
   }
@@ -56,7 +51,7 @@
   }
 
   .week-stop-node {
-    @apply absolute grid place-items-center rounded-full bg-primary-300 font-heading font-bold text-primary-500;
+    @apply absolute grid place-items-center rounded-full bg-primary-100 font-heading font-bold text-primary-500;
     width: var(--node);
     height: var(--node);
     top: -6px;
@@ -69,7 +64,7 @@
     }
 
     .is-start > & {
-      @apply border-2 border-dashed border-primary-100 bg-primary-500;
+      @apply border-3 border-primary-100 bg-primary-500;
       --start: 20px;
       width: var(--start);
       height: var(--start);

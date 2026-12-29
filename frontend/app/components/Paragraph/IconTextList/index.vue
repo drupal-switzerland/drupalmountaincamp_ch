@@ -105,7 +105,7 @@ const fieldClassList = computed(() => {
     return ['grid', 'gap-5', 'py-8', 'md:grid-cols-3']
   }
   if (display.value === 'infoCards') {
-    return ['grid', 'gap-5', 'py-8', 'md:grid-cols-2']
+    return ['grid', 'gap-x-8', 'gap-y-10', 'sm:grid-cols-2']
   }
   return ['grid-container', 'py-20']
 })

@@ -1,62 +1,68 @@
 <template>
   <footer class="z-10 mt-14">
-    <!-- Same on every page: the event call to action under a night sky, the
-         ridge, then every sponsor tier and the partners in the snow. -->
+    <!-- Same on every page: the invitation under a night sky, the ridge, then
+         every sponsor tier and the partners in the snow. -->
     <section
       :aria-labelledby="ctaTitleId"
-      class="brand-hero on-dark overflow-hidden text-white"
+      class="footer-sky on-dark overflow-hidden text-white"
     >
       <div
-        class="container relative !my-0 flex flex-col items-start gap-4 pt-14 md:pt-20"
+        class="container relative !my-0 flex flex-col items-start gap-5 pt-14 lg:pt-24"
       >
-        <BrandSparkles
-          class="pointer-events-none absolute right-outer top-14 hidden w-24 text-white md:top-20 md:block lg:w-28"
-        />
-        <p class="label">
-          {{ $texts('edition.label', '10th anniversary gathering') }}
-        </p>
-        <h2 :id="ctaTitleId" class="max-w-3xl text-4xl md:text-5xl">
+        <h2 :id="ctaTitleId" class="text-4xl md:text-5xl">
           {{ $texts('edition.title', 'Join us for our 6th edition') }}
         </h2>
-        <p class="text-lg text-primary-100 md:text-xl">
-          {{ $texts('edition.dates', 'March 2–4, 2027') }}
-          <span aria-hidden="true" class="mx-1">·</span>
-          {{ $texts('edition.venue', 'Davos Congress Centre, Switzerland') }}
+        <p class="max-w-[64ch] text-lg">
+          {{
+            $texts(
+              'edition.text',
+              'Curious about AI, data sovereignty or the open web? Join the talks, hands-on workshops, lightning talks and BoFs. Come with questions and leave with new ideas.',
+            )
+          }}
         </p>
-        <TicketsButton class="ticket-button mt-2">
+        <p class="text-lg font-bold">
+          {{ $texts('edition.dates', 'March 2–4, 2027') }},
+          {{ $texts('edition.venueShort', 'Davos Congress Centre') }}
+        </p>
+        <TicketsButton class="ticket-button">
           {{ $texts('edition.tickets', 'Get tickets') }}
-          <span aria-hidden="true">→</span>
         </TicketsButton>
       </div>
-      <BrandRidge class="mt-8 xs:mt-0" />
+      <BrandRidge mirrored class="footer-ridge" />
     </section>
-    <div class="bg-primary-100">
+    <div class="bg-primary-100 text-primary-500">
       <Container
-        class="relative !my-0 flex flex-col gap-8 pb-14 pt-2 xs:-mt-10"
+        class="relative !my-0 flex flex-col gap-7 pb-16 pt-3 xs:-mt-10"
       >
-        <section :aria-labelledby="sponsorsTitleId" class="flex flex-col gap-5">
+        <section
+          :aria-labelledby="sponsorsTitleId"
+          class="flex flex-col gap-6 sm:gap-8"
+        >
           <div
-            class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
+            class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2"
           >
-            <h2 :id="sponsorsTitleId" class="label">
+            <h2 :id="sponsorsTitleId" class="text-4xl md:text-5xl">
               {{ $texts('sponsors.label', 'Sponsors 2027') }}
             </h2>
-            <VuepalLink :to="SPONSORSHIP_PATH" class="link font-bold">
+            <VuepalLink :to="SPONSORSHIP_PATH" class="home-link">
               {{ $texts('sponsors.cta', 'Become a sponsor') }}
             </VuepalLink>
           </div>
           <div
             v-for="tier in sponsorTiers"
             :key="tier.key"
-            class="flex flex-col gap-2"
+            class="flex flex-col gap-3"
           >
-            <h3 class="label text-primary-500">{{ tier.label }}</h3>
-            <ul class="flex flex-wrap items-center gap-4">
+            <h3 class="text-center text-lg">{{ tier.label }}</h3>
+            <ul
+              class="sponsor-row"
+              :class="`is-${tier.key}`"
+              :style="{ '--per-row': tier.perRow }"
+            >
               <li v-for="sponsor in tier.sponsors" :key="sponsor.uuid">
                 <SponsorTile
                   :sponsor
                   :box="tier.box"
-                  :tile-class="tier.tileClass"
                   :described-by="newTabHintId"
                 />
               </li>
@@ -66,7 +72,7 @@
         <section
           v-if="partnerGroups.length"
           aria-labelledby="footer-partners-title"
-          class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-t border-primary-500 pt-7"
+          class="mt-3 flex flex-wrap items-start justify-between gap-x-12 gap-y-7 border-t border-primary-500 pt-7"
         >
           <h2 id="footer-partners-title" class="sr-only">
             {{ $texts('partners.title', 'Partners') }}
@@ -74,15 +80,14 @@
           <div
             v-for="group in partnerGroups"
             :key="group.key"
-            class="flex flex-col gap-3"
+            class="flex w-full flex-col gap-3 sm:w-auto"
           >
-            <h3 class="label">{{ group.label }}</h3>
-            <ul class="flex flex-wrap items-center gap-4">
+            <h3 class="text-lg">{{ group.label }}</h3>
+            <ul class="partner-row">
               <li v-for="sponsor in group.sponsors" :key="sponsor.uuid">
                 <SponsorTile
                   :sponsor
-                  :box="LOGO_BOXES.standard"
-                  :tile-class="STANDARD_TILE"
+                  :box="LOGO_BOXES.footerPartner"
                   :described-by="newTabHintId"
                 />
               </li>
@@ -92,32 +97,27 @@
       </Container>
     </div>
     <div class="on-dark bg-primary-500 text-white">
-      <Container class="flex flex-col gap-4 py-9">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <p class="font-heading text-xl font-bold uppercase tracking-wide">
-            Mountain Camp <span class="text-primary-300">2027</span>
-          </p>
-          <nav
-            v-if="footerLinks.length"
-            :aria-label="$texts('footer.navigation', 'Footer')"
-          >
-            <ul class="flex flex-wrap gap-x-5 gap-y-1">
-              <li v-for="(link, i) in footerLinks" :key="`footer_${i}`">
-                <VuepalLink
-                  :to="link.path"
-                  :target="link.target"
-                  class="inline-block py-3 underline-offset-4 hover:underline"
-                >
-                  {{ link.label }}
-                  <span v-if="opensNewTab(link.target)" class="sr-only">
-                    ({{ $texts('newTabHint', 'opens in a new tab') }})
-                  </span>
-                </VuepalLink>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        <p class="text-sm text-primary-100">{{ copyright }}</p>
+      <Container class="!my-0 flex flex-col gap-4 py-9">
+        <nav
+          v-if="footerLinks.length"
+          :aria-label="$texts('footer.navigation', 'Footer')"
+        >
+          <ul class="flex flex-wrap gap-x-6 gap-y-1">
+            <li v-for="(link, i) in footerLinks" :key="`footer_${i}`">
+              <VuepalLink
+                :to="link.path"
+                :target="link.target"
+                class="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 hover:decoration-[3px]"
+              >
+                {{ link.label }}
+                <span v-if="opensNewTab(link.target)" class="sr-only">
+                  ({{ $texts('newTabHint', 'opens in a new tab') }})
+                </span>
+              </VuepalLink>
+            </li>
+          </ul>
+        </nav>
+        <p>{{ copyright }}</p>
       </Container>
     </div>
     <span :id="newTabHintId" hidden>
@@ -129,7 +129,12 @@
 <script lang="ts" setup>
 import type { NodeSponsorFragment } from '#graphql-operations'
 import { defaultLinkTarget, opensNewTab } from '~/helpers/navigation'
-import { LOGO_BOXES, SPONSORSHIP_PATH, SPONSOR_YEAR } from '~/helpers/sponsors'
+import {
+  LOGO_BOXES,
+  SPONSORSHIP_PATH,
+  SPONSOR_YEAR,
+  tilesPerRow,
+} from '~/helpers/sponsors'
 
 const { $texts } = useEasyTexts()
 const data = await useInitData()
@@ -148,37 +153,42 @@ const sponsorsTitleId = useId()
 const ctaTitleId = useId()
 const { currentByTier } = await useCurrentSponsors()
 
-const STANDARD_TILE = 'w-[200px]'
-
-// The paid tiers as one panel, each a size smaller; Silver tiles match the partner tiles.
+// Every paid tier has its own centred rows, with smaller tiles from tier to tier.
 const sponsorTiers = computed(() =>
   [
     {
       key: 'platinum',
       label: $texts('sponsors.platinum', 'Platinum'),
-      box: LOGO_BOXES.large,
-      tileClass: 'w-[280px]',
+      box: LOGO_BOXES.footerPlatinum,
+      range: { min: 2, max: 3 },
     },
     {
       key: 'gold',
       label: $texts('sponsors.gold', 'Gold'),
-      box: LOGO_BOXES.medium,
-      tileClass: 'w-[240px]',
+      box: LOGO_BOXES.footerGold,
+      range: { min: 2, max: 3 },
     },
     {
       key: 'silver',
       label: $texts('sponsors.silver', 'Silver'),
-      box: LOGO_BOXES.standard,
-      tileClass: STANDARD_TILE,
+      box: LOGO_BOXES.footerStandard,
+      range: { min: 3, max: 5 },
     },
     {
       key: 'bronze',
       label: $texts('sponsors.bronze', 'Bronze'),
-      box: LOGO_BOXES.small,
-      tileClass: 'w-[160px]',
+      box: LOGO_BOXES.footerStandard,
+      range: { min: 4, max: 6 },
     },
   ]
-    .map((tier) => ({ ...tier, sponsors: currentByTier.value[tier.key] ?? [] }))
+    .map((tier) => {
+      const sponsors = currentByTier.value[tier.key] ?? []
+      return {
+        ...tier,
+        sponsors,
+        perRow: tilesPerRow(sponsors.length, tier.range),
+      }
+    })
     .filter((tier) => tier.sponsors.length),
 )
 

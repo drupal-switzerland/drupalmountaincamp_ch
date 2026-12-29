@@ -52,20 +52,23 @@ describe('footer sponsors', () => {
     expect(wrapper.text()).toContain('Sponsor bronze')
   })
 
-  it('gives each tier a fixed size, smaller than the tier above', async () => {
+  it('gives each tier its own row, with fewer and larger tiles further up', async () => {
     const wrapper = await mountSuspended(PageFooter)
-    const sizes = TIERS.map((tier) => {
-      const tile = wrapper.find(`a[href="https://${tier}.example.org/"]`)
-      return [
-        tile.classes().find((c) => c.startsWith('w-[')),
-        tile.attributes('style'),
-      ]
-    })
-    expect(sizes).toEqual([
-      ['w-[280px]', 'height: 144px;'],
-      ['w-[240px]', 'height: 124px;'],
-      ['w-[200px]', 'height: 102px;'],
-      ['w-[160px]', 'height: 96px;'],
+    const rows = wrapper.findAll('.sponsor-row')
+
+    expect(rows.map((row) => row.classes())).toEqual(
+      TIERS.map((tier) => ['sponsor-row', `is-${tier}`]),
+    )
+    expect(rows.map((row) => row.attributes('style'))).toEqual([
+      '--per-row: 2;',
+      '--per-row: 2;',
+      '--per-row: 3;',
+      '--per-row: 4;',
     ])
+    expect(rows.map((row) => row.get('a').attributes('style'))).toEqual(
+      [176, 160, 112, 112].map(
+        (height) => `height: var(--tile-height, ${height}px);`,
+      ),
+    )
   })
 })

@@ -128,10 +128,10 @@
 
   /* Shared horizon (helpers/heroSky): navy behind the label, title and theme, blue
      rising behind the lead, sky behind the ridge. Plain navy, not .brand-hero's
-     diagonal, because the sky-coloured year only reaches 4.5:1 on navy. */
+     diagonal, because the year in the title fails 4.5:1 on blue. */
   .home-hero {
     --sky-from: theme(colors.brand.blue);
-    --sky-mid: theme(colors.brand.sky);
+    --sky-mid: theme(colors.brand.horizon);
     --home-hero-rise: 10rem;
     /* The ridge's height (set in tailwind.config from helpers/ridge) and how
        far it reaches up over the text. */
@@ -208,6 +208,11 @@
     @apply mx-[0.375rem];
   }
 
+  /* Navy behind the label: white on the rising blue alone stays below 7:1. */
+  .ck-content.home-hero-lead a.button.is-outline:not(:hover) {
+    background-color: theme(colors.brand.navy / 45%);
+  }
+
   /* Both layers sit under the ridge and the text, in the box under the theme
      line, so the blue starts there however the title wraps. */
   .home-hero-rise,
@@ -268,16 +273,12 @@
     @apply text-primary-100;
   }
 
-  /* The one oversized call to action: Get tickets in the hero bar and footer. */
+  /* Get tickets in the hero bar and the footer. */
   .ticket-button {
-    @apply inline-flex min-h-14 items-center justify-center gap-[10px] rounded-full bg-primary-500 px-9 text-lg font-bold text-white transition-colors duration-250 hover:bg-primary-400 motion-reduce:transition-none;
-    box-shadow:
-      0 0 0 5px rgb(0 156 222 / 0.35),
-      0 12px 24px -12px rgb(18 40 95 / 0.6);
+    @apply inline-flex min-h-[50px] items-center justify-center rounded-full bg-primary-500 px-7 text-lg font-bold text-white transition-colors duration-250 hover:bg-primary-700 motion-reduce:transition-none;
 
     .on-dark & {
       @apply bg-white text-primary-500 hover:bg-primary-100;
-      box-shadow: 0 0 0 5px rgb(0 156 222 / 0.45);
     }
   }
 
@@ -301,11 +302,7 @@
 
   /* Text paragraph "Theme band, full width": the conference theme as a statement. */
   .theme-band {
-    background: linear-gradient(
-      110deg,
-      theme(colors.brand.ice),
-      theme(colors.brand.lilac)
-    );
+    @apply bg-primary-100;
 
     .ck-content h2 {
       @apply text-4xl leading-none md:text-6xl lg:text-7xl xl:text-8xl;
@@ -315,24 +312,10 @@
       @apply text-primary-500;
     }
 
-    /* Sky and blue fail on lilac; navy is the only text colour here. */
     .ck-content .highlight,
     .ck-content a:not(.button) {
       @apply text-primary-500;
     }
-  }
-
-  /* The snow carries on: the hero bar's ice continues behind the first
-     homepage blocks and fades to white, instead of a hard cut after the hero. */
-  .home-blocks {
-    /* Keeps the first block's top margin inside, so no white gap shows. */
-    display: flow-root;
-    background: linear-gradient(
-        theme(colors.brand.ice) 0,
-        theme(colors.brand.tint) 360px,
-        theme(colors.white) 640px
-      )
-      no-repeat;
   }
 
   /* Ice with 3% sky: where the inner-page hero's sky ends, behind its ridge
@@ -362,7 +345,14 @@
   :has(
       > main
         :is(.home-blocks, .snow-blocks)
-        > :is(.week-band, .news-band, .theme-band, .navy-band):last-child
+        > :is(
+          .week-band,
+          .news-band,
+          .theme-band,
+          .navy-band,
+          .keynotes,
+          .agentic-camp
+        ):last-child
     )
     + footer {
     margin-top: 0;
@@ -370,8 +360,8 @@
 
   /* Homepage sponsor card across the edge of the band above it. It only
      overlaps the bands listed here, by less than their smallest bottom
-     padding, so it never covers content: week timeline and news 64px (96px
-     from lg), theme band 72px (112px), navy text band 64px. After any other
+     padding, so it never covers content: week timeline 64px (96px from lg),
+     news 56px (80px), theme band 72px (112px), navy text band 64px. After any other
      block, or as the first block, it sits in the normal flow. */
   .sponsor-overlap {
     --sponsor-overlap: 48px;

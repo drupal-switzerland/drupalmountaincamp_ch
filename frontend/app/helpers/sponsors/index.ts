@@ -24,12 +24,41 @@ export const LOGO_BOXES = {
   pillGold: { maxWidth: 210, height: 138 },
   pillSilver: { maxWidth: 180, height: 124 },
   pillSmall: { maxWidth: 120, height: 104 },
-  // Footer tiles: 280, 240, 200, 160 wide.
-  large: { maxWidth: 248, height: 144 },
-  medium: { maxWidth: 208, height: 124 },
-  standard: { maxWidth: 168, height: 102 },
-  small: { maxWidth: 128, height: 96 },
+  // Footer: rows of equal tiles, so the row sets the width of a tile.
+  footerPlatinum: { maxWidth: 300, height: 176 },
+  footerGold: { maxWidth: 260, height: 160 },
+  footerStandard: { maxWidth: 200, height: 112 },
+  footerPartner: { maxWidth: 144, height: 90 },
 } satisfies Record<string, LogoBox>
+
+/**
+ * Tiles per row for a footer tier: rows of nearly the same length, never more
+ * than `max` in one. A tier with few sponsors keeps the tile width of `min`.
+ */
+export function tilesPerRow(
+  count: number,
+  { min, max }: { min: number; max: number },
+): number {
+  const rows = Math.max(1, Math.ceil(count / max))
+  return Math.max(min, Math.ceil(count / rows))
+}
+
+/**
+ * A logo that is its own tile: the full tile height at the logo's own shape,
+ * or less when that would be wider than the tiles next to it.
+ */
+export function bareTileStyle(
+  tileWidth: number,
+  height: number,
+  logo: { width: number; height: number } | null,
+) {
+  const { width: w, height: h } = logo ?? { width: tileWidth, height }
+  return {
+    width: `min(${tileWidth}px, calc(var(--tile-height, ${height}px) * ${(w / h).toFixed(3)}))`,
+    maxWidth: '100%',
+    aspectRatio: `${w} / ${h}`,
+  }
+}
 
 type Derivative = { urlPath?: string | null; width?: number | null }
 

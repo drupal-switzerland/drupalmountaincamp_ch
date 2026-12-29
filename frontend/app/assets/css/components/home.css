@@ -1,0 +1,193 @@
+/* Homepage sections, and the footer that ends every page. */
+@layer components {
+  /* The snow carries on: the hero bar's ice continues behind the first
+     homepage blocks and fades to white, instead of a hard cut after the hero. */
+  .home-blocks {
+    --home-section: clamp(theme(spacing.12), 6vw, 88px);
+    /* Keeps the first block's top margin inside, so no white gap shows. */
+    display: flow-root;
+    background: linear-gradient(
+        theme(colors.brand.ice) 0,
+        theme(colors.brand.tint) 360px,
+        theme(colors.white) 640px
+      )
+      no-repeat;
+
+    h2,
+    .ck-content h2 {
+      font-size: clamp(2.125rem, 1.5rem + 1.9vw, 3rem);
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    .keynotes h2 {
+      @apply text-2xl;
+    }
+
+    .theme-band .ck-content h2 {
+      @apply text-4xl leading-none md:text-6xl lg:text-7xl xl:text-8xl;
+    }
+
+    > :not(.on-dark) .label,
+    > :not(.on-dark) .ck-content a:not(.button) {
+      @apply text-primary-500;
+    }
+  }
+
+  /* The first block, text beside a photo, stays on the ice of the hero bar.
+     The shadow paints the ice out to both edges of the page. */
+  .home-blocks > .container:first-child {
+    @apply my-0 bg-primary-100;
+    padding-block: var(--home-section);
+    box-shadow: 0 0 0 100vmax theme(colors.brand.ice);
+    clip-path: inset(0 -100vmax);
+
+    > .grid {
+      @apply md:items-center;
+    }
+
+    img {
+      @apply rounded-xl;
+    }
+  }
+
+  /* Blocks without a colour of their own keep their distance to a band. */
+  .home-blocks
+    > :is(
+      .week-band,
+      .news-band,
+      .theme-band,
+      .navy-band,
+      .keynotes,
+      .agentic-camp
+    )
+    + :not(
+      .week-band,
+      .news-band,
+      .theme-band,
+      .navy-band,
+      .keynotes,
+      .agentic-camp,
+      .sponsor-overlap
+    ) {
+    padding-top: calc(var(--home-section) - theme(spacing.8));
+  }
+
+  .home-blocks > :is(.keynotes, .agentic-camp) + .sponsor-overlap {
+    padding-top: var(--home-section);
+  }
+
+  .home-blocks > .grid-container:has(+ .news-band) {
+    padding-bottom: calc(var(--home-section) - theme(spacing.8));
+  }
+
+  /* The program and its speakers are one navy section. */
+  .week-band:has(+ .keynotes) {
+    padding-bottom: 0;
+  }
+
+  .home-fact {
+    @apply font-heading text-xl font-medium leading-tight md:text-2xl;
+  }
+
+  .home-link {
+    @apply inline-flex min-h-11 items-center font-bold underline underline-offset-4 hover:decoration-[3px];
+  }
+
+  /* From sm the peaks rise beside the text; the empty sky of the drawing lies
+     over it. */
+  .agentic-scene {
+    @apply mt-8 sm:mt-[-4vw] md:mt-[clamp(-230px,-14.5vw,-20px)];
+  }
+
+  .footer-sky {
+    background: linear-gradient(
+      theme(colors.brand.navy) 45%,
+      theme(colors.brand.blue) 88%
+    );
+  }
+
+  .footer-ridge {
+    @apply mt-8 xs:mt-[max(-190px,-12vw)];
+  }
+
+  /* A tier's tiles share the row's width and stand centred, also in a row that
+     is not full. */
+  .sponsor-row {
+    --row-gap: theme(spacing.3);
+    --columns: 2;
+    @apply flex flex-wrap justify-center;
+    gap: var(--row-gap);
+
+    > li {
+      width: calc(
+        (100% - (var(--columns) - 1) * var(--row-gap)) / var(--columns)
+      );
+    }
+
+    @screen sm {
+      --row-gap: theme(spacing.5);
+      --columns: var(--per-row);
+
+      &.is-bronze {
+        --columns: min(var(--per-row), 4);
+      }
+    }
+
+    @screen lg {
+      &.is-bronze {
+        --columns: var(--per-row);
+      }
+    }
+  }
+
+  .partner-row {
+    @apply grid grid-cols-2 gap-3 sm:flex sm:flex-wrap;
+
+    > li {
+      @apply sm:w-[176px];
+    }
+
+    /* A logo without a tile starts at the left edge of its heading. */
+    > li > * {
+      @apply mx-0;
+    }
+  }
+
+  /* A homepage news card: the picture beside the text on phones, above it from
+     sm up. */
+  .news-card {
+    @apply grid grid-cols-[40%_1fr] rounded-xl bg-white sm:flex sm:flex-col;
+    box-shadow: 0 1px 3px theme(colors.brand.navy / 16%);
+
+    figure,
+    figure > div,
+    img {
+      @apply h-full;
+    }
+
+    img {
+      @apply object-cover object-top;
+      min-height: 148px;
+    }
+
+    @screen sm {
+      figure,
+      figure > div,
+      img {
+        @apply h-auto;
+      }
+    }
+  }
+
+  /* Lower tiles on phones, where two share a row. */
+  @media (max-width: calc(theme('screens.sm') - 0.02px)) {
+    .sponsor-row {
+      --tile-height: 92px;
+
+      &:is(.is-platinum, .is-gold) {
+        --tile-height: 112px;
+      }
+    }
+  }
+}
