@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { brand, colors } from '../../tailwind.config'
+import { brand, colors, heroTones } from '../../tailwind.config'
 import {
   RIDGE_DEEPEST_VALLEY,
   RIDGE_NARROW_VW,
@@ -51,6 +51,7 @@ const hasNoKink = (f: Curve) =>
   maxSlopeChange(f, STEP / 2) < KINK_RATIO * maxSlopeChange(f, STEP)
 
 const AA_TEXT = 4.5
+const AAA_TEXT = 7
 const AA_NON_TEXT = 3
 const WHITE = '#FFFFFF'
 
@@ -237,7 +238,8 @@ describe('homepage horizon', () => {
 })
 
 const COLOURS = { from: brand.blue, mid: brand.sky }
-const PROPERTIES = heroSkyProperties(COLOURS)
+const HOME_COLOURS = { from: brand.blue, mid: heroTones.horizon }
+const PROPERTIES = heroSkyProperties(COLOURS, HOME_COLOURS)
 const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8')
 const BRAND_CSS = read('app/assets/css/components/brand.css')
 const CK_CONTENT_CSS = read('app/assets/css/components/ck-content.css')
@@ -249,8 +251,8 @@ const STYLES = [BRAND_CSS, PAGE_HERO].join('\n')
 describe('fallback gradients without oklch', () => {
   it.each([
     ['inner page', heroSkyFallbackGradient(COLOURS)],
-    ['homepage rise', homeRiseFallbackGradient(COLOURS)],
-    ['homepage horizon', homeHorizonFallbackGradient(COLOURS)],
+    ['homepage rise', homeRiseFallbackGradient(HOME_COLOURS)],
+    ['homepage horizon', homeHorizonFallbackGradient(HOME_COLOURS)],
   ])('%s uses only syntax old browsers know', (_name, gradient) => {
     expect(gradient).not.toContain('oklch')
     expect(gradient).not.toContain('color-mix')
@@ -275,17 +277,17 @@ describe('fallback gradients without oklch', () => {
   })
 
   it('homepage: the same ends as the oklch layers', () => {
-    const rise = homeRiseFallbackGradient(COLOURS)
-    const horizon = homeHorizonFallbackGradient(COLOURS)
+    const rise = homeRiseFallbackGradient(HOME_COLOURS)
+    const horizon = homeHorizonFallbackGradient(HOME_COLOURS)
 
     expect(rise).toContain('#006AA900 calc(var(--home-hero-rise) * 0.0000)')
     expect(
       rise.endsWith('#006AA9FF calc(var(--home-hero-rise) * 1.0000))'),
     ).toBe(true)
-    expect(horizon).toContain('#009CDE00 calc(')
+    expect(horizon).toContain('#0077B800 calc(')
     expect(
       horizon.endsWith(
-        '#009CDEFF calc((var(--home-hero-horizon) - var(--home-hero-valley)) * 1.0000))',
+        '#0077B8FF calc((var(--home-hero-horizon) - var(--home-hero-valley)) * 1.0000))',
       ),
     ).toBe(true)
   })
@@ -304,7 +306,7 @@ describe('custom properties between tailwind.config and the stylesheets', () => 
 
   it('writes them through the plugin', () => {
     expect(TAILWIND_CONFIG).toMatch(
-      /addComponents\(heroSkyProperties\(\{ from: brand\.blue, mid: brand\.sky \}\)\)/,
+      /heroSkyProperties\(\s*\{ from: brand\.blue, mid: brand\.sky \},\s*\{ from: brand\.blue, mid: heroTones\.horizon \},\s*\)/,
     )
   })
 
@@ -345,6 +347,7 @@ describe('custom properties between tailwind.config and the stylesheets', () => 
 const TEXT_COLOURS: Record<string, string> = {
   'text-white': WHITE,
   'text-primary-100': colors.primary[100],
+  'text-primary-200': colors.primary[200],
   'text-primary-300': colors.primary[300],
   'text-primary-400': colors.primary[400],
   'text-primary-500': colors.primary[500],
@@ -365,7 +368,7 @@ function themeColour(source: string, anchor: string): string {
   expect(from, `"${anchor}" not found`).toBeGreaterThanOrEqual(0)
   const match = source.slice(from).match(/theme\(colors\.brand\.(\w+)\)/)
   expect(match, `no brand colour after "${anchor}"`).not.toBeNull()
-  return brand[match![1] as keyof typeof brand]
+  return colors.brand[match![1] as keyof typeof colors.brand]
 }
 
 describe('homepage hero text on what the layers put behind it', () => {
@@ -376,10 +379,7 @@ describe('homepage hero text on what the layers put behind it', () => {
   const riseColour = themeColour(BRAND_CSS, '  .home-hero {\n    --sky-from:')
   const skyColour = themeColour(BRAND_CSS, '    --sky-mid:')
   const year = textColourAfter(HOME_HERO, 'v-if="titleParts.year"')
-  const badgeLabel = textColourAfter(
-    BRAND_CSS,
-    '  .label {\n    @apply text-sm font-bold uppercase tracking-[0.08em] text-primary-400;\n\n    .on-dark\n',
-  )
+  const badge = textColourAfter(HOME_HERO, '<p class="text-xl')
   const highlight = textColourAfter(
     BRAND_CSS,
     '.on-dark\n    .ck-content.home-hero-lead\n    .highlight:not(',
@@ -393,15 +393,15 @@ describe('homepage hero text on what the layers put behind it', () => {
   it('reads the colours the hero really uses', () => {
     expect(heroBase).toBe(brand.navy)
     expect(riseColour).toBe(brand.blue)
-    expect(skyColour).toBe(brand.sky)
+    expect(skyColour).toBe(heroTones.horizon)
     expect(HOME_HERO).toMatch(/class="on-dark home-hero\b/)
   })
 
   // Navy behind the badge and title; up to full blue behind the lead and
   // buttons; sky only below them, where the buttons' focus ring ends.
   it.each([
-    ['year in the title on the hero base', year, heroBase, AA_TEXT],
-    ['badge label on the hero base', badgeLabel, heroBase, AA_TEXT],
+    ['year in the title on the hero base', year, heroBase, AAA_TEXT],
+    ['badge on the hero base', badge, heroBase, AAA_TEXT],
     ['lead text on the full rise', WHITE, riseColour, AA_TEXT],
     ['highlight in the lead on the full rise', highlight, riseColour, AA_TEXT],
     ['highlight in the lead on the hero base', highlight, heroBase, AA_TEXT],
@@ -419,7 +419,7 @@ describe('homepage hero text on what the layers put behind it', () => {
       AA_NON_TEXT,
     ],
     ['focus ring on the sky', WHITE, skyColour, AA_NON_TEXT],
-  ])('%s meets WCAG AA', (_label, foreground, background, min) => {
+  ])('%s has enough contrast', (_label, foreground, background, min) => {
     expect(contrast(foreground, background)).toBeGreaterThanOrEqual(min)
   })
 
@@ -429,9 +429,8 @@ describe('homepage hero text on what the layers put behind it', () => {
     )
   })
 
-  it('rejects the text colours on what the layers keep away from them', () => {
+  it('rejects the year on the blue the layers keep away from it', () => {
     expect(contrast(year, riseColour)).toBeLessThan(AA_TEXT)
-    expect(contrast(WHITE, skyColour)).toBeLessThan(AA_TEXT)
   })
 
   it('keeps the sky clear of the buttons by their focus ring', () => {

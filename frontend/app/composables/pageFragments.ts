@@ -4,5 +4,7 @@ import type { BlokkliFragmentName } from '#blokkli-build/definitions'
 export const PAGE_FRAGMENTS: BlokkliFragmentName[] = [
   'latest_news',
   'sponsors',
+  'keynotes',
+  'agentic_camp',
   'date_banner_2027',
 ]

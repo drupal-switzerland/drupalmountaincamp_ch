@@ -236,18 +236,18 @@ export function homeHorizonFallbackGradient({ mid }: SkyColours): string {
  * declared on the hero itself: the gradients refer to --sky-from, --sky-mid
  * and --sky-to, which resolve where they are declared.
  */
-export function heroSkyProperties(colours: SkyColours) {
+export function heroSkyProperties(inner: SkyColours, home: SkyColours) {
   return {
     '.page-hero': {
       '--page-hero-sky': heroSkyGradient(),
-      '--page-hero-sky-fallback': heroSkyFallbackGradient(colours),
+      '--page-hero-sky-fallback': heroSkyFallbackGradient(inner),
       '--page-hero-rise': String(SKY_RISE_RATIO),
     },
     '.home-hero': {
       '--home-hero-rise-sky': homeRiseGradient(),
-      '--home-hero-rise-sky-fallback': homeRiseFallbackGradient(colours),
+      '--home-hero-rise-sky-fallback': homeRiseFallbackGradient(home),
       '--home-hero-horizon-sky': homeHorizonGradient(),
-      '--home-hero-horizon-sky-fallback': homeHorizonFallbackGradient(colours),
+      '--home-hero-horizon-sky-fallback': homeHorizonFallbackGradient(home),
       '--home-hero-valley': `${(HOME_VALLEY_RATIO * 100).toFixed(2)}vw`,
     },
   }

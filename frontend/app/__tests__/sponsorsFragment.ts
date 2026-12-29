@@ -63,7 +63,7 @@ describe('sponsors fragment', () => {
     expect(spot.classes()).toContain(`h-[${LOGO_BOXES.card.height}px]`)
     expect(
       wrapper.get('a[href="https://sponsor-0.example"]').attributes('style'),
-    ).toContain(`height: ${LOGO_BOXES.card.height}px`)
+    ).toContain(`height: var(--tile-height, ${LOGO_BOXES.card.height}px)`)
   })
 
   it('shows only platinum sponsors', async () => {

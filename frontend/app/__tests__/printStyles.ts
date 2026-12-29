@@ -14,7 +14,7 @@ const DARK_SECTIONS = [
   ['page header', 'app/components/PageHeader/index.vue', 'bg-primary-500'],
   ['inner-page hero', 'app/components/PageHero/index.vue', 'brand-hero'],
   ['homepage hero', 'app/components/HomeHero/index.vue', 'home-hero'],
-  ['footer', 'app/components/PageFooter/index.vue', 'brand-hero'],
+  ['footer', 'app/components/PageFooter/index.vue', 'footer-sky'],
   [
     'footer bottom bar',
     'app/components/PageFooter/index.vue',
@@ -25,6 +25,11 @@ const DARK_SECTIONS = [
     'week timeline band',
     'app/components/Paragraph/IconTextList/index.vue',
     'week-band',
+  ],
+  [
+    'keynote section',
+    'app/components/Paragraph/BlokkliFragment/Keynotes/index.vue',
+    'bg-primary-500',
   ],
   [
     'day card header',

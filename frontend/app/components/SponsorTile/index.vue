@@ -43,7 +43,7 @@
 
 <script lang="ts" setup>
 import type { NodeSponsorFragment } from '#graphql-operations'
-import { type LogoBox, logoSrcset } from '~/helpers/sponsors'
+import { type LogoBox, bareTileStyle, logoSrcset } from '~/helpers/sponsors'
 import { toDrupalFilePath } from '~/helpers/drupalFiles'
 
 const props = defineProps<{
@@ -120,13 +120,14 @@ const icon = computed(() => {
   return entity && 'svg' in entity ? entity : null
 })
 
-// Every logo tile of a tier is the same height. A name without a logo may grow
-// its tile, so enlarged text is never cut off.
+// Every logo tile of a tier is the same height; a stylesheet can change it with
+// --tile-height. A name without a logo may grow its tile, so enlarged text is
+// never cut off.
 const tileStyle = computed(() => {
   if (isBare.value) {
     return bareStyle.value
   }
-  const height = `${props.box.height}px`
+  const height = `var(--tile-height, ${props.box.height}px)`
   return image.value || icon.value ? { height } : { minHeight: height }
 })
 
@@ -137,25 +138,18 @@ const intrinsicSize = computed(() => {
     : null
 })
 
-// The full tile height at the logo's own shape, or less when that would be
-// wider than the tiles next to it.
-const bareStyle = computed(() => {
-  const { maxWidth, height } = props.box
-  const tileWidth =
-    maxWidth + (props.pill ? PILL_SIDE_PADDING : TILE_SIDE_PADDING)
-  const size = intrinsicSize.value ?? { width: tileWidth, height }
-  const ratio = size.width / size.height
-  return {
-    width: `${Math.min(tileWidth, Math.round(height * ratio))}px`,
-    maxWidth: '100%',
-    aspectRatio: `${size.width} / ${size.height}`,
-  }
-})
+const bareTileWidth = computed(
+  () =>
+    props.box.maxWidth + (props.pill ? PILL_SIDE_PADDING : TILE_SIDE_PADDING),
+)
+const bareStyle = computed(() =>
+  bareTileStyle(bareTileWidth.value, props.box.height, intrinsicSize.value),
+)
 
 // Keeps a logo small in a tile that stretches with its column.
 const maxLogoWidth = computed(() => {
   if (isBare.value) {
-    return bareStyle.value.width
+    return `${bareTileWidth.value}px`
   }
   const extra = fillsTile.value ? TILE_SIDE_PADDING : 0
   return `${props.box.maxWidth + extra}px`

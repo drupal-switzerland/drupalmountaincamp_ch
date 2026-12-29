@@ -8,6 +8,7 @@ import { brand, colors } from '../../tailwind.config'
 
 const WHITE = '#FFFFFF'
 const AA_TEXT = 4.5
+const AAA_TEXT = 7
 const AA_LARGE_TEXT = 3
 const AA_NON_TEXT = 3
 
@@ -56,7 +57,8 @@ function flatRules(name: string): FlatRule[] {
 
 const CK_CONTENT = flatRules('ck-content.css')
 const BRAND = flatRules('brand.css')
-const ALL = [...CK_CONTENT, ...BRAND]
+const HOME = flatRules('home.css')
+const ALL = [...CK_CONTENT, ...BRAND, ...HOME]
 
 function bodyOf(rules: FlatRule[], selector: string): string {
   const rule = rules.find((candidate) => candidate.selector === selector)
@@ -90,6 +92,18 @@ function outlineColour(body: string): string {
 
 const notIn = (...lists: string[]) => `:not( :where( ${lists.join(', ')} ) )`
 const squash = (selector: string) => selector.replace(/\s+/g, '')
+
+describe('homepage links', () => {
+  it('are navy, which reaches 7:1 on every light section', () => {
+    const link = textColour(
+      bodyOf(HOME, '.home-blocks > :not(.on-dark) .ck-content a:not(.button)'),
+    )
+
+    for (const background of [brand.ice, brand.tint, WHITE]) {
+      expect(contrast(link, background)).toBeGreaterThanOrEqual(AAA_TEXT)
+    }
+  })
+})
 
 describe('theme card (ice to lilac)', () => {
   it('rejects the link colour on its lilac end', () => {
@@ -154,7 +168,7 @@ describe("a table's white panel on a dark section", () => {
   ]
   const darkRules = ALL.filter(
     (rule) =>
-      rule.selector.includes('.on-dark') &&
+      rule.selector.replace(':not(.on-dark)', '').includes('.on-dark') &&
       !NOT_RICH_TEXT.includes(rule.selector) &&
       !PANEL_RULES.includes(rule.selector),
   )

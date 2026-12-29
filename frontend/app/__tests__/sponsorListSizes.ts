@@ -40,11 +40,11 @@ describe('sponsor list panels', () => {
       ]
     })
     expect(sizes).toEqual([
-      ['w-[320px]', 'height: 160px;'],
-      ['w-[280px]', 'height: 138px;'],
-      ['w-[250px]', 'height: 124px;'],
-      ['w-[190px]', 'height: 104px;'],
-      ['w-[190px]', 'height: 104px;'],
+      ['w-[320px]', 'height: var(--tile-height, 160px);'],
+      ['w-[280px]', 'height: var(--tile-height, 138px);'],
+      ['w-[250px]', 'height: var(--tile-height, 124px);'],
+      ['w-[190px]', 'height: var(--tile-height, 104px);'],
+      ['w-[190px]', 'height: var(--tile-height, 104px);'],
     ])
   })
 
