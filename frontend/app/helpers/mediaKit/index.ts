@@ -82,6 +82,22 @@ export const LOGOS: KitItem[] = [
 
 export const PICTURES: KitItem[] = [
   {
+    title: 'Header for X, Bluesky and Mastodon',
+    text: 'For the top of a profile. The words stay clear of the profile picture and of the edges that the networks cut.',
+    preview: 'previews/mountain-camp-social-header.webp',
+    alt: 'Open Source on top of the world. March 2-4, 2027, Davos. A pale blue mountain ridge with white snow caps under a navy sky.',
+    width: 1500,
+    height: 500,
+    background: 'flush',
+    wide: true,
+    files: [
+      {
+        file: 'mountain-camp-social-header.png',
+        label: 'PNG, 1500 x 500',
+      },
+    ],
+  },
+  {
     title: 'Page cover',
     text: 'For the top of a LinkedIn page. The text sits right of the middle, clear of the page logo on wide screens and on phones.',
     preview: 'previews/mountain-camp-linkedin-page-cover.webp',
@@ -98,32 +114,31 @@ export const PICTURES: KitItem[] = [
     ],
   },
   {
-    title: 'Event cover',
-    text: 'For a LinkedIn event.',
-    preview: 'previews/mountain-camp-linkedin-event-cover.webp',
-    alt: 'Mountain Camp logo. Open Source on top of the world. March 2-4, 2027, Davos. A white mountain ridge under a blue sky.',
-    width: 3552,
-    height: 888,
-    background: 'flush',
-    wide: true,
-    files: [
-      {
-        file: 'mountain-camp-linkedin-event-cover.png',
-        label: 'PNG, 3552 x 888',
-      },
-    ],
-  },
-  {
-    title: 'Profile logo',
-    text: 'Square, for a page or group picture.',
-    preview: 'previews/mountain-camp-linkedin-logo.webp',
-    alt: 'Mountain Camp logo on a blue sky above a white mountain ridge',
+    title: 'Profile picture',
+    text: 'Square, for every network. X, Bluesky, Mastodon and Instagram show it in a circle.',
+    preview: 'previews/mountain-camp-profile-picture.webp',
+    alt: 'Mountain Camp logo with the note 10 year edition, on a blue sky',
     width: 800,
     height: 800,
     background: 'light',
     square: true,
     files: [
-      { file: 'mountain-camp-linkedin-logo.png', label: 'PNG, 800 x 800' },
+      { file: 'mountain-camp-profile-picture.png', label: 'PNG, 800 x 800' },
+    ],
+  },
+  {
+    title: 'Event cover',
+    text: 'For a LinkedIn event, in the 16:9 shape LinkedIn asks for.',
+    preview: 'previews/mountain-camp-linkedin-event-cover-2560x1440.webp',
+    alt: 'Open Source on top of the world. March 2-4, 2027, Davos. A pale blue mountain ridge with white snow caps under a navy sky.',
+    width: 2560,
+    height: 1440,
+    background: 'flush',
+    files: [
+      {
+        file: 'mountain-camp-linkedin-event-cover-2560x1440.png',
+        label: 'PNG, 2560 x 1440',
+      },
     ],
   },
   {
