@@ -1,0 +1,48 @@
+name: Frontend audit
+
+# Dependabot has no security updates or alerts for bun; this checks the
+# deployed lockfile every day, and pull requests that change it. Failure
+# emails for the schedule go to whoever last changed the cron line. GitHub
+# disables the schedule after 60 days without repository activity.
+on:
+  schedule:
+    - cron: '27 5 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [prod]
+    paths:
+      - frontend/bun.lock
+      - frontend/package.json
+      - scripts/ci/check-frontend-audit.sh
+      - scripts/ci/frontend-audit-known.txt
+      - .github/workflows/frontend-audit.yml
+
+permissions:
+  contents: read
+
+# actions/checkout runs git init; without a default branch name git prints
+# a 13-line hint about 'master' in every job.
+env:
+  GIT_CONFIG_COUNT: 1
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+concurrency:
+  group: frontend-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Same version as frontend-tests.yml and the Lagoon build.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+
+      - run: scripts/ci/check-frontend-audit.sh

@@ -14,11 +14,11 @@ the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md); setup is in
 | `.ddev/`                | Local environment used by the READMEs.                  |
 | `.lagoon/`              | Production images and nginx config.                     |
 | `agentic/`              | Static site served on agenticmountaincamp.ch.           |
-| `.github/workflows/`    | The six CI workflows.                                   |
+| `.github/workflows/`    | The seven CI workflows.                                 |
 | `scripts/ci/`           | Shell scripts that CI calls.                            |
 
-- CI calls `scripts/ci/nginx-headers.sh`, `scripts/ci/check-doc-paths.sh` and
-  `scripts/ci/check-pinned-modules.sh`.
+- CI calls `scripts/ci/nginx-headers.sh`, `scripts/ci/check-doc-paths.sh`,
+  `scripts/ci/check-pinned-modules.sh` and `scripts/ci/check-frontend-audit.sh`.
 
 Three local setups are in the repository. Use DDEV.
 
@@ -53,6 +53,10 @@ Run in `frontend/`. In DDEV:
   it needs the build. Without `REQUIRE_BUILT_FONTS` and without a build it
   skips the comparison and still exits 0.
 - `bun run test:ci` runs the suite without coverage.
+- After a change to `frontend/bun.lock`, run
+  `scripts/ci/check-frontend-audit.sh` from the repository root. It needs bun
+  and jq, and fails on advisories that are not in
+  `scripts/ci/frontend-audit-known.txt`.
 
 ### Drupal
 
