@@ -200,11 +200,10 @@
 
             <section id="pictures" aria-labelledby="pictures-title">
               <h3 id="pictures-title" :class="H3">
-                Pictures for LinkedIn and posts
+                Pictures for profiles and posts
               </h3>
               <p :class="INTRO">
-                Ready to upload. The LinkedIn sizes are twice what LinkedIn asks
-                for, so they stay sharp.
+                Ready to upload, in the sizes the networks ask for or larger.
               </p>
               <ul :class="GRID">
                 <MediaKitItem
