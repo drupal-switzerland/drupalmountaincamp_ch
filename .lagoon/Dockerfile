@@ -8,8 +8,8 @@ RUN composer install --no-dev --optimize-autoloader
 
 # Stage 2: Frontend build
 FROM uselagoon/node-26-builder:latest AS frontend-builder
-# Same bun version as CI (.github/workflows/frontend-tests.yml); bump both
-# together.
+# Same bun version as CI (.github/workflows/frontend-tests.yml and
+# .github/workflows/frontend-audit.yml); bump all three together.
 RUN npm install -g bun@1.5.0
 ENV PATH="/root/.bun/bin:${PATH}"
 

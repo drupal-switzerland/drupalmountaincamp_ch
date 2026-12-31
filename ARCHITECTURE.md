@@ -240,7 +240,9 @@ built from `.lagoon/Dockerfile`; `mariadb` uses a published image. The
 
 ## Tests and CI
 
-Four workflows run on pull requests against `prod`.
+Four workflows run on every pull request against `prod`.
+`.github/workflows/frontend-audit.yml` runs daily on `prod`, and on pull
+requests that change the frontend dependencies or the check.
 On `prod`, `.github/workflows/composer-audit.yml` runs daily and
 `.github/workflows/pinned-modules.yml` weekly instead.
 
@@ -252,11 +254,14 @@ On `prod`, `.github/workflows/composer-audit.yml` runs daily and
 | `.github/workflows/nginx-config.yml`   | `nginx-test`     | `nginx -t` on the Lagoon config, then `scripts/ci/nginx-headers.sh` |
 | `.github/workflows/docs.yml`           | `doc-paths`      | `scripts/ci/check-doc-paths.sh`                                     |
 | `.github/workflows/composer-audit.yml` | `audit`          | `composer audit --locked`                                           |
+| `.github/workflows/frontend-audit.yml` | `frontend-audit` | `scripts/ci/check-frontend-audit.ts`                                |
 | `.github/workflows/pinned-modules.yml` | `pinned-modules` | `scripts/ci/check-pinned-modules.sh`                                |
 
 - `pinned-modules` fails when a module installed from a git branch has new
   commits. Dependabot ignores these modules (`.github/dependabot.yml`).
-- GitHub disables both schedules after 60 days without activity in the
+- `frontend-audit` fails when the advisories, or the packages that lead to
+  them, differ from `scripts/ci/frontend-audit-known.json`.
+- GitHub disables the three schedules after 60 days without activity in the
   repository.
 
 - Frontend tests: `frontend/app/__tests__/` and
