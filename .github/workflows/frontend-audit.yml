@@ -13,8 +13,8 @@ on:
     paths:
       - frontend/bun.lock
       - frontend/package.json
-      - scripts/ci/check-frontend-audit.sh
-      - scripts/ci/frontend-audit-known.txt
+      - scripts/ci/check-frontend-audit.ts
+      - scripts/ci/frontend-audit-known.json
       - .github/workflows/frontend-audit.yml
 
 permissions:
@@ -40,9 +40,10 @@ jobs:
         with:
           persist-credentials: false
 
-      # Same version as frontend-tests.yml and the Lagoon build.
+      # Same version as frontend-tests.yml and the Lagoon build
+      # (.lagoon/Dockerfile); bump all three together.
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.5.0
 
-      - run: scripts/ci/check-frontend-audit.sh
+      - run: scripts/ci/check-frontend-audit.ts

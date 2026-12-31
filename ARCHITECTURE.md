@@ -254,13 +254,13 @@ On `prod`, `.github/workflows/composer-audit.yml` runs daily and
 | `.github/workflows/nginx-config.yml`   | `nginx-test`     | `nginx -t` on the Lagoon config, then `scripts/ci/nginx-headers.sh` |
 | `.github/workflows/docs.yml`           | `doc-paths`      | `scripts/ci/check-doc-paths.sh`                                     |
 | `.github/workflows/composer-audit.yml` | `audit`          | `composer audit --locked`                                           |
-| `.github/workflows/frontend-audit.yml` | `frontend-audit` | `scripts/ci/check-frontend-audit.sh`                                |
+| `.github/workflows/frontend-audit.yml` | `frontend-audit` | `scripts/ci/check-frontend-audit.ts`                                |
 | `.github/workflows/pinned-modules.yml` | `pinned-modules` | `scripts/ci/check-pinned-modules.sh`                                |
 
 - `pinned-modules` fails when a module installed from a git branch has new
   commits. Dependabot ignores these modules (`.github/dependabot.yml`).
-- `frontend-audit` fails on advisories that are not in
-  `scripts/ci/frontend-audit-known.txt`.
+- `frontend-audit` fails when the advisories, or the packages that lead to
+  them, differ from `scripts/ci/frontend-audit-known.json`.
 - GitHub disables the three schedules after 60 days without activity in the
   repository.
 

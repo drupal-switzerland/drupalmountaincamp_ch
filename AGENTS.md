@@ -15,10 +15,10 @@ the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md); setup is in
 | `.lagoon/`              | Production images and nginx config.                     |
 | `agentic/`              | Static site served on agenticmountaincamp.ch.           |
 | `.github/workflows/`    | The seven CI workflows.                                 |
-| `scripts/ci/`           | Shell scripts that CI calls.                            |
+| `scripts/ci/`           | Scripts that CI calls.                                  |
 
 - CI calls `scripts/ci/nginx-headers.sh`, `scripts/ci/check-doc-paths.sh`,
-  `scripts/ci/check-pinned-modules.sh` and `scripts/ci/check-frontend-audit.sh`.
+  `scripts/ci/check-pinned-modules.sh` and `scripts/ci/check-frontend-audit.ts`.
 
 Three local setups are in the repository. Use DDEV.
 
@@ -54,9 +54,10 @@ Run in `frontend/`. In DDEV:
   skips the comparison and still exits 0.
 - `bun run test:ci` runs the suite without coverage.
 - After a change to `frontend/bun.lock`, run
-  `scripts/ci/check-frontend-audit.sh` from the repository root. It needs bun
-  and jq, and fails on advisories that are not in
-  `scripts/ci/frontend-audit-known.txt`.
+  `scripts/ci/check-frontend-audit.ts` from the repository root. It needs bun,
+  and fails when the advisories, or the packages that lead to them, differ
+  from `scripts/ci/frontend-audit-known.json`. Remove the entries it reports
+  as outdated.
 
 ### Drupal
 
